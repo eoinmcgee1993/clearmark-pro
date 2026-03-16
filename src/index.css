@@ -112,4 +112,9 @@
   .shadow-elevated {
     box-shadow: var(--shadow-elevated);
   }
+
+  .hero-vignette {
+    -webkit-mask-image: radial-gradient(ellipse 75% 70% at center, black 40%, transparent 72%);
+    mask-image: radial-gradient(ellipse 75% 70% at center, black 40%, transparent 72%);
+  }
 }
