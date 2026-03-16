@@ -1,0 +1,129 @@
+const AuditResults = ({ onSealFolio }: { onSealFolio: () => void }) => {
+  const score = 42;
+  const circumference = 2 * Math.PI * 54;
+  const offset = circumference - (score / 100) * circumference;
+
+  const errors = [
+    {
+      id: "01",
+      title: "Conflict of Heritage",
+      description:
+        "Answer engines are unable to verify the declared primary specialty.",
+    },
+    {
+      id: "02",
+      title: "Semantic Noise",
+      description:
+        "Data is fragmented and inconsistently represented across multiple global registries.",
+    },
+    {
+      id: "03",
+      title: "Structural Absence",
+      description: "A validated JSON-LD schema is not present.",
+    },
+  ];
+
+  return (
+    <section className="py-24 px-8">
+      <div className="container mx-auto max-w-4xl">
+        {/* Section Header */}
+        <div className="text-center mb-16 animate-fade-in">
+          <span className="inline-block font-body text-[10px] tracking-[0.4em] uppercase text-muted-foreground mb-4">
+            Diagnostic Summary
+          </span>
+          <h2 className="text-4xl md:text-5xl font-heading font-bold text-foreground">
+            The Findings
+          </h2>
+        </div>
+
+        {/* Gauge + Status */}
+        <div className="gold-border-subtle p-10 md:p-14 shadow-card mb-10 animate-fade-in">
+          <div className="flex flex-col items-center">
+            {/* Radial Gauge */}
+            <div className="relative w-36 h-36 mb-8">
+              <svg
+                className="w-full h-full -rotate-90"
+                viewBox="0 0 120 120"
+              >
+                <circle
+                  cx="60"
+                  cy="60"
+                  r="54"
+                  fill="none"
+                  className="stroke-parchment-dark"
+                  strokeWidth="6"
+                />
+                <circle
+                  cx="60"
+                  cy="60"
+                  r="54"
+                  fill="none"
+                  className="stroke-gold"
+                  strokeWidth="6"
+                  strokeLinecap="round"
+                  strokeDasharray={circumference}
+                  strokeDashoffset={offset}
+                  style={{ transition: "stroke-dashoffset 1.5s ease-out" }}
+                />
+              </svg>
+              <div className="absolute inset-0 flex flex-col items-center justify-center">
+                <span className="font-heading text-3xl font-bold text-foreground">
+                  {score}
+                </span>
+                <span className="font-body text-[9px] tracking-[0.15em] uppercase text-muted-foreground">
+                  of 100
+                </span>
+              </div>
+            </div>
+
+            <span className="font-body text-[10px] tracking-[0.3em] uppercase text-gold mb-3">
+              Provenance Index
+            </span>
+
+            <h3 className="font-heading text-2xl md:text-3xl font-bold text-foreground text-center">
+              Identity Divergence Detected
+            </h3>
+          </div>
+        </div>
+
+        {/* Technical Errors */}
+        <div className="space-y-4 mb-14">
+          {errors.map((error, i) => (
+            <div
+              key={error.id}
+              className="gold-border-subtle p-6 md:p-8 shadow-soft animate-fade-in flex gap-6"
+              style={{ animationDelay: `${0.15 * (i + 1)}s` }}
+            >
+              <span className="font-heading text-2xl font-bold text-gold-light shrink-0">
+                {error.id}
+              </span>
+              <div>
+                <h4 className="font-heading text-lg font-bold text-foreground mb-1">
+                  {error.title}
+                </h4>
+                <p className="font-body text-sm text-muted-foreground font-light leading-relaxed">
+                  {error.description}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* CTA */}
+        <div className="text-center animate-fade-in" style={{ animationDelay: "0.6s" }}>
+          <button
+            onClick={onSealFolio}
+            className="bg-primary text-primary-foreground px-12 py-5 font-body text-sm tracking-[0.2em] uppercase transition-all duration-300 hover:shadow-elevated active:scale-[0.98]"
+          >
+            Seal the Master Folio ($499)
+          </button>
+          <p className="mt-4 font-body text-xs text-muted-foreground">
+            One-time payment · Secure checkout via Stripe
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default AuditResults;
