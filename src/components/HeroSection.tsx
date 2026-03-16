@@ -1,34 +1,54 @@
+import restoredHeart from "@/assets/restored-heart.png";
+
 const HeroSection = () => {
   return (
-    <section className="min-h-screen flex items-center justify-center px-8 pt-24">
-      <div className="max-w-3xl mx-auto text-center animate-fade-in">
-        <div className="mb-8">
-          <span className="inline-block font-body text-[10px] tracking-[0.4em] uppercase text-muted-foreground mb-6">
-            A Digital Archive for the Discerning
-          </span>
+    <section className="min-h-screen flex items-center pt-24 pb-16 px-8">
+      <div className="container mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-0 items-center">
+          {/* Text Side */}
+          <div className="text-center lg:text-left animate-fade-in lg:pr-16">
+            <span className="inline-block font-body text-[10px] tracking-[0.4em] uppercase text-muted-foreground mb-6">
+              A Digital Archive for the Discerning
+            </span>
+
+            <h1 className="text-5xl md:text-6xl lg:text-7xl font-heading font-bold text-foreground leading-[0.95] mb-8">
+              Your Legacy,
+              <br />
+              <span className="text-gold italic">Inscribed.</span>
+            </h1>
+
+            <p className="font-body text-base md:text-lg text-muted-foreground leading-relaxed max-w-lg mx-auto lg:mx-0 mb-12 font-light">
+              The definitive architectural record for elite clinical and property
+              brands. Align your provenance with the Global Answer Layers.
+            </p>
+
+            <div className="flex items-center justify-center lg:justify-start gap-6">
+              <button className="bg-primary text-primary-foreground px-8 py-3.5 font-body text-xs tracking-[0.2em] uppercase transition-all duration-300 hover:shadow-elevated">
+                Begin Your Collection
+              </button>
+              <button className="gold-border px-8 py-3.5 font-body text-xs tracking-[0.2em] uppercase text-foreground transition-all duration-300 hover:bg-parchment-dark">
+                View Gallery
+              </button>
+            </div>
+          </div>
+
+          {/* Image Side */}
+          <div className="relative flex items-center justify-center animate-fade-in" style={{ animationDelay: "0.2s" }}>
+            <div className="relative w-full max-w-lg lg:max-w-none">
+              <div className="hero-vignette relative overflow-hidden">
+                <img
+                  src={restoredHeart}
+                  alt="Restored Heart — Renaissance anatomical illustration with gold leaf detail"
+                  className="w-full h-auto object-contain"
+                  loading="eager"
+                />
+              </div>
+            </div>
+          </div>
         </div>
 
-        <h1 className="text-5xl md:text-7xl lg:text-8xl font-heading font-bold text-foreground leading-[0.95] mb-8">
-          Where Ideas
-          <br />
-          <span className="text-gold italic">Find Form</span>
-        </h1>
-
-        <p className="font-body text-base md:text-lg text-muted-foreground leading-relaxed max-w-xl mx-auto mb-12 font-light">
-          Curate your portfolio with the elegance it deserves. Folio Renaissance
-          transforms your body of work into a timeless, museum-grade experience.
-        </p>
-
-        <div className="flex items-center justify-center gap-6">
-          <button className="bg-primary text-primary-foreground px-8 py-3.5 font-body text-xs tracking-[0.2em] uppercase transition-all duration-300 hover:shadow-elevated">
-            Begin Your Collection
-          </button>
-          <button className="gold-border px-8 py-3.5 font-body text-xs tracking-[0.2em] uppercase text-foreground transition-all duration-300 hover:bg-parchment-dark">
-            View Gallery
-          </button>
-        </div>
-
-        <div className="mt-24 gold-border-subtle p-12 shadow-card">
+        {/* Stats Bar */}
+        <div className="mt-20 gold-border-subtle p-10 shadow-card animate-fade-in" style={{ animationDelay: "0.4s" }}>
           <div className="grid grid-cols-3 gap-8">
             {[
               { value: "12K+", label: "Portfolios Curated" },
