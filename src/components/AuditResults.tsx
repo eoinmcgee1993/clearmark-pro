@@ -133,10 +133,11 @@ const AuditResults = () => {
         {/* CTA */}
         <div className="text-center animate-fade-in" style={{ animationDelay: "0.6s" }}>
           <button
-            onClick={onSealFolio}
-            className="bg-primary text-primary-foreground px-12 py-5 font-body text-sm tracking-[0.2em] uppercase transition-all duration-300 hover:shadow-elevated active:scale-[0.98]"
+            onClick={handleSealFolio}
+            disabled={loading}
+            className="bg-primary text-primary-foreground px-12 py-5 font-body text-sm tracking-[0.2em] uppercase transition-all duration-300 hover:shadow-elevated active:scale-[0.98] disabled:opacity-60"
           >
-            Seal the Master Folio ($499)
+            {loading ? "Processing…" : "Seal the Master Folio ($499)"}
           </button>
           <p className="mt-4 font-body text-xs text-muted-foreground">
             One-time payment · Secure checkout via Stripe
