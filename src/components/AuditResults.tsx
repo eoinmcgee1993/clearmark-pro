@@ -1,4 +1,25 @@
-const AuditResults = ({ onSealFolio }: { onSealFolio: () => void }) => {
+import { useState } from "react";
+import { supabase } from "@/integrations/supabase/client";
+import { toast } from "sonner";
+
+const AuditResults = () => {
+  const [loading, setLoading] = useState(false);
+
+  const handleSealFolio = async () => {
+    setLoading(true);
+    try {
+      const { data, error } = await supabase.functions.invoke("create-payment");
+      if (error) throw error;
+      if (data?.url) {
+        window.location.href = data.url;
+      }
+    } catch (err: any) {
+      toast.error("Payment initiation failed. Please try again.");
+      console.error(err);
+    } finally {
+      setLoading(false);
+    }
+  };
   const score = 42;
   const circumference = 2 * Math.PI * 54;
   const offset = circumference - (score / 100) * circumference;
@@ -112,10 +133,11 @@ const AuditResults = ({ onSealFolio }: { onSealFolio: () => void }) => {
         {/* CTA */}
         <div className="text-center animate-fade-in" style={{ animationDelay: "0.6s" }}>
           <button
-            onClick={onSealFolio}
-            className="bg-primary text-primary-foreground px-12 py-5 font-body text-sm tracking-[0.2em] uppercase transition-all duration-300 hover:shadow-elevated active:scale-[0.98]"
+            onClick={handleSealFolio}
+            disabled={loading}
+            className="bg-primary text-primary-foreground px-12 py-5 font-body text-sm tracking-[0.2em] uppercase transition-all duration-300 hover:shadow-elevated active:scale-[0.98] disabled:opacity-60"
           >
-            Seal the Master Folio ($499)
+            {loading ? "Processing…" : "Seal the Master Folio ($499)"}
           </button>
           <p className="mt-4 font-body text-xs text-muted-foreground">
             One-time payment · Secure checkout via Stripe
