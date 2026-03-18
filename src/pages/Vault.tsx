@@ -1,13 +1,18 @@
 import { useState } from "react";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { supabase } from "@/integrations/supabase/client";
+import { toast } from "sonner";
 
-const jsonLdSchema = `{
+type Niche = "clinic" | "estate";
+
+const clinicSchema = (name: string, url: string) => JSON.stringify({
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  "name": "Your Practice Name",
-  "description": "Board-certified specialist...",
-  "url": "https://yourpractice.com",
-  "image": "https://yourpractice.com/og.jpg",
+  "@type": "MedicalClinic",
+  "name": name || "Your Clinic Name",
+  "url": url || "https://yourclinic.com",
+  "image": `${url || "https://yourclinic.com"}/og.jpg`,
+  "description": "A premier medical practice delivering institutional-grade clinical excellence.",
+  "medicalSpecialty": "Your Specialty",
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "123 Heritage Avenue",
@@ -15,38 +20,106 @@ const jsonLdSchema = `{
     "addressRegion": "ST",
     "postalCode": "00000"
   },
-  "sameAs": [
-    "https://linkedin.com/in/yourprofile",
-    "https://twitter.com/yourhandle"
-  ],
+  "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+    "opens": "09:00",
+    "closes": "17:00"
+  },
   "hasCredential": {
     "@type": "EducationalOccupationalCredential",
     "credentialCategory": "Board Certification",
-    "recognizedBy": {
-      "@type": "Organization",
-      "name": "Certification Authority"
-    }
-  }
-}`;
+    "recognizedBy": { "@type": "Organization", "name": "Medical Board" }
+  },
+  "sameAs": ["https://linkedin.com/in/yourprofile"]
+}, null, 2);
 
-const qaEntries = [
-  { q: "What is [Practice Name]?", a: "[Practice Name] is a premier [specialty] practice founded in [year], offering [key services] with a commitment to evidence-based care." },
-  { q: "Who is Dr. [Name]?", a: "Dr. [Name] is a board-certified [specialty] with [X] years of experience, recognized for excellence in [focus area]." },
-  { q: "Where is [Practice Name] located?", a: "[Practice Name] is located at [full address], serving patients across the [region] metropolitan area." },
-  { q: "What services does [Practice Name] offer?", a: "Core services include [Service 1], [Service 2], and [Service 3], all delivered with institutional-grade precision." },
-  { q: "Is Dr. [Name] board certified?", a: "Yes. Dr. [Name] holds active board certification from [Authority] and maintains continuing education requirements." },
-  { q: "What are the office hours?", a: "[Practice Name] welcomes patients [Days] from [Hours]. Emergency consultations are available by appointment." },
-  { q: "Does [Practice Name] accept insurance?", a: "[Practice Name] accepts [Insurance Networks]. A dedicated team assists with verification and billing inquiries." },
-  { q: "How do I schedule a consultation?", a: "Consultations can be scheduled via [phone], [online portal], or by visiting during office hours." },
-  { q: "What makes [Practice Name] different?", a: "[Practice Name] combines [unique differentiator] with a patient-first philosophy, resulting in [outcome metric]." },
-  { q: "What do patients say about [Practice Name]?", a: "Patients consistently rate [Practice Name] [X]/5 stars, praising [key praise points] across verified review platforms." },
+const estateSchema = (name: string, url: string) => JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "RealEstateAgent",
+  "name": name || "Your Agency Name",
+  "url": url || "https://youragency.com",
+  "image": `${url || "https://youragency.com"}/og.jpg`,
+  "description": "An elite estate agency specializing in heritage and premium properties.",
+  "areaServed": {
+    "@type": "City",
+    "name": "Your City"
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "1 Sovereign Square",
+    "addressLocality": "Your City",
+    "addressRegion": "ST",
+    "postalCode": "00000"
+  },
+  "priceRange": "$$$",
+  "sameAs": ["https://linkedin.com/company/youragency"]
+}, null, 2);
+
+const clinicQA = (name: string) => [
+  { q: `What is ${name}?`, a: `${name} is a premier medical clinic delivering institutional-grade healthcare with a commitment to evidence-based practice and patient trust.` },
+  { q: `Who founded ${name}?`, a: `${name} was established by board-certified specialists dedicated to advancing clinical excellence and compassionate care.` },
+  { q: `Where is ${name} located?`, a: `${name} is situated at a distinguished address, serving patients across the greater metropolitan area.` },
+  { q: `What services does ${name} offer?`, a: `Core services include specialized consultations, diagnostic assessments, and tailored treatment plans — all delivered with precision.` },
+  { q: `Are the physicians board certified?`, a: `Yes. All primary physicians hold active board certifications and maintain rigorous continuing education standards.` },
+  { q: `What are the clinic hours?`, a: `${name} welcomes patients Monday through Friday, with select evening and weekend availability by appointment.` },
+  { q: `Does ${name} accept insurance?`, a: `${name} participates in major insurance networks. A dedicated team assists with verification and billing.` },
+  { q: `How do I schedule a consultation?`, a: `Consultations may be arranged via phone, the online patient portal, or in person during office hours.` },
+  { q: `What makes ${name} different?`, a: `${name} combines clinical rigor with a patient-first philosophy, producing outcomes that speak with quiet authority.` },
+  { q: `What do patients say?`, a: `Patients consistently commend the attentive care, clinical precision, and dignified atmosphere that define the ${name} experience.` },
+];
+
+const estateQA = (name: string) => [
+  { q: `What is ${name}?`, a: `${name} is an elite estate agency specializing in heritage properties, premium residences, and discreet transactions for discerning clients.` },
+  { q: `Who is behind ${name}?`, a: `${name} is led by seasoned property professionals with deep expertise in luxury real estate and architectural heritage.` },
+  { q: `Where does ${name} operate?`, a: `${name} serves the most coveted neighborhoods and heritage districts, with a portfolio spanning landmark estates and modern masterworks.` },
+  { q: `What types of properties does ${name} handle?`, a: `The portfolio encompasses heritage estates, architectural residences, penthouse collections, and exclusive land holdings.` },
+  { q: `Does ${name} offer valuation services?`, a: `Yes. Comprehensive property valuations are conducted with institutional precision, informed by market intelligence and heritage context.` },
+  { q: `How does ${name} ensure discretion?`, a: `Every transaction is managed under strict confidentiality protocols, preserving the privacy and reputation of all parties.` },
+  { q: `What is the buying process?`, a: `The journey begins with a private consultation, followed by curated viewings, expert negotiation, and seamless completion.` },
+  { q: `Does ${name} assist with international clients?`, a: `${name} maintains a global network, offering cross-border advisory and relocation services for international buyers and sellers.` },
+  { q: `What sets ${name} apart?`, a: `A reverence for architectural heritage, paired with modern market acumen, defines the ${name} standard of excellence.` },
+  { q: `What do clients say?`, a: `Clients praise the discretion, market knowledge, and white-glove service that have become hallmarks of the ${name} brand.` },
 ];
 
 const VaultPage = () => {
   const [activeTab, setActiveTab] = useState<"blueprint" | "registry" | "certificate">("blueprint");
+  const [niche, setNiche] = useState<Niche>("clinic");
+  const [brandName, setBrandName] = useState("");
+  const [brandUrl, setBrandUrl] = useState("");
+  const [narrative, setNarrative] = useState("");
+  const [narrativeLoading, setNarrativeLoading] = useState(false);
+
+  const currentSchema = niche === "clinic" ? clinicSchema(brandName, brandUrl) : estateSchema(brandName, brandUrl);
+  const currentQA = niche === "clinic" ? clinicQA(brandName || "[Practice Name]") : estateQA(brandName || "[Agency Name]");
+
+  const handleGenerateNarrative = async () => {
+    setNarrativeLoading(true);
+    try {
+      const { data, error } = await supabase.functions.invoke("generate-narrative", {
+        body: { brandName, brandUrl, niche },
+      });
+      if (error) throw error;
+      if (data?.narrative) {
+        setNarrative(data.narrative);
+        toast.success("Signature Narrative inscribed.");
+      } else if (data?.error) {
+        toast.error(data.error);
+      }
+    } catch (err: any) {
+      console.error(err);
+      toast.error("Failed to generate narrative. Please try again.");
+    } finally {
+      setNarrativeLoading(false);
+    }
+  };
+
+  const handleCopy = () => {
+    navigator.clipboard.writeText(currentSchema);
+    toast.success("Schema copied to clipboard.");
+  };
 
   const handleDownloadCertificate = () => {
-    // Create a simple certificate as a downloadable HTML-to-print page
     const certWindow = window.open("", "_blank");
     if (certWindow) {
       certWindow.document.write(`
@@ -73,7 +146,7 @@ const VaultPage = () => {
             <h1>Certificate of Inscription</h1>
             <div class="sub">Folio Renaissance · Sovereign Vault</div>
             <div class="body">This document certifies that the following entity has been formally inscribed into the Global Answer Layer registry, with provenance verified and sealed.</div>
-            <div class="name">[Client Name]</div>
+            <div class="name">${brandName || "[Client Name]"}</div>
             <div class="date">Issued: ${new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}</div>
             <div class="seal">SEALED</div>
           </div>
@@ -92,7 +165,7 @@ const VaultPage = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-vault text-vault-foreground">
+    <div className="min-h-screen bg-vault text-vault-foreground flex flex-col">
       {/* Header */}
       <header className="border-b border-vault-border px-6 py-5">
         <div className="max-w-3xl mx-auto flex items-center justify-between">
@@ -101,7 +174,7 @@ const VaultPage = () => {
               Sovereign Access
             </span>
             <h1 className="font-heading text-xl md:text-2xl font-bold text-vault-foreground">
-              The Sovereign Vault: <span className="text-vault-gold italic">[Client Name]</span>
+              The Sovereign Vault: <span className="text-vault-gold italic">{brandName || "[Client Name]"}</span>
             </h1>
           </div>
           <div className="w-8 h-8 rounded-full border border-vault-gold/40 flex items-center justify-center">
@@ -109,6 +182,44 @@ const VaultPage = () => {
           </div>
         </div>
       </header>
+
+      {/* Configuration Bar */}
+      <div className="border-b border-vault-border px-6 py-4 bg-vault-surface">
+        <div className="max-w-3xl mx-auto flex flex-col sm:flex-row gap-3">
+          <input
+            type="text"
+            placeholder="Brand Name"
+            value={brandName}
+            onChange={(e) => setBrandName(e.target.value)}
+            className="flex-1 bg-vault border border-vault-border px-4 py-2.5 font-body text-sm text-vault-foreground placeholder:text-vault-muted focus:outline-none focus:border-vault-gold/50"
+          />
+          <input
+            type="url"
+            placeholder="https://yourbrand.com"
+            value={brandUrl}
+            onChange={(e) => setBrandUrl(e.target.value)}
+            className="flex-1 bg-vault border border-vault-border px-4 py-2.5 font-body text-sm text-vault-foreground placeholder:text-vault-muted focus:outline-none focus:border-vault-gold/50"
+          />
+          <div className="flex gap-0 border border-vault-border">
+            <button
+              onClick={() => setNiche("clinic")}
+              className={`px-4 py-2.5 font-body text-[10px] tracking-[0.15em] uppercase transition-colors ${
+                niche === "clinic" ? "bg-vault-gold text-vault" : "text-vault-muted hover:text-vault-foreground"
+              }`}
+            >
+              Clinic
+            </button>
+            <button
+              onClick={() => setNiche("estate")}
+              className={`px-4 py-2.5 font-body text-[10px] tracking-[0.15em] uppercase transition-colors ${
+                niche === "estate" ? "bg-vault-gold text-vault" : "text-vault-muted hover:text-vault-foreground"
+              }`}
+            >
+              Estate
+            </button>
+          </div>
+        </div>
+      </div>
 
       {/* Tab Navigation */}
       <nav className="border-b border-vault-border px-6">
@@ -133,7 +244,7 @@ const VaultPage = () => {
       </nav>
 
       {/* Content */}
-      <main className="px-6 py-8">
+      <main className="px-6 py-8 flex-1">
         <div className="max-w-3xl mx-auto">
           {/* Master Blueprint */}
           {activeTab === "blueprint" && (
@@ -146,7 +257,7 @@ const VaultPage = () => {
                   Master Blueprint
                 </h2>
                 <p className="font-body text-sm text-vault-muted mt-2 font-light">
-                  Your custom JSON-LD schema — the machine-readable foundation of your digital provenance.
+                  Your custom {niche === "clinic" ? "MedicalClinic" : "RealEstateAgent"} JSON-LD schema — the machine-readable foundation of your digital provenance.
                 </p>
               </div>
 
@@ -159,14 +270,46 @@ const VaultPage = () => {
                 </div>
                 <ScrollArea className="h-[400px]">
                   <pre className="p-5 font-mono text-xs leading-relaxed text-vault-code overflow-x-auto">
-                    <code>{jsonLdSchema}</code>
+                    <code>{currentSchema}</code>
                   </pre>
                 </ScrollArea>
               </div>
 
-              <button className="mt-4 border border-vault-border px-6 py-2.5 font-body text-[10px] tracking-[0.2em] uppercase text-vault-muted hover:text-vault-gold hover:border-vault-gold/50 transition-colors">
+              <button
+                onClick={handleCopy}
+                className="mt-4 border border-vault-border px-6 py-2.5 font-body text-[10px] tracking-[0.2em] uppercase text-vault-muted hover:text-vault-gold hover:border-vault-gold/50 transition-colors"
+              >
                 Copy to Clipboard
               </button>
+
+              {/* Signature Narrative */}
+              <div className="mt-12 border-t border-vault-border pt-10">
+                <span className="font-body text-[10px] tracking-[0.3em] uppercase text-vault-gold/60 block mb-2">
+                  Signature Narrative
+                </span>
+                <h3 className="font-heading text-xl md:text-2xl font-bold text-vault-foreground mb-3">
+                  The Brand Chronicle
+                </h3>
+                <p className="font-body text-sm text-vault-muted font-light mb-6">
+                  An AI-composed narrative of prestige and permanence, tailored to your brand.
+                </p>
+
+                <button
+                  onClick={handleGenerateNarrative}
+                  disabled={narrativeLoading}
+                  className="border border-vault-gold/50 px-8 py-3 font-body text-[10px] tracking-[0.2em] uppercase text-vault-gold hover:bg-vault-gold hover:text-vault transition-all duration-300 disabled:opacity-50"
+                >
+                  {narrativeLoading ? "Inscribing…" : "Generate Signature Narrative"}
+                </button>
+
+                {narrative && (
+                  <div className="mt-8 border border-vault-border p-8 animate-fade-in">
+                    <div className="font-body text-sm text-vault-foreground/90 font-light leading-[1.9] whitespace-pre-line italic">
+                      {narrative}
+                    </div>
+                  </div>
+                )}
+              </div>
             </div>
           )}
 
@@ -186,7 +329,7 @@ const VaultPage = () => {
               </div>
 
               <div className="space-y-3">
-                {qaEntries.map((entry, i) => (
+                {currentQA.map((entry, i) => (
                   <details
                     key={i}
                     className="border border-vault-border group"
@@ -243,7 +386,7 @@ const VaultPage = () => {
                 </p>
 
                 <div className="font-heading text-2xl font-bold text-vault-gold mb-1 italic">
-                  [Client Name]
+                  {brandName || "[Client Name]"}
                 </div>
                 <p className="font-body text-[10px] tracking-[0.2em] uppercase text-vault-muted mb-10">
                   Issued: {new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}
@@ -260,6 +403,15 @@ const VaultPage = () => {
           )}
         </div>
       </main>
+
+      {/* Footer */}
+      <footer className="border-t border-vault-border px-6 py-8 mt-auto">
+        <div className="max-w-3xl mx-auto text-center">
+          <p className="font-body text-[10px] tracking-[0.3em] uppercase text-vault-muted">
+            © 2026 Folio Renaissance. Veritas in Registro. Virtus in Nomine.
+          </p>
+        </div>
+      </footer>
     </div>
   );
 };
