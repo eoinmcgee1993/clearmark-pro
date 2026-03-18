@@ -32,6 +32,15 @@ export default {
           DEFAULT: "hsl(var(--parchment))",
           dark: "hsl(var(--parchment-dark))",
         },
+        vault: {
+          DEFAULT: "hsl(var(--vault))",
+          foreground: "hsl(var(--vault-foreground))",
+          gold: "hsl(var(--vault-gold))",
+          muted: "hsl(var(--vault-muted))",
+          border: "hsl(var(--vault-border))",
+          surface: "hsl(var(--vault-surface))",
+          code: "hsl(var(--vault-code))",
+        },
         primary: {
           DEFAULT: "hsl(var(--primary))",
           foreground: "hsl(var(--primary-foreground))",

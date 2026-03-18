@@ -57,6 +57,14 @@
     --sidebar-accent-foreground: 0 0% 4%;
     --sidebar-border: 38 40% 85%;
     --sidebar-ring: 38 75% 38%;
+
+    --vault: 0 0% 4%;
+    --vault-foreground: 40 20% 93%;
+    --vault-gold: 38 75% 52%;
+    --vault-muted: 30 5% 50%;
+    --vault-border: 0 0% 15%;
+    --vault-surface: 0 0% 7%;
+    --vault-code: 38 40% 72%;
   }
 }
 
