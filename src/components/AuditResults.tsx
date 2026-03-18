@@ -1,4 +1,25 @@
-const AuditResults = ({ onSealFolio }: { onSealFolio: () => void }) => {
+import { useState } from "react";
+import { supabase } from "@/integrations/supabase/client";
+import { toast } from "sonner";
+
+const AuditResults = () => {
+  const [loading, setLoading] = useState(false);
+
+  const handleSealFolio = async () => {
+    setLoading(true);
+    try {
+      const { data, error } = await supabase.functions.invoke("create-payment");
+      if (error) throw error;
+      if (data?.url) {
+        window.location.href = data.url;
+      }
+    } catch (err: any) {
+      toast.error("Payment initiation failed. Please try again.");
+      console.error(err);
+    } finally {
+      setLoading(false);
+    }
+  };
   const score = 42;
   const circumference = 2 * Math.PI * 54;
   const offset = circumference - (score / 100) * circumference;
