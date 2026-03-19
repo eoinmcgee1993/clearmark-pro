@@ -236,6 +236,23 @@ const VaultPage = () => {
     { id: "certificate" as const, label: "Certificate" },
   ];
 
+  if (verifying) {
+    return (
+      <div className="min-h-screen bg-vault flex items-center justify-center">
+        <div className="text-center animate-fade-in">
+          <div className="w-12 h-12 rounded-full border-2 border-vault-gold/50 mx-auto mb-6 flex items-center justify-center">
+            <span className="font-body text-[8px] tracking-[0.3em] text-vault-gold uppercase">FR</span>
+          </div>
+          <p className="font-body text-[10px] tracking-[0.3em] uppercase text-vault-muted">Verifying Sovereign Access…</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (!paymentVerified) {
+    return null;
+  }
+
   return (
     <div className="min-h-screen bg-vault text-vault-foreground flex flex-col">
       {/* Header */}
