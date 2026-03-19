@@ -121,12 +121,46 @@ const estateQA = (name: string) => [
 ];
 
 const VaultPage = () => {
+  const [searchParams] = useSearchParams();
+  const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState<"blueprint" | "registry" | "certificate">("blueprint");
   const [niche, setNiche] = useState<Niche>("clinic");
   const [brandName, setBrandName] = useState("");
   const [brandUrl, setBrandUrl] = useState("");
   const [narrative, setNarrative] = useState("");
   const [narrativeLoading, setNarrativeLoading] = useState(false);
+  const [paymentVerified, setPaymentVerified] = useState(false);
+  const [verifying, setVerifying] = useState(true);
+
+  useEffect(() => {
+    const sessionId = searchParams.get("session_id");
+    if (!sessionId) {
+      toast.error("Access denied. Payment required.");
+      navigate("/", { replace: true });
+      return;
+    }
+
+    const verify = async () => {
+      try {
+        const { data, error } = await supabase.functions.invoke("verify-payment", {
+          body: { sessionId },
+        });
+        if (error) throw error;
+        if (data?.verified) {
+          setPaymentVerified(true);
+        } else {
+          toast.error("Payment not verified. Please complete your purchase.");
+          navigate("/", { replace: true });
+        }
+      } catch {
+        toast.error("Unable to verify payment.");
+        navigate("/", { replace: true });
+      } finally {
+        setVerifying(false);
+      }
+    };
+    verify();
+  }, [searchParams, navigate]);
 
   const currentSchema = niche === "clinic" ? clinicSchema(brandName, brandUrl) : estateSchema(brandName, brandUrl);
   const currentQA = niche === "clinic" ? clinicQA(brandName || "[Practice Name]") : estateQA(brandName || "[Agency Name]");
