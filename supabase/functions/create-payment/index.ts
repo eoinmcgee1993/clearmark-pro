@@ -25,7 +25,7 @@ serve(async (req) => {
         },
       ],
       mode: "payment",
-      success_url: `${req.headers.get("origin")}/vault`,
+      success_url: `${req.headers.get("origin")}/vault?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${req.headers.get("origin")}/`,
     });
 
