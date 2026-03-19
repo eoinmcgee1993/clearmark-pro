@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useSearchParams, useNavigate } from "react-router-dom";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
@@ -120,12 +121,46 @@ const estateQA = (name: string) => [
 ];
 
 const VaultPage = () => {
+  const [searchParams] = useSearchParams();
+  const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState<"blueprint" | "registry" | "certificate">("blueprint");
   const [niche, setNiche] = useState<Niche>("clinic");
   const [brandName, setBrandName] = useState("");
   const [brandUrl, setBrandUrl] = useState("");
   const [narrative, setNarrative] = useState("");
   const [narrativeLoading, setNarrativeLoading] = useState(false);
+  const [paymentVerified, setPaymentVerified] = useState(false);
+  const [verifying, setVerifying] = useState(true);
+
+  useEffect(() => {
+    const sessionId = searchParams.get("session_id");
+    if (!sessionId) {
+      toast.error("Access denied. Payment required.");
+      navigate("/", { replace: true });
+      return;
+    }
+
+    const verify = async () => {
+      try {
+        const { data, error } = await supabase.functions.invoke("verify-payment", {
+          body: { sessionId },
+        });
+        if (error) throw error;
+        if (data?.verified) {
+          setPaymentVerified(true);
+        } else {
+          toast.error("Payment not verified. Please complete your purchase.");
+          navigate("/", { replace: true });
+        }
+      } catch {
+        toast.error("Unable to verify payment.");
+        navigate("/", { replace: true });
+      } finally {
+        setVerifying(false);
+      }
+    };
+    verify();
+  }, [searchParams, navigate]);
 
   const currentSchema = niche === "clinic" ? clinicSchema(brandName, brandUrl) : estateSchema(brandName, brandUrl);
   const currentQA = niche === "clinic" ? clinicQA(brandName || "[Practice Name]") : estateQA(brandName || "[Agency Name]");
@@ -200,6 +235,23 @@ const VaultPage = () => {
     { id: "registry" as const, label: "Answer Registry" },
     { id: "certificate" as const, label: "Certificate" },
   ];
+
+  if (verifying) {
+    return (
+      <div className="min-h-screen bg-vault flex items-center justify-center">
+        <div className="text-center animate-fade-in">
+          <div className="w-12 h-12 rounded-full border-2 border-vault-gold/50 mx-auto mb-6 flex items-center justify-center">
+            <span className="font-body text-[8px] tracking-[0.3em] text-vault-gold uppercase">FR</span>
+          </div>
+          <p className="font-body text-[10px] tracking-[0.3em] uppercase text-vault-muted">Verifying Sovereign Access…</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (!paymentVerified) {
+    return null;
+  }
 
   return (
     <div className="min-h-screen bg-vault text-vault-foreground flex flex-col">
