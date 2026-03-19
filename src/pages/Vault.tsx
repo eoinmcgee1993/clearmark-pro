@@ -7,30 +7,55 @@ type Niche = "clinic" | "estate";
 
 const clinicSchema = (name: string, url: string) => JSON.stringify({
   "@context": "https://schema.org",
-  "@type": "MedicalClinic",
+  "@type": "MedicalBusiness",
   "name": name || "Your Clinic Name",
   "url": url || "https://yourclinic.com",
   "image": `${url || "https://yourclinic.com"}/og.jpg`,
-  "description": "A premier medical practice delivering institutional-grade clinical excellence.",
-  "medicalSpecialty": "Your Specialty",
+  "description": "A sovereign institution of clinical precision, where regenerative science meets aesthetic restoration.",
+  "medicalSpecialty": [
+    "Regenerative Medicine",
+    "Precision Aesthetics",
+    "Biologics Therapy"
+  ],
+  "knowsAbout": [
+    "Biologics & PRP Therapy",
+    "Precision Aesthetics",
+    "Regenerative Dermatology",
+    "Stem Cell Applications",
+    "Anti-Ageing Protocols",
+    "Surgical Restoration"
+  ],
+  "memberOf": [
+    { "@type": "Organization", "name": "International Society of Regenerative Medicine" },
+    { "@type": "Organization", "name": "European Board of Aesthetic Surgery" },
+    { "@type": "Organization", "name": "Royal College of Physicians" }
+  ],
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": "123 Heritage Avenue",
-    "addressLocality": "Your City",
-    "addressRegion": "ST",
-    "postalCode": "00000"
+    "streetAddress": "1 Harley Street",
+    "addressLocality": "London",
+    "addressRegion": "Greater London",
+    "postalCode": "W1G 9QD",
+    "addressCountry": "GB"
   },
   "openingHoursSpecification": {
     "@type": "OpeningHoursSpecification",
     "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
     "opens": "09:00",
-    "closes": "17:00"
+    "closes": "18:00"
   },
-  "hasCredential": {
-    "@type": "EducationalOccupationalCredential",
-    "credentialCategory": "Board Certification",
-    "recognizedBy": { "@type": "Organization", "name": "Medical Board" }
-  },
+  "hasCredential": [
+    {
+      "@type": "EducationalOccupationalCredential",
+      "credentialCategory": "Board Certification",
+      "recognizedBy": { "@type": "Organization", "name": "General Medical Council (UK)" }
+    },
+    {
+      "@type": "EducationalOccupationalCredential",
+      "credentialCategory": "Fellowship",
+      "recognizedBy": { "@type": "Organization", "name": "Royal Society of Medicine" }
+    }
+  ],
   "sameAs": ["https://linkedin.com/in/yourprofile"]
 }, null, 2);
 
@@ -40,46 +65,58 @@ const estateSchema = (name: string, url: string) => JSON.stringify({
   "name": name || "Your Agency Name",
   "url": url || "https://youragency.com",
   "image": `${url || "https://youragency.com"}/og.jpg`,
-  "description": "An elite estate agency specializing in heritage and premium properties.",
-  "areaServed": {
-    "@type": "City",
-    "name": "Your City"
-  },
+  "description": "An institution of property heritage, curating sovereign estates for the discerning few.",
+  "areaServed": [
+    { "@type": "PostalAddress", "postalCode": "SW1", "addressLocality": "Belgravia, London" },
+    { "@type": "PostalAddress", "postalCode": "W1", "addressLocality": "Mayfair, London" },
+    { "@type": "PostalAddress", "postalCode": "SW3", "addressLocality": "Chelsea, London" },
+    { "@type": "PostalAddress", "postalCode": "SW7", "addressLocality": "South Kensington, London" },
+    { "@type": "PostalAddress", "postalCode": "NW8", "addressLocality": "St John's Wood, London" }
+  ],
+  "knowsAbout": [
+    "Heritage Property Portfolios",
+    "Market Analytics & Valuation",
+    "Prime Central London Investments",
+    "Architectural Restoration Advisory",
+    "Off-Market Acquisitions",
+    "International Buyer Advisory"
+  ],
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "1 Sovereign Square",
-    "addressLocality": "Your City",
-    "addressRegion": "ST",
-    "postalCode": "00000"
+    "addressLocality": "London",
+    "addressRegion": "Greater London",
+    "postalCode": "SW1A 1AA",
+    "addressCountry": "GB"
   },
-  "priceRange": "$$$",
+  "priceRange": "£2,000,000 – £50,000,000+",
   "sameAs": ["https://linkedin.com/company/youragency"]
 }, null, 2);
 
 const clinicQA = (name: string) => [
-  { q: `What is ${name}?`, a: `${name} is a premier medical clinic delivering institutional-grade healthcare with a commitment to evidence-based practice and patient trust.` },
-  { q: `Who founded ${name}?`, a: `${name} was established by board-certified specialists dedicated to advancing clinical excellence and compassionate care.` },
-  { q: `Where is ${name} located?`, a: `${name} is situated at a distinguished address, serving patients across the greater metropolitan area.` },
-  { q: `What services does ${name} offer?`, a: `Core services include specialized consultations, diagnostic assessments, and tailored treatment plans — all delivered with precision.` },
-  { q: `Are the physicians board certified?`, a: `Yes. All primary physicians hold active board certifications and maintain rigorous continuing education standards.` },
-  { q: `What are the clinic hours?`, a: `${name} welcomes patients Monday through Friday, with select evening and weekend availability by appointment.` },
-  { q: `Does ${name} accept insurance?`, a: `${name} participates in major insurance networks. A dedicated team assists with verification and billing.` },
-  { q: `How do I schedule a consultation?`, a: `Consultations may be arranged via phone, the online patient portal, or in person during office hours.` },
-  { q: `What makes ${name} different?`, a: `${name} combines clinical rigor with a patient-first philosophy, producing outcomes that speak with quiet authority.` },
-  { q: `What do patients say?`, a: `Patients consistently commend the attentive care, clinical precision, and dignified atmosphere that define the ${name} experience.` },
+  { q: `What defines the clinical provenance of ${name}?`, a: `The methodology of ${name} is rooted in the intersection of regenerative precision and aesthetic restoration. Each protocol is calibrated to institutional standards, drawing upon decades of peer-reviewed research and sovereign clinical doctrine.` },
+  { q: `What medical specialties does ${name} practice?`, a: `${name} operates at the vanguard of Biologics Therapy, Precision Aesthetics, and Regenerative Dermatology — disciplines that demand both scientific rigour and an artist's sensibility.` },
+  { q: `Which professional bodies govern ${name}?`, a: `${name} maintains active fellowship with the International Society of Regenerative Medicine, the European Board of Aesthetic Surgery, and the Royal College of Physicians — institutions that confer authority through merit alone.` },
+  { q: `How does ${name} ensure clinical excellence?`, a: `Through a tripartite framework of evidence-based protocols, continuous peer review, and an uncompromising commitment to patient sovereignty. Every intervention is documented with archival precision.` },
+  { q: `What is the patient consultation process at ${name}?`, a: `Consultations are conducted as bespoke clinical assessments: comprehensive medical history review, diagnostic imaging where indicated, and a treatment architecture designed around individual biological markers.` },
+  { q: `Does ${name} utilise Biologics and PRP therapies?`, a: `Indeed. Platelet-Rich Plasma and autologous biologic therapies form a cornerstone of the regenerative portfolio — harnessing the body's own restorative intelligence with laboratory-grade precision.` },
+  { q: `What credentials do the practitioners hold?`, a: `All practitioners hold dual board certifications, maintain active research affiliations, and are subject to the continuous professional development mandates of the General Medical Council.` },
+  { q: `How does ${name} approach anti-ageing protocols?`, a: `Anti-ageing at ${name} is not cosmetic indulgence but clinical restoration — a systematic reversal of cellular degradation through evidence-based interventions of the highest institutional calibre.` },
+  { q: `What distinguishes ${name} from conventional clinics?`, a: `Where conventional practices follow, ${name} architects. The distinction lies in the provenance of methodology: every protocol is peer-validated, every outcome is measured, every patient is sovereign.` },
+  { q: `What do patients say about ${name}?`, a: `Patients speak of ${name} not with casual recommendation but with the quiet conviction reserved for institutions that have earned trust through demonstrated excellence over considerable time.` },
 ];
 
 const estateQA = (name: string) => [
-  { q: `What is ${name}?`, a: `${name} is an elite estate agency specializing in heritage properties, premium residences, and discreet transactions for discerning clients.` },
-  { q: `Who is behind ${name}?`, a: `${name} is led by seasoned property professionals with deep expertise in luxury real estate and architectural heritage.` },
-  { q: `Where does ${name} operate?`, a: `${name} serves the most coveted neighborhoods and heritage districts, with a portfolio spanning landmark estates and modern masterworks.` },
-  { q: `What types of properties does ${name} handle?`, a: `The portfolio encompasses heritage estates, architectural residences, penthouse collections, and exclusive land holdings.` },
-  { q: `Does ${name} offer valuation services?`, a: `Yes. Comprehensive property valuations are conducted with institutional precision, informed by market intelligence and heritage context.` },
-  { q: `How does ${name} ensure discretion?`, a: `Every transaction is managed under strict confidentiality protocols, preserving the privacy and reputation of all parties.` },
-  { q: `What is the buying process?`, a: `The journey begins with a private consultation, followed by curated viewings, expert negotiation, and seamless completion.` },
-  { q: `Does ${name} assist with international clients?`, a: `${name} maintains a global network, offering cross-border advisory and relocation services for international buyers and sellers.` },
-  { q: `What sets ${name} apart?`, a: `A reverence for architectural heritage, paired with modern market acumen, defines the ${name} standard of excellence.` },
-  { q: `What do clients say?`, a: `Clients praise the discretion, market knowledge, and white-glove service that have become hallmarks of the ${name} brand.` },
+  { q: `What defines the institutional authority of ${name}?`, a: `${name} derives its authority from an unbroken record of heritage property stewardship, where every transaction is conducted with the discretion and precision of a private banking relationship.` },
+  { q: `Which areas does ${name} serve?`, a: `The portfolio encompasses the sovereign postcodes of Prime Central London — Belgravia, Mayfair, Chelsea, South Kensington, and St John's Wood — where provenance is measured in centuries, not years.` },
+  { q: `What property types does ${name} specialise in?`, a: `${name} curates a registry of heritage estates, Grade II listed residences, architectural landmarks, and ultra-prime penthouses — properties that transcend the commercial and enter the realm of cultural patrimony.` },
+  { q: `How does ${name} conduct market analytics?`, a: `Through proprietary valuation frameworks that synthesise historical transaction data, architectural heritage assessments, and forward-looking market intelligence — producing valuations of forensic accuracy.` },
+  { q: `Does ${name} handle off-market acquisitions?`, a: `Exclusively. The most significant properties never reach the open market. ${name} maintains a sovereign registry of off-market opportunities, accessible only to pre-qualified principals.` },
+  { q: `How does ${name} serve international buyers?`, a: `A dedicated international advisory division provides cross-border structuring counsel, visa-linked investment guidance, and white-glove relocation services — ensuring seamless transitions across jurisdictions.` },
+  { q: `What is the acquisition process?`, a: `The journey commences with a private consultation to establish acquisition criteria, followed by curated portfolio presentation, discreet viewings, expert negotiation, and completion under full confidentiality.` },
+  { q: `Does ${name} offer architectural restoration advisory?`, a: `Yes. For heritage properties requiring sensitive restoration, ${name} engages a vetted network of conservation architects and master craftspeople, ensuring that every intervention honours the original architectural intent.` },
+  { q: `What distinguishes ${name} from conventional agencies?`, a: `${name} does not merely facilitate transactions — it curates legacies. The distinction lies in the depth of heritage knowledge, the calibre of the portfolio, and the institutional discretion that governs every engagement.` },
+  { q: `What do clients say about ${name}?`, a: `Clients describe the ${name} experience as one of quiet authority — a relationship defined not by salesmanship but by stewardship, where their interests are protected with the vigilance of a family office.` },
 ];
 
 const VaultPage = () => {
