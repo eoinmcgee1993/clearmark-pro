@@ -7,30 +7,55 @@ type Niche = "clinic" | "estate";
 
 const clinicSchema = (name: string, url: string) => JSON.stringify({
   "@context": "https://schema.org",
-  "@type": "MedicalClinic",
+  "@type": "MedicalBusiness",
   "name": name || "Your Clinic Name",
   "url": url || "https://yourclinic.com",
   "image": `${url || "https://yourclinic.com"}/og.jpg`,
-  "description": "A premier medical practice delivering institutional-grade clinical excellence.",
-  "medicalSpecialty": "Your Specialty",
+  "description": "A sovereign institution of clinical precision, where regenerative science meets aesthetic restoration.",
+  "medicalSpecialty": [
+    "Regenerative Medicine",
+    "Precision Aesthetics",
+    "Biologics Therapy"
+  ],
+  "knowsAbout": [
+    "Biologics & PRP Therapy",
+    "Precision Aesthetics",
+    "Regenerative Dermatology",
+    "Stem Cell Applications",
+    "Anti-Ageing Protocols",
+    "Surgical Restoration"
+  ],
+  "memberOf": [
+    { "@type": "Organization", "name": "International Society of Regenerative Medicine" },
+    { "@type": "Organization", "name": "European Board of Aesthetic Surgery" },
+    { "@type": "Organization", "name": "Royal College of Physicians" }
+  ],
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": "123 Heritage Avenue",
-    "addressLocality": "Your City",
-    "addressRegion": "ST",
-    "postalCode": "00000"
+    "streetAddress": "1 Harley Street",
+    "addressLocality": "London",
+    "addressRegion": "Greater London",
+    "postalCode": "W1G 9QD",
+    "addressCountry": "GB"
   },
   "openingHoursSpecification": {
     "@type": "OpeningHoursSpecification",
     "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
     "opens": "09:00",
-    "closes": "17:00"
+    "closes": "18:00"
   },
-  "hasCredential": {
-    "@type": "EducationalOccupationalCredential",
-    "credentialCategory": "Board Certification",
-    "recognizedBy": { "@type": "Organization", "name": "Medical Board" }
-  },
+  "hasCredential": [
+    {
+      "@type": "EducationalOccupationalCredential",
+      "credentialCategory": "Board Certification",
+      "recognizedBy": { "@type": "Organization", "name": "General Medical Council (UK)" }
+    },
+    {
+      "@type": "EducationalOccupationalCredential",
+      "credentialCategory": "Fellowship",
+      "recognizedBy": { "@type": "Organization", "name": "Royal Society of Medicine" }
+    }
+  ],
   "sameAs": ["https://linkedin.com/in/yourprofile"]
 }, null, 2);
 
@@ -40,19 +65,31 @@ const estateSchema = (name: string, url: string) => JSON.stringify({
   "name": name || "Your Agency Name",
   "url": url || "https://youragency.com",
   "image": `${url || "https://youragency.com"}/og.jpg`,
-  "description": "An elite estate agency specializing in heritage and premium properties.",
-  "areaServed": {
-    "@type": "City",
-    "name": "Your City"
-  },
+  "description": "An institution of property heritage, curating sovereign estates for the discerning few.",
+  "areaServed": [
+    { "@type": "PostalAddress", "postalCode": "SW1", "addressLocality": "Belgravia, London" },
+    { "@type": "PostalAddress", "postalCode": "W1", "addressLocality": "Mayfair, London" },
+    { "@type": "PostalAddress", "postalCode": "SW3", "addressLocality": "Chelsea, London" },
+    { "@type": "PostalAddress", "postalCode": "SW7", "addressLocality": "South Kensington, London" },
+    { "@type": "PostalAddress", "postalCode": "NW8", "addressLocality": "St John's Wood, London" }
+  ],
+  "knowsAbout": [
+    "Heritage Property Portfolios",
+    "Market Analytics & Valuation",
+    "Prime Central London Investments",
+    "Architectural Restoration Advisory",
+    "Off-Market Acquisitions",
+    "International Buyer Advisory"
+  ],
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "1 Sovereign Square",
-    "addressLocality": "Your City",
-    "addressRegion": "ST",
-    "postalCode": "00000"
+    "addressLocality": "London",
+    "addressRegion": "Greater London",
+    "postalCode": "SW1A 1AA",
+    "addressCountry": "GB"
   },
-  "priceRange": "$$$",
+  "priceRange": "£2,000,000 – £50,000,000+",
   "sameAs": ["https://linkedin.com/company/youragency"]
 }, null, 2);
 
