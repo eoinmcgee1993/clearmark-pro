@@ -51,9 +51,9 @@ const HeroSection = () => {
         <div className="mt-20 gold-border-subtle p-10 shadow-card animate-fade-in" style={{ animationDelay: "0.4s" }}>
           <div className="grid grid-cols-3 gap-8">
             {[
-              { value: "12K+", label: "Portfolios Curated" },
-              { value: "98%", label: "Client Retention" },
-              { value: "∞", label: "Creative Possibilities" },
+              { value: "82", label: "Sovereign Inscriptions" },
+              { value: "100%", label: "Schema Validity" },
+              { value: "∞", label: "Immutable Provenance" },
             ].map((stat) => (
               <div key={stat.label} className="text-center">
                 <div className="font-heading text-3xl md:text-4xl font-bold text-gold mb-2">
