@@ -75,6 +75,8 @@ const AuditResults = () => {
       </section>
     );
   }
+
+  const handleSealFolio = async () => {
     setLoading(true);
     try {
       const { data, error } = await supabase.functions.invoke("create-payment");
