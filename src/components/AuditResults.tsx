@@ -4,8 +4,77 @@ import { toast } from "sonner";
 
 const AuditResults = () => {
   const [loading, setLoading] = useState(false);
+  const [aligning, setAligning] = useState(true);
+  const [progress, setProgress] = useState(0);
 
-  const handleSealFolio = async () => {
+  useEffect(() => {
+    const duration = 5000;
+    const interval = 50;
+    const steps = duration / interval;
+    let step = 0;
+
+    const timer = setInterval(() => {
+      step++;
+      // Ease-out curve for organic feel
+      const raw = step / steps;
+      const eased = 1 - Math.pow(1 - raw, 3);
+      setProgress(Math.min(eased * 100, 100));
+
+      if (step >= steps) {
+        clearInterval(timer);
+        setTimeout(() => setAligning(false), 300);
+      }
+    }, interval);
+
+    return () => clearInterval(timer);
+  }, []);
+
+  const phases = [
+    "Scanning Global Registries…",
+    "Cross-referencing Schema Layers…",
+    "Evaluating Semantic Authority…",
+    "Measuring Provenance Depth…",
+    "Compiling Diagnostic Summary…",
+  ];
+  const phaseIndex = Math.min(Math.floor(progress / 20), phases.length - 1);
+
+  if (aligning) {
+    return (
+      <section className="py-24 px-8">
+        <div className="container mx-auto max-w-md text-center animate-fade-in">
+          <span className="inline-block font-body text-[10px] tracking-[0.4em] uppercase text-muted-foreground mb-8">
+            Establishing Alignment
+          </span>
+
+          {/* Radial progress */}
+          <div className="relative w-32 h-32 mx-auto mb-8">
+            <svg className="w-full h-full -rotate-90" viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="54" fill="none" className="stroke-parchment-dark" strokeWidth="4" />
+              <circle
+                cx="60" cy="60" r="54" fill="none"
+                className="stroke-gold"
+                strokeWidth="4"
+                strokeLinecap="round"
+                strokeDasharray={2 * Math.PI * 54}
+                strokeDashoffset={2 * Math.PI * 54 - (progress / 100) * 2 * Math.PI * 54}
+                style={{ transition: "stroke-dashoffset 0.15s ease-out" }}
+              />
+            </svg>
+            <div className="absolute inset-0 flex items-center justify-center">
+              <span className="font-heading text-2xl font-bold text-foreground">
+                {Math.round(progress)}%
+              </span>
+            </div>
+          </div>
+
+          {/* Phase label */}
+          <p className="font-body text-xs tracking-[0.15em] text-muted-foreground h-5 transition-opacity duration-300">
+            {phases[phaseIndex]}
+          </p>
+        </div>
+      </section>
+    );
+  }
     setLoading(true);
     try {
       const { data, error } = await supabase.functions.invoke("create-payment");
