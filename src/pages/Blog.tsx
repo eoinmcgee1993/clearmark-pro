@@ -14,50 +14,50 @@ interface BlogPost {
 const posts: BlogPost[] = [
   {
     slug: "what-is-answer-engine-optimization",
-    title: "What Is Answer Engine Optimisation? The Post-SEO Paradigm",
-    excerpt: "Google SGE, ChatGPT, and Perplexity don't rank pages — they synthesise answers. If your entity isn't structured for machine comprehension, you don't exist in the answer layer.",
+    title: "What Is Answer Engine Optimisation? The Post-SEO Provenance Paradigm",
+    excerpt: "Generative engines don't rank pages — they synthesise answers from structured provenance. If your entity lacks machine-readable authority inscriptions, you have no representation in the answer layer.",
     date: "2026-03-20",
-    category: "Strategy",
+    category: "GEO Strategy",
     readTime: "6 min",
   },
   {
     slug: "json-ld-schema-explained",
-    title: "JSON-LD Schema: The Architecture Answer Engines Actually Read",
-    excerpt: "Meta tags are suggestions. JSON-LD is a declaration. Understanding the difference between hoping machines find you and instructing them exactly who you are.",
+    title: "JSON-LD Schema: The Provenance Architecture Generative Engines Read",
+    excerpt: "Meta tags are suggestions. JSON-LD is a provenance declaration. Understanding the difference between hoping machines find you and inscribing exactly who you are for the GEO layer.",
     date: "2026-03-18",
     category: "Technical",
     readTime: "8 min",
   },
   {
     slug: "medical-practice-schema-guide",
-    title: "The Complete MedicalBusiness Schema Guide for Clinics",
-    excerpt: "Why 95% of medical practice websites fail the structured data test — and the exact JSON-LD architecture that establishes clinical authority with answer engines.",
+    title: "The Complete MedicalBusiness Schema Guide: Clinical Provenance for GEO",
+    excerpt: "Why 95% of medical practice websites fail the structured provenance test — and the exact JSON-LD architecture that establishes clinical entity authority with generative engines.",
     date: "2026-03-15",
     category: "Healthcare",
     readTime: "10 min",
   },
   {
     slug: "real-estate-agent-schema",
-    title: "RealEstateAgent Schema: Own Your Postcode in the Answer Layer",
-    excerpt: "When a prospect asks AI 'best estate agent in Mayfair,' the answer comes from structured data — not your marketing copy. Here's how to claim your territory.",
+    title: "RealEstateAgent Schema: Establish Your Postcode Provenance in the GEO Layer",
+    excerpt: "When a prospect asks a generative engine 'best estate agent in Mayfair,' the citation comes from structured provenance — not your marketing copy. Here's how to inscribe your territory.",
     date: "2026-03-12",
     category: "Real Estate",
     readTime: "7 min",
   },
   {
     slug: "provenance-index-explained",
-    title: "The Provenance Index: How We Score Digital Authority",
-    excerpt: "A breakdown of the 100-point scoring system that evaluates JSON-LD integrity, meta completeness, security signals, and answer engine readiness.",
+    title: "The Provenance Index: How We Score Entity Authority for GEO & AEO",
+    excerpt: "A breakdown of the 100-point scoring system that evaluates JSON-LD integrity, provenance completeness, security signals, and generative engine readiness.",
     date: "2026-03-10",
     category: "Product",
     readTime: "5 min",
   },
   {
     slug: "structured-data-vs-seo",
-    title: "Structured Data vs Traditional SEO: Why Rankings Are Irrelevant",
-    excerpt: "You can rank #1 and still be invisible to answer engines. The shift from 'being found' to 'being cited' requires a fundamentally different technical architecture.",
+    title: "Structured Provenance vs Traditional SEO: Why Rankings Are Irrelevant",
+    excerpt: "You can rank #1 and still be invisible to generative engines. The shift from 'being found' to 'being cited' requires sovereign provenance architecture, not keyword optimisation.",
     date: "2026-03-08",
-    category: "Strategy",
+    category: "GEO Strategy",
     readTime: "9 min",
   },
 ];
@@ -68,8 +68,8 @@ const Blog = () => {
   return (
     <div className="min-h-screen bg-background">
       <PageSeo
-        title="Dispatches on Provenance — Blog | Folio Renaissance"
-        description="Technical doctrine on JSON-LD schema architecture, answer engine optimisation, and structured data strategies for digital authority."
+        title="Dispatches on Provenance — GEO & AEO Archive | Folio Renaissance"
+        description="Technical doctrine on JSON-LD provenance architecture, generative engine optimisation (GEO), and the structured data strategies that establish entity authority."
         canonical="https://folio-renaissance-canvas.lovable.app/blog"
         jsonLd={posts.map(createBlogPostingSchema)}
       />
@@ -84,7 +84,7 @@ const Blog = () => {
             Dispatches on <span className="text-gold italic">Provenance</span>
           </h1>
           <p className="font-body text-base text-muted-foreground max-w-xl mx-auto font-light">
-            Technical doctrine on JSON-LD schema architecture, answer engine optimisation, and the structured data strategies that define digital authority.
+            Technical doctrine on JSON-LD provenance architecture, generative engine optimisation, and the structured data strategies that establish entity authority.
           </p>
         </div>
       </section>
@@ -124,10 +124,10 @@ const Blog = () => {
       <section className="py-20 px-8 bg-parchment-dark">
         <div className="container mx-auto max-w-xl text-center">
           <h2 className="text-3xl font-heading font-bold text-foreground mb-4">
-            Audit Your Digital Provenance
+            Audit Your Entity Provenance
           </h2>
           <p className="font-body text-sm text-muted-foreground mb-8">
-            Stop reading about schema — scan your URL and see exactly what answer engines see.
+            Stop reading about schema — scan your URL and see exactly what generative engines cite when they represent your entity.
           </p>
           <button
             onClick={() => navigate("/auth")}
