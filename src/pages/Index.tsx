@@ -23,6 +23,7 @@ const Index = () => {
       <HeroSection />
       <AuditResults />
       <PricingSection />
+      <Footer />
     </div>
   );
 };
