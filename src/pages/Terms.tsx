@@ -1,7 +1,24 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { PageSeo } from "@/components/JsonLd";
+
+const BASE_URL = "https://folio-renaissance-canvas.lovable.app";
 
 const Terms = () => (
+  <>
+    <PageSeo
+      title="Terms of Service | Folio Renaissance"
+      description="Review the terms governing your use of Folio Renaissance provenance scanning, schema certification, and subscription services."
+      canonical={`${BASE_URL}/terms`}
+      jsonLd={{
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "Terms of Service",
+        "description": "Folio Renaissance terms of service covering usage, payments, intellectual property, and liability.",
+        "url": `${BASE_URL}/terms`,
+        "isPartOf": { "@type": "WebSite", "name": "Folio Renaissance" },
+      }}
+    />
   <div className="min-h-screen bg-background">
     <Header />
     <section className="pt-32 pb-16 px-8">
