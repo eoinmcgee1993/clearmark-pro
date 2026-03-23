@@ -1,0 +1,70 @@
+import { useNavigate, useLocation } from "react-router-dom";
+
+const Footer = () => {
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  const scrollToPricing = () => {
+    if (location.pathname === "/") {
+      document.getElementById("pricing")?.scrollIntoView({ behavior: "smooth" });
+    } else {
+      navigate("/#pricing");
+    }
+  };
+
+  return (
+    <footer className="border-t border-border bg-background py-16 px-8">
+      <div className="container mx-auto max-w-5xl">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+          <div>
+            <span className="font-heading text-lg tracking-[0.25em] font-bold text-foreground">
+              FOLIO RENAISSANCE
+            </span>
+            <p className="font-body text-xs text-muted-foreground mt-3 leading-relaxed max-w-xs">
+              The definitive architectural record for elite clinical and property brands.
+            </p>
+          </div>
+
+          <div>
+            <span className="font-body text-[10px] tracking-[0.3em] uppercase text-muted-foreground mb-4 block">
+              Navigation
+            </span>
+            <nav className="flex flex-col gap-2.5">
+              <button onClick={scrollToPricing} className="font-body text-sm text-foreground hover:text-gold transition-colors text-left">
+                Pricing
+              </button>
+              <button onClick={() => navigate("/blog")} className="font-body text-sm text-foreground hover:text-gold transition-colors text-left">
+                Blog
+              </button>
+              <button onClick={() => navigate("/auth")} className="font-body text-sm text-foreground hover:text-gold transition-colors text-left">
+                Sign In
+              </button>
+            </nav>
+          </div>
+
+          <div>
+            <span className="font-body text-[10px] tracking-[0.3em] uppercase text-muted-foreground mb-4 block">
+              Legal
+            </span>
+            <nav className="flex flex-col gap-2.5">
+              <button onClick={() => navigate("/privacy")} className="font-body text-sm text-foreground hover:text-gold transition-colors text-left">
+                Privacy Policy
+              </button>
+              <button onClick={() => navigate("/terms")} className="font-body text-sm text-foreground hover:text-gold transition-colors text-left">
+                Terms of Service
+              </button>
+            </nav>
+          </div>
+        </div>
+
+        <div className="border-t border-border pt-8 text-center">
+          <p className="font-body text-[11px] tracking-[0.15em] text-muted-foreground italic">
+            © 2026 Folio Renaissance. Veritas in Registro. Virtus in Nomine.
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+};
+
+export default Footer;
