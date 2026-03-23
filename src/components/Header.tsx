@@ -7,6 +7,15 @@ interface HeaderProps {
 
 const Header = ({ onSignOut, showAuth }: HeaderProps) => {
   const navigate = useNavigate();
+  const location = useLocation();
+
+  const scrollToPricing = () => {
+    if (location.pathname === "/") {
+      document.getElementById("pricing")?.scrollIntoView({ behavior: "smooth" });
+    } else {
+      navigate("/#pricing");
+    }
+  };
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b gold-border-subtle">
