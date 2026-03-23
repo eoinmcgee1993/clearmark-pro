@@ -1,53 +1,45 @@
 import { useEffect } from "react";
+import { Helmet } from "react-helmet-async";
 
 interface JsonLdProps {
   data: Record<string, any>;
 }
 
 const JsonLd = ({ data }: JsonLdProps) => {
-  useEffect(() => {
-    const script = document.createElement("script");
-    script.type = "application/ld+json";
-    script.textContent = JSON.stringify(data);
-    document.head.appendChild(script);
-    return () => {
-      document.head.removeChild(script);
-    };
-  }, [data]);
-
-  return null;
+  return (
+    <Helmet>
+      <script type="application/ld+json">{JSON.stringify(data)}</script>
+    </Helmet>
+  );
 };
 
 export default JsonLd;
 
-export const organizationSchema = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "Folio Renaissance",
-  "url": "https://folio-renaissance-canvas.lovable.app",
-  "description": "JSON-LD schema auditor and answer engine visibility platform for elite medical practices and real estate agencies.",
-  "foundingDate": "2026",
-  "knowsAbout": [
-    "JSON-LD Structured Data",
-    "Answer Engine Optimisation",
-    "Schema.org Architecture",
-    "Medical Practice SEO",
-    "Real Estate Agent SEO"
-  ],
-  "sameAs": [],
-};
+// Page-specific SEO wrapper
+interface PageSeoProps {
+  title: string;
+  description: string;
+  canonical?: string;
+  jsonLd?: Record<string, any> | Record<string, any>[];
+}
 
-export const websiteSchema = {
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "Folio Renaissance",
-  "url": "https://folio-renaissance-canvas.lovable.app",
-  "description": "Audit your JSON-LD structured data, answer engine visibility, and digital provenance.",
-  "potentialAction": {
-    "@type": "SearchAction",
-    "target": "https://folio-renaissance-canvas.lovable.app/scan?url={search_term_string}",
-    "query-input": "required name=search_term_string",
-  },
+export const PageSeo = ({ title, description, canonical, jsonLd }: PageSeoProps) => {
+  const schemas = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
+  
+  return (
+    <Helmet>
+      <title>{title}</title>
+      <meta name="description" content={description} />
+      {canonical && <link rel="canonical" href={canonical} />}
+      <meta property="og:title" content={title} />
+      <meta property="og:description" content={description} />
+      <meta name="twitter:title" content={title} />
+      <meta name="twitter:description" content={description} />
+      {schemas.map((schema, i) => (
+        <script key={i} type="application/ld+json">{JSON.stringify(schema)}</script>
+      ))}
+    </Helmet>
+  );
 };
 
 export const createBlogPostingSchema = (post: {
