@@ -9,9 +9,10 @@ interface ScanResultsProps {
   unlocked: boolean;
   onSubscribe: () => void;
   onUnlock: () => void;
+  onManageBilling: () => void;
 }
 
-const ScanResults = ({ result, subscribed, unlocked, onSubscribe, onUnlock }: ScanResultsProps) => {
+const ScanResults = ({ result, subscribed, unlocked, onSubscribe, onUnlock, onManageBilling }: ScanResultsProps) => {
   const [sealLoading, setSealLoading] = useState(false);
   const circumference = 2 * Math.PI * 54;
   const offset = circumference - (result.score / 100) * circumference;
