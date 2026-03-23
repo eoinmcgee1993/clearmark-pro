@@ -57,6 +57,18 @@ const Header = ({ onSignOut, showAuth }: HeaderProps) => {
           ) : (
             <>
               <button
+                onClick={() => navigate("/sample-report")}
+                className="font-body text-xs tracking-[0.2em] uppercase text-muted-foreground hover:text-foreground transition-colors"
+              >
+                Sample Report
+              </button>
+              <button
+                onClick={() => navigate("/blog")}
+                className="font-body text-xs tracking-[0.2em] uppercase text-muted-foreground hover:text-foreground transition-colors"
+              >
+                Blog
+              </button>
+              <button
                 onClick={scrollToPricing}
                 className="font-body text-xs tracking-[0.2em] uppercase text-muted-foreground hover:text-foreground transition-colors"
               >
