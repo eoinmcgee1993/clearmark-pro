@@ -36,6 +36,8 @@ const App = () => (
             <Route path="/json-ld-for-real-estate" element={<JsonLdRealEstate />} />
             <Route path="/blog" element={<Blog />} />
             <Route path="/vault" element={<Vault />} />
+            <Route path="/privacy" element={<Privacy />} />
+            <Route path="/terms" element={<Terms />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
