@@ -13,6 +13,14 @@ interface BlogPost {
 
 const posts: BlogPost[] = [
   {
+    slug: "geo-vs-aeo-explained",
+    title: "GEO vs AEO: The Distinction That Defines Your Provenance Strategy",
+    excerpt: "Generative Engine Optimisation and Answer Engine Optimisation are not synonyms. GEO concerns how AI models synthesise and cite your entity; AEO concerns how structured answers surface in search. Conflating them costs you authority in both layers.",
+    date: "2026-03-22",
+    category: "GEO Strategy",
+    readTime: "8 min",
+  },
+  {
     slug: "what-is-answer-engine-optimization",
     title: "What Is Answer Engine Optimisation? The Post-SEO Provenance Paradigm",
     excerpt: "Generative engines don't rank pages — they synthesise answers from structured provenance. If your entity lacks machine-readable authority inscriptions, you have no representation in the answer layer.",
