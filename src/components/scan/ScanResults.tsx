@@ -207,6 +207,21 @@ const ScanResults = ({ result, subscribed, unlocked, onSubscribe, onUnlock, onMa
                 </button>
               </div>
             )}
+
+            {subscribed && (
+              <div className="gold-border-subtle p-8 shadow-card max-w-lg mx-auto">
+                <h4 className="font-heading text-xl font-bold text-foreground mb-2">Subscription Active</h4>
+                <p className="font-body text-sm text-muted-foreground mb-4">
+                  You have unlimited access to all scan results and provenance monitoring.
+                </p>
+                <button
+                  onClick={onManageBilling}
+                  className="gold-border px-8 py-3.5 font-body text-xs tracking-[0.2em] uppercase text-foreground transition-all duration-300 hover:bg-parchment-dark"
+                >
+                  Manage Subscription
+                </button>
+              </div>
+            )}
           </div>
         </>
       )}
