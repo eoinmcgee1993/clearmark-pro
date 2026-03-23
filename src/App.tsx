@@ -8,6 +8,7 @@ import Index from "./pages/Index.tsx";
 import Vault from "./pages/Vault.tsx";
 import Auth from "./pages/Auth.tsx";
 import Scan from "./pages/Scan.tsx";
+import History from "./pages/History.tsx";
 import JsonLdMedical from "./pages/JsonLdMedical.tsx";
 import JsonLdRealEstate from "./pages/JsonLdRealEstate.tsx";
 import Blog from "./pages/Blog.tsx";
@@ -26,6 +27,7 @@ const App = () => (
             <Route path="/" element={<Index />} />
             <Route path="/auth" element={<Auth />} />
             <Route path="/scan" element={<Scan />} />
+            <Route path="/history" element={<History />} />
             <Route path="/json-ld-for-medical-practices" element={<JsonLdMedical />} />
             <Route path="/json-ld-for-real-estate" element={<JsonLdRealEstate />} />
             <Route path="/blog" element={<Blog />} />

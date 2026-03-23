@@ -1,4 +1,5 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -323,6 +324,32 @@ serve(async (req) => {
       performance: perf,
     };
     
+    // Save to scan_history if user is authenticated
+    const authHeader = req.headers.get("Authorization");
+    if (authHeader) {
+      try {
+        const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
+        const supabaseKey = Deno.env.get("SUPABASE_ANON_KEY")!;
+        const supabase = createClient(supabaseUrl, supabaseKey, {
+          global: { headers: { Authorization: authHeader } },
+        });
+        const { data: { user } } = await supabase.auth.getUser();
+        if (user) {
+          await supabase.from("scan_history").insert({
+            user_id: user.id,
+            url: targetUrl,
+            score,
+            findings,
+            json_ld: result.jsonLd,
+            meta,
+            performance: perf,
+          });
+        }
+      } catch (saveErr) {
+        console.error("[SCAN-URL] Failed to save history:", saveErr);
+      }
+    }
+
     return new Response(JSON.stringify(result), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
