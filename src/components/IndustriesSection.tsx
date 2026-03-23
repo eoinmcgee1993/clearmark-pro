@@ -16,13 +16,13 @@ const IndustriesSection = () => {
       <div className="container mx-auto max-w-4xl">
         <div className="text-center mb-16 animate-fade-in">
           <span className="inline-block font-body text-[10px] tracking-[0.4em] uppercase text-muted-foreground mb-4">
-            Schema by Industry
+            Schema Architectures
           </span>
           <h2 className="text-4xl md:text-5xl font-heading font-bold text-foreground mb-4">
-            Built for <span className="text-gold italic">Your</span> Vertical
+            Inscriptions by <span className="text-gold italic">Discipline</span>
           </h2>
           <p className="font-body text-sm text-muted-foreground max-w-lg mx-auto">
-            Every industry has unique schema requirements. Explore how JSON-LD architecture differs across sectors.
+            Each discipline demands its own schema architecture. Explore how structured provenance differs across sovereign verticals.
           </p>
         </div>
 
