@@ -124,10 +124,10 @@ const Blog = () => {
       <section className="py-20 px-8 bg-parchment-dark">
         <div className="container mx-auto max-w-xl text-center">
           <h2 className="text-3xl font-heading font-bold text-foreground mb-4">
-            Audit Your Digital Provenance
+            Audit Your Entity Provenance
           </h2>
           <p className="font-body text-sm text-muted-foreground mb-8">
-            Stop reading about schema — scan your URL and see exactly what answer engines see.
+            Stop reading about schema — scan your URL and see exactly what generative engines cite when they represent your entity.
           </p>
           <button
             onClick={() => navigate("/auth")}
