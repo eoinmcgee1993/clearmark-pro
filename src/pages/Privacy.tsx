@@ -1,7 +1,24 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { PageSeo } from "@/components/JsonLd";
+
+const BASE_URL = "https://folio-renaissance-canvas.lovable.app";
 
 const Privacy = () => (
+  <>
+    <PageSeo
+      title="Privacy Policy | Folio Renaissance"
+      description="Learn how Folio Renaissance collects, uses, and protects your personal information when using our provenance scanning and schema certification services."
+      canonical={`${BASE_URL}/privacy`}
+      jsonLd={{
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "Privacy Policy",
+        "description": "Folio Renaissance privacy policy covering data collection, usage, storage, and your rights.",
+        "url": `${BASE_URL}/privacy`,
+        "isPartOf": { "@type": "WebSite", "name": "Folio Renaissance" },
+      }}
+    />
   <div className="min-h-screen bg-background">
     <Header />
     <section className="pt-32 pb-16 px-8">
@@ -52,6 +69,7 @@ const Privacy = () => (
     </section>
     <Footer />
   </div>
+  </>
 );
 
 export default Privacy;
