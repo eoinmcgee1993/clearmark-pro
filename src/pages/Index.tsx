@@ -3,6 +3,7 @@ import { useLocation } from "react-router-dom";
 import Header from "@/components/Header";
 import HeroSection from "@/components/HeroSection";
 import AuditResults from "@/components/AuditResults";
+import IndustriesSection from "@/components/IndustriesSection";
 import PricingSection from "@/components/PricingSection";
 import Footer from "@/components/Footer";
 
@@ -22,6 +23,7 @@ const Index = () => {
       <Header />
       <HeroSection />
       <AuditResults />
+      <IndustriesSection />
       <PricingSection />
       <Footer />
     </div>
