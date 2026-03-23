@@ -1,6 +1,7 @@
 import Header from "@/components/Header";
 import HeroSection from "@/components/HeroSection";
 import AuditResults from "@/components/AuditResults";
+import PricingSection from "@/components/PricingSection";
 
 const Index = () => {
   return (
@@ -8,6 +9,7 @@ const Index = () => {
       <Header />
       <HeroSection />
       <AuditResults />
+      <PricingSection />
     </div>
   );
 };
