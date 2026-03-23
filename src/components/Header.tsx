@@ -33,6 +33,12 @@ const Header = ({ onSignOut, showAuth }: HeaderProps) => {
                 History
               </button>
               <button
+                onClick={() => navigate("/account")}
+                className="font-body text-xs tracking-[0.2em] uppercase text-muted-foreground hover:text-foreground transition-colors"
+              >
+                Account
+              </button>
+              <button
                 onClick={onSignOut}
                 className="gold-border px-6 py-2.5 font-body text-xs tracking-[0.2em] uppercase text-gold transition-all duration-300 hover:bg-primary hover:text-primary-foreground hover:shadow-soft"
               >
