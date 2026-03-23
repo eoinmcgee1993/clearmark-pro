@@ -1,0 +1,1 @@
+CREATE POLICY "Service role can update scans" ON public.scan_history FOR UPDATE USING (true) WITH CHECK (true);
