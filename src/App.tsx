@@ -16,6 +16,7 @@ import Blog from "./pages/Blog.tsx";
 import Privacy from "./pages/Privacy.tsx";
 import Terms from "./pages/Terms.tsx";
 import NotFound from "./pages/NotFound.tsx";
+import SampleReport from "./pages/SampleReport.tsx";
 
 const queryClient = new QueryClient();
 
@@ -30,6 +31,7 @@ const App = () => (
             <Route path="/" element={<Index />} />
             <Route path="/auth" element={<Auth />} />
             <Route path="/scan" element={<Scan />} />
+            <Route path="/sample-report" element={<SampleReport />} />
             <Route path="/history" element={<History />} />
             <Route path="/account" element={<Account />} />
             <Route path="/json-ld-for-medical-practices" element={<JsonLdMedical />} />

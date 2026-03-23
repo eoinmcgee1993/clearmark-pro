@@ -1,19 +1,48 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { supabase } from "@/integrations/supabase/client";
+import { toast } from "sonner";
+import ScanLoading from "@/components/scan/ScanLoading";
 import restoredHeart from "@/assets/restored-heart.png";
 
 const HeroSection = () => {
   const navigate = useNavigate();
   const [url, setUrl] = useState("");
+  const [scanning, setScanning] = useState(false);
+  const [scoreResult, setScoreResult] = useState<{ score: number; url: string } | null>(null);
 
-  const handleScan = (e: React.FormEvent) => {
+  const handleScan = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (url.trim()) {
-      navigate(`/auth?redirect=/scan&url=${encodeURIComponent(url.trim())}`);
-    } else {
-      navigate("/auth");
+    const trimmed = url.trim();
+    if (!trimmed) return;
+
+    setScanning(true);
+    setScoreResult(null);
+    try {
+      const { data, error } = await supabase.functions.invoke("scan-url", {
+        body: { url: trimmed },
+      });
+      if (error) throw error;
+      if (data?.error) throw new Error(data.error);
+      setScoreResult({ score: data.score, url: data.url });
+    } catch (err: any) {
+      toast.error(err.message || "Scan failed. Please check the URL and try again.");
+    } finally {
+      setScanning(false);
     }
   };
+
+  const scoreLabel =
+    scoreResult && scoreResult.score >= 80 ? "Provenance Verified" :
+    scoreResult && scoreResult.score >= 50 ? "Partial Alignment" :
+    "Identity Divergence Detected";
+
+  const scoreColor =
+    scoreResult && scoreResult.score >= 80 ? "text-green-600" :
+    scoreResult && scoreResult.score >= 50 ? "text-yellow-600" :
+    "text-gold";
+
+  const circumference = 2 * Math.PI * 54;
 
   return (
     <section className="min-h-screen flex items-center pt-24 pb-16 px-8">
@@ -22,18 +51,18 @@ const HeroSection = () => {
           {/* Text Side */}
           <div className="text-center lg:text-left animate-fade-in lg:pr-16">
             <span className="inline-block font-body text-[10px] tracking-[0.4em] uppercase text-muted-foreground mb-6">
-              A Digital Archive for the Discerning
+              AI Search Visibility Audit
             </span>
 
             <h1 className="text-5xl md:text-6xl lg:text-7xl font-heading font-bold text-foreground leading-[0.95] mb-8">
-              Your Legacy,
+              See What AI Knows
               <br />
-              <span className="text-gold italic">Inscribed.</span>
+              <span className="text-gold italic">About You.</span>
             </h1>
 
             <p className="font-body text-base md:text-lg text-muted-foreground leading-relaxed max-w-lg mx-auto lg:mx-0 mb-12 font-light">
-              The definitive architectural record for elite clinical and property
-              brands. Scan your URL to audit your provenance across the Global Answer Layers.
+              ChatGPT, Perplexity, and Google AI are answering questions about your business right now.
+              Scan your URL to find out if they're getting it right.
             </p>
 
             {/* URL Input */}
@@ -47,14 +76,58 @@ const HeroSection = () => {
               />
               <button
                 type="submit"
-                className="bg-primary text-primary-foreground px-8 py-3.5 font-body text-xs tracking-[0.2em] uppercase transition-all duration-300 hover:shadow-elevated shrink-0"
+                disabled={scanning}
+                className="bg-primary text-primary-foreground px-8 py-3.5 font-body text-xs tracking-[0.2em] uppercase transition-all duration-300 hover:shadow-elevated shrink-0 disabled:opacity-60"
               >
-                Scan Now
+                {scanning ? "Scanning…" : "Scan Now"}
               </button>
             </form>
             <p className="font-body text-xs text-muted-foreground lg:text-left text-center">
-              Free audit · Login required · Results in seconds
+              Free instant score · No login required ·{" "}
+              <a href="/sample-report" className="text-primary underline underline-offset-2 hover:text-primary/80 transition-colors">
+                See a sample report
+              </a>
             </p>
+
+            {/* Inline Score Result */}
+            {scanning && (
+              <div className="mt-8">
+                <ScanLoading />
+              </div>
+            )}
+            {scoreResult && !scanning && (
+              <div className="mt-8 gold-border-subtle p-8 shadow-card animate-fade-in">
+                <div className="flex items-center gap-8">
+                  <div className="relative w-28 h-28 shrink-0">
+                    <svg className="w-full h-full -rotate-90" viewBox="0 0 120 120">
+                      <circle cx="60" cy="60" r="54" fill="none" className="stroke-parchment-dark" strokeWidth="6" />
+                      <circle cx="60" cy="60" r="54" fill="none" className="stroke-gold" strokeWidth="6" strokeLinecap="round"
+                        strokeDasharray={circumference}
+                        strokeDashoffset={circumference - (scoreResult.score / 100) * circumference}
+                        style={{ transition: "stroke-dashoffset 1.5s ease-out" }}
+                      />
+                    </svg>
+                    <div className="absolute inset-0 flex flex-col items-center justify-center">
+                      <span className="font-heading text-2xl font-bold text-foreground">{scoreResult.score}</span>
+                      <span className="font-body text-[8px] tracking-[0.15em] uppercase text-muted-foreground">of 100</span>
+                    </div>
+                  </div>
+                  <div className="flex-1">
+                    <span className={`font-body text-[10px] tracking-[0.3em] uppercase ${scoreColor} block mb-1`}>
+                      Provenance Index
+                    </span>
+                    <h3 className="font-heading text-xl font-bold text-foreground mb-2">{scoreLabel}</h3>
+                    <p className="font-body text-xs text-muted-foreground mb-4">{scoreResult.url}</p>
+                    <button
+                      onClick={() => navigate(`/auth?redirect=/scan&url=${encodeURIComponent(scoreResult.url)}`)}
+                      className="bg-primary text-primary-foreground px-6 py-2.5 font-body text-[10px] tracking-[0.2em] uppercase transition-all duration-300 hover:shadow-elevated"
+                    >
+                      Sign In for Full Report →
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
 
           {/* Image Side */}
