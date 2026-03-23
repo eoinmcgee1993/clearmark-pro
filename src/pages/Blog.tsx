@@ -84,7 +84,7 @@ const Blog = () => {
             Dispatches on <span className="text-gold italic">Provenance</span>
           </h1>
           <p className="font-body text-base text-muted-foreground max-w-xl mx-auto font-light">
-            Technical doctrine on JSON-LD schema architecture, answer engine optimisation, and the structured data strategies that define digital authority.
+            Technical doctrine on JSON-LD provenance architecture, generative engine optimisation, and the structured data strategies that establish entity authority.
           </p>
         </div>
       </section>
