@@ -1,4 +1,5 @@
 import Header from "@/components/Header";
+import JsonLd, { medicalPageSchema } from "@/components/JsonLd";
 import { useNavigate } from "react-router-dom";
 
 const JsonLdMedical = () => {
@@ -15,6 +16,7 @@ const JsonLdMedical = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <JsonLd data={medicalPageSchema} />
       <Header />
 
       {/* Hero */}

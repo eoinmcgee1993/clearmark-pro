@@ -1,4 +1,5 @@
 import Header from "@/components/Header";
+import JsonLd, { createBlogPostingSchema } from "@/components/JsonLd";
 import { useNavigate } from "react-router-dom";
 
 interface BlogPost {
@@ -66,6 +67,9 @@ const Blog = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      {posts.map((post) => (
+        <JsonLd key={post.slug} data={createBlogPostingSchema(post)} />
+      ))}
       <Header />
 
       <section className="pt-32 pb-12 px-8">
