@@ -15,7 +15,7 @@ const Footer = () => {
   return (
     <footer className="border-t border-border bg-background py-16 px-8">
       <div className="container mx-auto max-w-5xl">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
           <div>
             <span className="font-heading text-lg tracking-[0.25em] font-bold text-foreground">
               FOLIO RENAISSANCE
