@@ -51,18 +51,18 @@ const HeroSection = () => {
           {/* Text Side */}
           <div className="text-center lg:text-left animate-fade-in lg:pr-16">
             <span className="inline-block font-body text-[10px] tracking-[0.4em] uppercase text-muted-foreground mb-6">
-              GEO & Answer Engine Optimization
+              Generative & Answer Engine Provenance
             </span>
 
             <h1 className="text-5xl md:text-6xl lg:text-7xl font-heading font-bold text-foreground leading-[0.95] mb-8">
-              Own Your Answer
+              Establish Your
               <br />
-              <span className="text-gold italic">Engine Presence.</span>
+              <span className="text-gold italic">Answer Engine Authority.</span>
             </h1>
 
             <p className="font-body text-base md:text-lg text-muted-foreground leading-relaxed max-w-lg mx-auto lg:mx-0 mb-12 font-light">
-              Search has evolved from links to answers. ChatGPT, Perplexity, and Google now decide how your brand is represented.
-              Audit your URL to see exactly what they surface — and what they miss.
+              The discovery layer has shifted from ranked links to generated answers.
+              Audit your provenance to understand how answer engines represent your entity — and where alignment is absent.
             </p>
 
             {/* URL Input */}
