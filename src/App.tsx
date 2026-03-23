@@ -7,6 +7,9 @@ import Index from "./pages/Index.tsx";
 import Vault from "./pages/Vault.tsx";
 import Auth from "./pages/Auth.tsx";
 import Scan from "./pages/Scan.tsx";
+import JsonLdMedical from "./pages/JsonLdMedical.tsx";
+import JsonLdRealEstate from "./pages/JsonLdRealEstate.tsx";
+import Blog from "./pages/Blog.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
 const queryClient = new QueryClient();
@@ -21,6 +24,9 @@ const App = () => (
           <Route path="/" element={<Index />} />
           <Route path="/auth" element={<Auth />} />
           <Route path="/scan" element={<Scan />} />
+          <Route path="/json-ld-for-medical-practices" element={<JsonLdMedical />} />
+          <Route path="/json-ld-for-real-estate" element={<JsonLdRealEstate />} />
+          <Route path="/blog" element={<Blog />} />
           <Route path="/vault" element={<Vault />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
