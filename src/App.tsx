@@ -8,6 +8,7 @@ import Index from "./pages/Index.tsx";
 import Vault from "./pages/Vault.tsx";
 import Auth from "./pages/Auth.tsx";
 import Scan from "./pages/Scan.tsx";
+import Account from "./pages/Account.tsx";
 import History from "./pages/History.tsx";
 import JsonLdMedical from "./pages/JsonLdMedical.tsx";
 import JsonLdRealEstate from "./pages/JsonLdRealEstate.tsx";
