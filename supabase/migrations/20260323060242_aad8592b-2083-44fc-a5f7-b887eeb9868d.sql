@@ -1,0 +1,1 @@
+ALTER TABLE public.scan_history ADD COLUMN paid boolean NOT NULL DEFAULT false;

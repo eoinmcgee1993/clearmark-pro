@@ -6,13 +6,17 @@ import { useState } from "react";
 interface ScanResultsProps {
   result: ScanResult;
   subscribed: boolean;
+  unlocked: boolean;
   onSubscribe: () => void;
+  onUnlock: () => void;
 }
 
-const ScanResults = ({ result, subscribed, onSubscribe }: ScanResultsProps) => {
+const ScanResults = ({ result, subscribed, unlocked, onSubscribe, onUnlock }: ScanResultsProps) => {
   const [sealLoading, setSealLoading] = useState(false);
   const circumference = 2 * Math.PI * 54;
   const offset = circumference - (result.score / 100) * circumference;
+
+  const isPaid = unlocked || subscribed;
 
   const scoreLabel =
     result.score >= 80 ? "Provenance Verified" :
@@ -39,7 +43,7 @@ const ScanResults = ({ result, subscribed, onSubscribe }: ScanResultsProps) => {
 
   return (
     <div className="animate-fade-in">
-      {/* Score Gauge */}
+      {/* Score Gauge — always visible */}
       <div className="gold-border-subtle p-10 md:p-14 shadow-card mb-10">
         <div className="flex flex-col items-center">
           <div className="relative w-36 h-36 mb-8">
@@ -71,98 +75,140 @@ const ScanResults = ({ result, subscribed, onSubscribe }: ScanResultsProps) => {
         </div>
       </div>
 
-      {/* Meta Summary */}
-      <div className="gold-border-subtle p-6 md:p-8 shadow-soft mb-6">
-        <h4 className="font-heading text-lg font-bold text-foreground mb-4">Page Identity</h4>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 font-body text-sm">
-          <div>
-            <span className="text-muted-foreground text-[10px] tracking-[0.15em] uppercase block mb-1">Title</span>
-            <p className="text-foreground">{result.meta.title || "—"}</p>
-          </div>
-          <div>
-            <span className="text-muted-foreground text-[10px] tracking-[0.15em] uppercase block mb-1">Description</span>
-            <p className="text-foreground">{result.meta.description?.substring(0, 120) || "—"}</p>
-          </div>
-          <div>
-            <span className="text-muted-foreground text-[10px] tracking-[0.15em] uppercase block mb-1">Schema Types</span>
-            <p className="text-foreground">{result.jsonLd.types.length > 0 ? result.jsonLd.types.join(", ") : "None detected"}</p>
-          </div>
-          <div>
-            <span className="text-muted-foreground text-[10px] tracking-[0.15em] uppercase block mb-1">Response</span>
-            <p className="text-foreground">{result.performance.statusCode} · {result.performance.responseTime}ms</p>
+      {/* Paywall gate */}
+      {!isPaid ? (
+        <div className="text-center py-16">
+          <div className="gold-border-subtle p-10 md:p-14 shadow-card max-w-lg mx-auto">
+            <span className="inline-block font-body text-[10px] tracking-[0.4em] uppercase text-muted-foreground mb-4">
+              Full Results Locked
+            </span>
+            <h3 className="font-heading text-2xl font-bold text-foreground mb-3">
+              Unlock Your Diagnostic Report
+            </h3>
+            <p className="font-body text-sm text-muted-foreground mb-8 max-w-sm mx-auto">
+              Your Provenance Index has been calculated. Unlock the full diagnostic findings, JSON-LD analysis, and actionable recommendations.
+            </p>
+            <button
+              onClick={onUnlock}
+              className="bg-primary text-primary-foreground px-12 py-5 font-body text-sm tracking-[0.2em] uppercase transition-all duration-300 hover:shadow-elevated active:scale-[0.98]"
+            >
+              Unlock Full Report — $9
+            </button>
+            <p className="mt-3 font-body text-[10px] text-muted-foreground tracking-wider">
+              One-time payment · Secure checkout via Stripe
+            </p>
+
+            {!subscribed && (
+              <div className="mt-8 pt-8 border-t border-border">
+                <p className="font-body text-xs text-muted-foreground mb-3">
+                  Or get unlimited scans with Provenance Monitoring
+                </p>
+                <button
+                  onClick={onSubscribe}
+                  className="gold-border px-8 py-3.5 font-body text-xs tracking-[0.2em] uppercase text-foreground transition-all duration-300 hover:bg-parchment-dark"
+                >
+                  Subscribe — $49/month
+                </button>
+              </div>
+            )}
           </div>
         </div>
-      </div>
-
-      {/* Findings */}
-      <div className="space-y-4 mb-14">
-        <h4 className="font-heading text-lg font-bold text-foreground mb-2">Diagnostic Findings</h4>
-        {result.findings.map((finding, i) => (
-          <div
-            key={finding.id}
-            className="gold-border-subtle p-6 md:p-8 shadow-soft animate-fade-in flex gap-6"
-            style={{ animationDelay: `${0.1 * (i + 1)}s` }}
-          >
-            <div className="shrink-0">
-              <span className={`font-heading text-2xl font-bold ${
-                finding.severity === "critical" ? "text-destructive" :
-                finding.severity === "warning" ? "text-gold-light" :
-                "text-green-500"
-              }`}>
-                {finding.id}
-              </span>
-            </div>
-            <div>
-              <div className="flex items-center gap-2 mb-1">
-                <h4 className="font-heading text-lg font-bold text-foreground">{finding.title}</h4>
-                <span className={`font-body text-[9px] tracking-[0.15em] uppercase px-2 py-0.5 ${
-                  finding.severity === "critical" ? "bg-destructive/10 text-destructive" :
-                  finding.severity === "warning" ? "bg-gold/10 text-gold" :
-                  "bg-green-500/10 text-green-600"
-                }`}>
-                  {finding.severity}
-                </span>
+      ) : (
+        <>
+          {/* Meta Summary */}
+          <div className="gold-border-subtle p-6 md:p-8 shadow-soft mb-6">
+            <h4 className="font-heading text-lg font-bold text-foreground mb-4">Page Identity</h4>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 font-body text-sm">
+              <div>
+                <span className="text-muted-foreground text-[10px] tracking-[0.15em] uppercase block mb-1">Title</span>
+                <p className="text-foreground">{result.meta.title || "—"}</p>
               </div>
-              <p className="font-body text-sm text-muted-foreground font-light leading-relaxed">
-                {finding.description}
-              </p>
+              <div>
+                <span className="text-muted-foreground text-[10px] tracking-[0.15em] uppercase block mb-1">Description</span>
+                <p className="text-foreground">{result.meta.description?.substring(0, 120) || "—"}</p>
+              </div>
+              <div>
+                <span className="text-muted-foreground text-[10px] tracking-[0.15em] uppercase block mb-1">Schema Types</span>
+                <p className="text-foreground">{result.jsonLd.types.length > 0 ? result.jsonLd.types.join(", ") : "None detected"}</p>
+              </div>
+              <div>
+                <span className="text-muted-foreground text-[10px] tracking-[0.15em] uppercase block mb-1">Response</span>
+                <p className="text-foreground">{result.performance.statusCode} · {result.performance.responseTime}ms</p>
+              </div>
             </div>
           </div>
-        ))}
-      </div>
 
-      {/* CTAs */}
-      <div className="text-center space-y-6">
-        {result.score < 80 && (
-          <div>
-            <button
-              onClick={handleSealFolio}
-              disabled={sealLoading}
-              className="bg-primary text-primary-foreground px-12 py-5 font-body text-sm tracking-[0.2em] uppercase transition-all duration-300 hover:shadow-elevated active:scale-[0.98] disabled:opacity-60"
-            >
-              {sealLoading ? "Processing…" : "Seal the Master Folio ($499)"}
-            </button>
-            <p className="mt-3 font-body text-xs text-muted-foreground">
-              One-time · Includes JSON-LD Schema + Answer Registry + Certificate
-            </p>
+          {/* Findings */}
+          <div className="space-y-4 mb-14">
+            <h4 className="font-heading text-lg font-bold text-foreground mb-2">Diagnostic Findings</h4>
+            {result.findings.map((finding, i) => (
+              <div
+                key={finding.id}
+                className="gold-border-subtle p-6 md:p-8 shadow-soft animate-fade-in flex gap-6"
+                style={{ animationDelay: `${0.1 * (i + 1)}s` }}
+              >
+                <div className="shrink-0">
+                  <span className={`font-heading text-2xl font-bold ${
+                    finding.severity === "critical" ? "text-destructive" :
+                    finding.severity === "warning" ? "text-gold-light" :
+                    "text-green-500"
+                  }`}>
+                    {finding.id}
+                  </span>
+                </div>
+                <div>
+                  <div className="flex items-center gap-2 mb-1">
+                    <h4 className="font-heading text-lg font-bold text-foreground">{finding.title}</h4>
+                    <span className={`font-body text-[9px] tracking-[0.15em] uppercase px-2 py-0.5 ${
+                      finding.severity === "critical" ? "bg-destructive/10 text-destructive" :
+                      finding.severity === "warning" ? "bg-gold/10 text-gold" :
+                      "bg-green-500/10 text-green-600"
+                    }`}>
+                      {finding.severity}
+                    </span>
+                  </div>
+                  <p className="font-body text-sm text-muted-foreground font-light leading-relaxed">
+                    {finding.description}
+                  </p>
+                </div>
+              </div>
+            ))}
           </div>
-        )}
 
-        {!subscribed && (
-          <div className="gold-border-subtle p-8 shadow-card max-w-lg mx-auto">
-            <h4 className="font-heading text-xl font-bold text-foreground mb-2">Provenance Monitoring</h4>
-            <p className="font-body text-sm text-muted-foreground mb-4">
-              Continuous schema validity tracking and AI search visibility monitoring. Get alerted when your provenance changes.
-            </p>
-            <button
-              onClick={onSubscribe}
-              className="gold-border px-8 py-3.5 font-body text-xs tracking-[0.2em] uppercase text-foreground transition-all duration-300 hover:bg-parchment-dark"
-            >
-              Subscribe — $49/month
-            </button>
+          {/* CTAs */}
+          <div className="text-center space-y-6">
+            {result.score < 80 && (
+              <div>
+                <button
+                  onClick={handleSealFolio}
+                  disabled={sealLoading}
+                  className="bg-primary text-primary-foreground px-12 py-5 font-body text-sm tracking-[0.2em] uppercase transition-all duration-300 hover:shadow-elevated active:scale-[0.98] disabled:opacity-60"
+                >
+                  {sealLoading ? "Processing…" : "Seal the Master Folio ($499)"}
+                </button>
+                <p className="mt-3 font-body text-xs text-muted-foreground">
+                  One-time · Includes JSON-LD Schema + Answer Registry + Certificate
+                </p>
+              </div>
+            )}
+
+            {!subscribed && (
+              <div className="gold-border-subtle p-8 shadow-card max-w-lg mx-auto">
+                <h4 className="font-heading text-xl font-bold text-foreground mb-2">Provenance Monitoring</h4>
+                <p className="font-body text-sm text-muted-foreground mb-4">
+                  Continuous schema validity tracking and AI search visibility monitoring. Get alerted when your provenance changes.
+                </p>
+                <button
+                  onClick={onSubscribe}
+                  className="gold-border px-8 py-3.5 font-body text-xs tracking-[0.2em] uppercase text-foreground transition-all duration-300 hover:bg-parchment-dark"
+                >
+                  Subscribe — $49/month
+                </button>
+              </div>
+            )}
           </div>
-        )}
-      </div>
+        </>
+      )}
     </div>
   );
 };

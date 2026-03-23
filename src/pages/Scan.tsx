@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import Header from "@/components/Header";
@@ -10,6 +10,7 @@ import ScanResults from "@/components/scan/ScanResults";
 export interface ScanResult {
   score: number;
   url: string;
+  scanId?: string;
   findings: {
     id: string;
     title: string;
@@ -41,9 +42,11 @@ export interface ScanResult {
 
 const Scan = () => {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const [scanning, setScanning] = useState(false);
   const [result, setResult] = useState<ScanResult | null>(null);
   const [subscribed, setSubscribed] = useState(false);
+  const [unlocked, setUnlocked] = useState(false);
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data: { session } }) => {
@@ -51,16 +54,29 @@ const Scan = () => {
         navigate("/auth", { replace: true });
         return;
       }
-      // Check subscription
       supabase.functions.invoke("check-subscription").then(({ data }) => {
         if (data?.subscribed) setSubscribed(true);
       });
     });
   }, [navigate]);
 
+  // Handle returning from Stripe checkout with unlocked scan
+  useEffect(() => {
+    const unlockedId = searchParams.get("unlocked");
+    if (unlockedId) {
+      supabase.functions.invoke("verify-scan-payment", { body: { scanId: unlockedId } }).then(({ data }) => {
+        if (data?.paid) {
+          setUnlocked(true);
+          toast.success("Scan results unlocked!");
+        }
+      });
+    }
+  }, [searchParams]);
+
   const handleScan = async (url: string) => {
     setScanning(true);
     setResult(null);
+    setUnlocked(false);
     try {
       const { data, error } = await supabase.functions.invoke("scan-url", {
         body: { url },
@@ -72,6 +88,22 @@ const Scan = () => {
       toast.error(err.message || "Scan failed. Please check the URL and try again.");
     } finally {
       setScanning(false);
+    }
+  };
+
+  const handleUnlock = async () => {
+    if (!result?.scanId) {
+      toast.error("No scan to unlock.");
+      return;
+    }
+    try {
+      const { data, error } = await supabase.functions.invoke("unlock-scan", {
+        body: { scanId: result.scanId },
+      });
+      if (error) throw error;
+      if (data?.url) window.location.href = data.url;
+    } catch {
+      toast.error("Unable to start checkout.");
     }
   };
 
@@ -114,7 +146,9 @@ const Scan = () => {
             <ScanResults
               result={result}
               subscribed={subscribed}
+              unlocked={unlocked}
               onSubscribe={handleSubscribe}
+              onUnlock={handleUnlock}
             />
           )}
         </div>
