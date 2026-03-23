@@ -51,18 +51,18 @@ const HeroSection = () => {
           {/* Text Side */}
           <div className="text-center lg:text-left animate-fade-in lg:pr-16">
             <span className="inline-block font-body text-[10px] tracking-[0.4em] uppercase text-muted-foreground mb-6">
-              AI Search Visibility Audit
+              GEO & Answer Engine Optimization
             </span>
 
             <h1 className="text-5xl md:text-6xl lg:text-7xl font-heading font-bold text-foreground leading-[0.95] mb-8">
-              See What AI Knows
+              Own Your Answer
               <br />
-              <span className="text-gold italic">About You.</span>
+              <span className="text-gold italic">Engine Presence.</span>
             </h1>
 
             <p className="font-body text-base md:text-lg text-muted-foreground leading-relaxed max-w-lg mx-auto lg:mx-0 mb-12 font-light">
-              ChatGPT, Perplexity, and Google AI are answering questions about your business right now.
-              Scan your URL to find out if they're getting it right.
+              Search has evolved from links to answers. ChatGPT, Perplexity, and Google now decide how your brand is represented.
+              Audit your URL to see exactly what they surface — and what they miss.
             </p>
 
             {/* URL Input */}
