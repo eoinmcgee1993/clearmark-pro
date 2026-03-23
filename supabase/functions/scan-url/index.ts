@@ -325,6 +325,7 @@ serve(async (req) => {
     };
     
     // Save to scan_history if user is authenticated
+    let scanId: string | null = null;
     const authHeader = req.headers.get("Authorization");
     if (authHeader) {
       try {
@@ -335,7 +336,7 @@ serve(async (req) => {
         });
         const { data: { user } } = await supabase.auth.getUser();
         if (user) {
-          await supabase.from("scan_history").insert({
+          const { data: insertData } = await supabase.from("scan_history").insert({
             user_id: user.id,
             url: targetUrl,
             score,
@@ -343,7 +344,8 @@ serve(async (req) => {
             json_ld: result.jsonLd,
             meta,
             performance: perf,
-          });
+          }).select("id").single();
+          if (insertData) scanId = insertData.id;
         }
       } catch (saveErr) {
         console.error("[SCAN-URL] Failed to save history:", saveErr);
