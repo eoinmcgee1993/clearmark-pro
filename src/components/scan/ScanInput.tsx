@@ -1,0 +1,37 @@
+import { useState } from "react";
+
+interface ScanInputProps {
+  onScan: (url: string) => void;
+  loading: boolean;
+}
+
+const ScanInput = ({ onScan, loading }: ScanInputProps) => {
+  const [url, setUrl] = useState("");
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (url.trim()) onScan(url.trim());
+  };
+
+  return (
+    <form onSubmit={handleSubmit} className="flex gap-3 max-w-2xl mx-auto mb-12">
+      <input
+        type="text"
+        value={url}
+        onChange={(e) => setUrl(e.target.value)}
+        placeholder="https://example.com"
+        required
+        className="flex-1 bg-background border border-border px-5 py-4 font-body text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-gold transition-colors"
+      />
+      <button
+        type="submit"
+        disabled={loading}
+        className="bg-primary text-primary-foreground px-8 py-4 font-body text-xs tracking-[0.2em] uppercase transition-all duration-300 hover:shadow-elevated disabled:opacity-60 shrink-0"
+      >
+        {loading ? "Scanning…" : "Scan"}
+      </button>
+    </form>
+  );
+};
+
+export default ScanInput;

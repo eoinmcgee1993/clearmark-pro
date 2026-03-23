@@ -1,6 +1,20 @@
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import restoredHeart from "@/assets/restored-heart.png";
 
 const HeroSection = () => {
+  const navigate = useNavigate();
+  const [url, setUrl] = useState("");
+
+  const handleScan = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (url.trim()) {
+      navigate(`/auth?redirect=/scan&url=${encodeURIComponent(url.trim())}`);
+    } else {
+      navigate("/auth");
+    }
+  };
+
   return (
     <section className="min-h-screen flex items-center pt-24 pb-16 px-8">
       <div className="container mx-auto">
@@ -19,17 +33,28 @@ const HeroSection = () => {
 
             <p className="font-body text-base md:text-lg text-muted-foreground leading-relaxed max-w-lg mx-auto lg:mx-0 mb-12 font-light">
               The definitive architectural record for elite clinical and property
-              brands. Align your provenance with the Global Answer Layers.
+              brands. Scan your URL to audit your provenance across the Global Answer Layers.
             </p>
 
-            <div className="flex items-center justify-center lg:justify-start gap-6">
-              <button className="bg-primary text-primary-foreground px-8 py-3.5 font-body text-xs tracking-[0.2em] uppercase transition-all duration-300 hover:shadow-elevated">
-                Begin Your Collection
+            {/* URL Input */}
+            <form onSubmit={handleScan} className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 mb-6">
+              <input
+                type="text"
+                value={url}
+                onChange={(e) => setUrl(e.target.value)}
+                placeholder="https://yourbrand.com"
+                className="w-full sm:w-auto flex-1 max-w-sm bg-background border border-border px-5 py-3.5 font-body text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-gold transition-colors"
+              />
+              <button
+                type="submit"
+                className="bg-primary text-primary-foreground px-8 py-3.5 font-body text-xs tracking-[0.2em] uppercase transition-all duration-300 hover:shadow-elevated shrink-0"
+              >
+                Scan Now
               </button>
-              <button className="gold-border px-8 py-3.5 font-body text-xs tracking-[0.2em] uppercase text-foreground transition-all duration-300 hover:bg-parchment-dark">
-                View Gallery
-              </button>
-            </div>
+            </form>
+            <p className="font-body text-xs text-muted-foreground lg:text-left text-center">
+              Free audit · Login required · Results in seconds
+            </p>
           </div>
 
           {/* Image Side */}
