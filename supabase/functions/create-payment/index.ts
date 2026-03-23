@@ -20,7 +20,7 @@ serve(async (req) => {
     const session = await stripe.checkout.sessions.create({
       line_items: [
         {
-          price: "price_1TC7ctF1FdEsYK5EspElCoxO",
+          price: "price_1TE2CzF1FdEsYK5EcN5OoNda",
           quantity: 1,
         },
       ],
