@@ -1,5 +1,5 @@
 import Header from "@/components/Header";
-import JsonLd, { createBlogPostingSchema } from "@/components/JsonLd";
+import { PageSeo, createBlogPostingSchema } from "@/components/JsonLd";
 import { useNavigate } from "react-router-dom";
 
 interface BlogPost {
