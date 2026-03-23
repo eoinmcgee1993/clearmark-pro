@@ -16,6 +16,7 @@ const JsonLdMedical = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <JsonLd data={medicalPageSchema} />
       <Header />
 
       {/* Hero */}

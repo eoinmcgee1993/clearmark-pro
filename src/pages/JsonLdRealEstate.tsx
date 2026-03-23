@@ -16,6 +16,7 @@ const JsonLdRealEstate = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <JsonLd data={realEstatePageSchema} />
       <Header />
 
       {/* Hero */}
