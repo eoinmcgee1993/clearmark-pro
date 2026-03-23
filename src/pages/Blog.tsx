@@ -68,8 +68,8 @@ const Blog = () => {
   return (
     <div className="min-h-screen bg-background">
       <PageSeo
-        title="Dispatches on Provenance — Blog | Folio Renaissance"
-        description="Technical doctrine on JSON-LD schema architecture, answer engine optimisation, and structured data strategies for digital authority."
+        title="Dispatches on Provenance — GEO & AEO Archive | Folio Renaissance"
+        description="Technical doctrine on JSON-LD provenance architecture, generative engine optimisation (GEO), and the structured data strategies that establish entity authority."
         canonical="https://folio-renaissance-canvas.lovable.app/blog"
         jsonLd={posts.map(createBlogPostingSchema)}
       />
