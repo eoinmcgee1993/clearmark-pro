@@ -1,5 +1,5 @@
 import Header from "@/components/Header";
-import JsonLd, { medicalPageSchema } from "@/components/JsonLd";
+import { PageSeo, medicalPageSchema } from "@/components/JsonLd";
 import { useNavigate } from "react-router-dom";
 
 const JsonLdMedical = () => {
