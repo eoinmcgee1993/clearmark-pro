@@ -159,6 +159,7 @@ const Scan = () => {
               unlocked={unlocked}
               onSubscribe={handleSubscribe}
               onUnlock={handleUnlock}
+              onManageBilling={handleManageBilling}
             />
           )}
         </div>
