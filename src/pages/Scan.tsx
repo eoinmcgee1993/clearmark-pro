@@ -1,0 +1,126 @@
+import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import { supabase } from "@/integrations/supabase/client";
+import { toast } from "sonner";
+import Header from "@/components/Header";
+import ScanInput from "@/components/scan/ScanInput";
+import ScanLoading from "@/components/scan/ScanLoading";
+import ScanResults from "@/components/scan/ScanResults";
+
+export interface ScanResult {
+  score: number;
+  url: string;
+  findings: {
+    id: string;
+    title: string;
+    description: string;
+    severity: "critical" | "warning" | "pass";
+  }[];
+  jsonLd: {
+    found: boolean;
+    types: string[];
+    raw: string[];
+    issues: string[];
+  };
+  meta: {
+    title: string | null;
+    description: string | null;
+    ogTitle: string | null;
+    ogDescription: string | null;
+    ogImage: string | null;
+    canonical: string | null;
+    robotsMeta: string | null;
+  };
+  performance: {
+    responseTime: number;
+    statusCode: number;
+    hasHttps: boolean;
+    hasMobileViewport: boolean;
+  };
+}
+
+const Scan = () => {
+  const navigate = useNavigate();
+  const [scanning, setScanning] = useState(false);
+  const [result, setResult] = useState<ScanResult | null>(null);
+  const [subscribed, setSubscribed] = useState(false);
+
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      if (!session) {
+        navigate("/auth", { replace: true });
+        return;
+      }
+      // Check subscription
+      supabase.functions.invoke("check-subscription").then(({ data }) => {
+        if (data?.subscribed) setSubscribed(true);
+      });
+    });
+  }, [navigate]);
+
+  const handleScan = async (url: string) => {
+    setScanning(true);
+    setResult(null);
+    try {
+      const { data, error } = await supabase.functions.invoke("scan-url", {
+        body: { url },
+      });
+      if (error) throw error;
+      if (data?.error) throw new Error(data.error);
+      setResult(data as ScanResult);
+    } catch (err: any) {
+      toast.error(err.message || "Scan failed. Please check the URL and try again.");
+    } finally {
+      setScanning(false);
+    }
+  };
+
+  const handleSubscribe = async () => {
+    try {
+      const { data, error } = await supabase.functions.invoke("create-subscription");
+      if (error) throw error;
+      if (data?.url) window.location.href = data.url;
+    } catch {
+      toast.error("Unable to start subscription checkout.");
+    }
+  };
+
+  const handleSignOut = async () => {
+    await supabase.auth.signOut();
+    navigate("/", { replace: true });
+  };
+
+  return (
+    <div className="min-h-screen bg-background">
+      <Header onSignOut={handleSignOut} showAuth />
+      <section className="pt-32 pb-16 px-8">
+        <div className="container mx-auto max-w-4xl">
+          <div className="text-center mb-12 animate-fade-in">
+            <span className="inline-block font-body text-[10px] tracking-[0.4em] uppercase text-muted-foreground mb-4">
+              Provenance Scanner
+            </span>
+            <h1 className="text-4xl md:text-5xl font-heading font-bold text-foreground mb-4">
+              Audit Your <span className="text-gold italic">Identity</span>
+            </h1>
+            <p className="font-body text-sm text-muted-foreground max-w-lg mx-auto">
+              Enter any URL to scan for JSON-LD schema, structured data integrity, and answer engine visibility.
+            </p>
+          </div>
+
+          <ScanInput onScan={handleScan} loading={scanning} />
+
+          {scanning && <ScanLoading />}
+          {result && !scanning && (
+            <ScanResults
+              result={result}
+              subscribed={subscribed}
+              onSubscribe={handleSubscribe}
+            />
+          )}
+        </div>
+      </section>
+    </div>
+  );
+};
+
+export default Scan;

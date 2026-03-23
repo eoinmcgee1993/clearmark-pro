@@ -1,0 +1,67 @@
+import { useState, useEffect } from "react";
+
+const phases = [
+  "Scanning Global Registries…",
+  "Cross-referencing Schema Layers…",
+  "Evaluating Semantic Authority…",
+  "Measuring Provenance Depth…",
+  "Compiling Diagnostic Summary…",
+];
+
+const ScanLoading = () => {
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    const duration = 5000;
+    const interval = 50;
+    const steps = duration / interval;
+    let step = 0;
+
+    const timer = setInterval(() => {
+      step++;
+      const raw = step / steps;
+      const eased = 1 - Math.pow(1 - raw, 3);
+      setProgress(Math.min(eased * 100, 99));
+
+      if (step >= steps) clearInterval(timer);
+    }, interval);
+
+    return () => clearInterval(timer);
+  }, []);
+
+  const phaseIndex = Math.min(Math.floor(progress / 20), phases.length - 1);
+
+  return (
+    <div className="text-center animate-fade-in py-12">
+      <span className="inline-block font-body text-[10px] tracking-[0.4em] uppercase text-muted-foreground mb-8">
+        Establishing Alignment
+      </span>
+
+      <div className="relative w-32 h-32 mx-auto mb-8">
+        <svg className="w-full h-full -rotate-90" viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="54" fill="none" className="stroke-parchment-dark" strokeWidth="4" />
+          <circle
+            cx="60" cy="60" r="54" fill="none"
+            className="stroke-gold"
+            strokeWidth="4"
+            strokeLinecap="round"
+            strokeDasharray={2 * Math.PI * 54}
+            strokeDashoffset={2 * Math.PI * 54 - (progress / 100) * 2 * Math.PI * 54}
+            style={{ transition: "stroke-dashoffset 0.15s ease-out" }}
+          />
+        </svg>
+        <div className="absolute inset-0 flex items-center justify-center">
+          <span className="font-heading text-2xl font-bold text-foreground">
+            {Math.round(progress)}%
+          </span>
+        </div>
+      </div>
+
+      <p className="font-body text-xs tracking-[0.15em] text-muted-foreground h-5 transition-opacity duration-300">
+        {phases[phaseIndex]}
+      </p>
+    </div>
+  );
+};
+
+export default ScanLoading;
