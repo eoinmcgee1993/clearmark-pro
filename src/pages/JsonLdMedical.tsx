@@ -16,7 +16,12 @@ const JsonLdMedical = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <JsonLd data={medicalPageSchema} />
+      <PageSeo
+        title="JSON-LD for Medical Practices — Schema Architecture | Folio Renaissance"
+        description="Complete guide to MedicalBusiness JSON-LD schema for clinical practices. Audit your structured data and answer engine visibility."
+        canonical="https://folio-renaissance-canvas.lovable.app/json-ld-for-medical-practices"
+        jsonLd={medicalPageSchema}
+      />
       <Header />
 
       {/* Hero */}

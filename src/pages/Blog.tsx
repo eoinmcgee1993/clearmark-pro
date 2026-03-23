@@ -67,9 +67,12 @@ const Blog = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      {posts.map((post) => (
-        <JsonLd key={post.slug} data={createBlogPostingSchema(post)} />
-      ))}
+      <PageSeo
+        title="Dispatches on Provenance — Blog | Folio Renaissance"
+        description="Technical doctrine on JSON-LD schema architecture, answer engine optimisation, and structured data strategies for digital authority."
+        canonical="https://folio-renaissance-canvas.lovable.app/blog"
+        jsonLd={posts.map(createBlogPostingSchema)}
+      />
       <Header />
 
       <section className="pt-32 pb-12 px-8">
