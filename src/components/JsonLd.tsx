@@ -78,3 +78,30 @@ export const realEstatePageSchema = {
   "url": "https://folio-renaissance-canvas.lovable.app/json-ld-for-real-estate",
   "isPartOf": { "@type": "WebSite", "name": "Folio Renaissance" },
 };
+
+export const dentistPageSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "JSON-LD for Dentists",
+  "description": "Complete guide to Dentist and DentalClinic JSON-LD schema for dental practices seeking answer engine visibility.",
+  "url": "https://folio-renaissance-canvas.lovable.app/json-ld-for-dentists",
+  "isPartOf": { "@type": "WebSite", "name": "Folio Renaissance" },
+};
+
+export const lawyerPageSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "JSON-LD for Lawyers",
+  "description": "Complete guide to Attorney and LegalService JSON-LD schema for law firms seeking answer engine visibility.",
+  "url": "https://folio-renaissance-canvas.lovable.app/json-ld-for-lawyers",
+  "isPartOf": { "@type": "WebSite", "name": "Folio Renaissance" },
+};
+
+export const restaurantPageSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "JSON-LD for Restaurants",
+  "description": "Complete guide to Restaurant JSON-LD schema for food establishments seeking answer engine visibility.",
+  "url": "https://folio-renaissance-canvas.lovable.app/json-ld-for-restaurants",
+  "isPartOf": { "@type": "WebSite", "name": "Folio Renaissance" },
+};

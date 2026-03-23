@@ -12,6 +12,9 @@ import Account from "./pages/Account.tsx";
 import History from "./pages/History.tsx";
 import JsonLdMedical from "./pages/JsonLdMedical.tsx";
 import JsonLdRealEstate from "./pages/JsonLdRealEstate.tsx";
+import JsonLdDentists from "./pages/JsonLdDentists.tsx";
+import JsonLdLawyers from "./pages/JsonLdLawyers.tsx";
+import JsonLdRestaurants from "./pages/JsonLdRestaurants.tsx";
 import Blog from "./pages/Blog.tsx";
 import Privacy from "./pages/Privacy.tsx";
 import Terms from "./pages/Terms.tsx";
@@ -36,6 +39,9 @@ const App = () => (
             <Route path="/account" element={<Account />} />
             <Route path="/json-ld-for-medical-practices" element={<JsonLdMedical />} />
             <Route path="/json-ld-for-real-estate" element={<JsonLdRealEstate />} />
+            <Route path="/json-ld-for-dentists" element={<JsonLdDentists />} />
+            <Route path="/json-ld-for-lawyers" element={<JsonLdLawyers />} />
+            <Route path="/json-ld-for-restaurants" element={<JsonLdRestaurants />} />
             <Route path="/blog" element={<Blog />} />
             <Route path="/vault" element={<Vault />} />
             <Route path="/privacy" element={<Privacy />} />
