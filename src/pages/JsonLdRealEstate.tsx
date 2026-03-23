@@ -6,19 +6,19 @@ const JsonLdRealEstate = () => {
   const navigate = useNavigate();
 
   const features = [
-    { title: "RealEstateAgent Schema", desc: "Declare your entity as a RealEstateAgent — the precise type that answer engines use to surface property professionals." },
-    { title: "areaServed Taxonomy", desc: "Map your territories: Belgravia SW1, Mayfair W1, Chelsea SW3. Each postcode becomes a geographic authority signal." },
-    { title: "knowsAbout Properties", desc: "Define your expertise: Heritage Portfolios, Market Analytics, Off-Market Acquisitions, Architectural Restoration Advisory." },
-    { title: "priceRange Declaration", desc: "Signal your market position — £2M to £50M+ — so answer engines match you to high-net-worth queries." },
-    { title: "FAQPage Integration", desc: "Structured Q&A blocks that answer 'best estate agent in Mayfair' before the prospect even clicks." },
-    { title: "Offer & ListItem Markup", desc: "Individual property listings with structured pricing, location, and availability — feed directly into property search engines." },
+    { title: "RealEstateAgent Schema", desc: "Declare your entity as a RealEstateAgent — the precise classification that generative engines use to establish property provenance." },
+    { title: "areaServed Taxonomy", desc: "Map your territories: Belgravia SW1, Mayfair W1, Chelsea SW3. Each postcode becomes a geographic provenance inscription in the answer layer." },
+    { title: "knowsAbout Properties", desc: "Define your expertise: Heritage Portfolios, Market Analytics, Off-Market Acquisitions. Each becomes a verifiable authority signal for GEO." },
+    { title: "priceRange Declaration", desc: "Signal your market position — £2M to £50M+ — so generative engines match your entity to high-net-worth queries with precision." },
+    { title: "FAQPage Integration", desc: "Structured Q&A blocks that establish your authority for queries like 'best estate agent in Mayfair' directly in generative results." },
+    { title: "Offer & ListItem Markup", desc: "Individual property listings with structured pricing, location, and availability — provenance signals that feed directly into discovery surfaces." },
   ];
 
   return (
     <div className="min-h-screen bg-background">
       <PageSeo
-        title="JSON-LD for Real Estate Agents — Schema Architecture | Folio Renaissance"
-        description="Complete guide to RealEstateAgent JSON-LD schema for property agencies. Audit your structured data and answer engine visibility."
+        title="JSON-LD for Real Estate — GEO & AEO Provenance | Folio Renaissance"
+        description="Establish answer engine authority for your property agency. Audit your structured provenance and generative engine visibility with our GEO/AEO schema guide."
         canonical="https://folio-renaissance-canvas.lovable.app/json-ld-for-real-estate"
         jsonLd={realEstatePageSchema}
       />
@@ -28,19 +28,19 @@ const JsonLdRealEstate = () => {
       <section className="pt-32 pb-20 px-8">
         <div className="container mx-auto max-w-3xl text-center animate-fade-in">
           <span className="inline-block font-body text-[10px] tracking-[0.4em] uppercase text-muted-foreground mb-6">
-            Schema Architecture for Property
+            Generative Engine Provenance for Property
           </span>
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-foreground leading-[0.95] mb-8">
             JSON-LD for <span className="text-gold italic">Real Estate</span>
           </h1>
           <p className="font-body text-base md:text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto mb-10 font-light">
-            When AI search engines recommend estate agents, they rely on structured data to determine authority. Without RealEstateAgent schema, your agency doesn't exist in the answer layer.
+            When generative engines recommend estate agents, they rely on structured provenance to determine entity authority. Without RealEstateAgent schema, your agency has no representation in the answer layer.
           </p>
           <button
-            onClick={() => navigate("/auth")}
+            onClick={() => navigate("/")}
             className="bg-primary text-primary-foreground px-10 py-4 font-body text-xs tracking-[0.2em] uppercase transition-all duration-300 hover:shadow-elevated"
           >
-            Scan Your Agency Now
+            Audit Your Provenance Now
           </button>
         </div>
       </section>
@@ -50,17 +50,17 @@ const JsonLdRealEstate = () => {
         <div className="container mx-auto max-w-3xl">
           <div className="text-center mb-14">
             <span className="inline-block font-body text-[10px] tracking-[0.4em] uppercase text-muted-foreground mb-4">
-              The Problem
+              The Provenance Gap
             </span>
             <h2 className="text-3xl md:text-4xl font-heading font-bold text-foreground">
-              Why Premium Agencies Are Invisible
+              Why Premium Agencies Lack Entity Authority
             </h2>
           </div>
           <div className="space-y-6">
             {[
-              { num: "01", title: "No Entity Classification", text: "Without RealEstateAgent markup, answer engines classify your site as a generic business — indistinguishable from a corner shop." },
-              { num: "02", title: "Missing Geographic Signals", text: "Without areaServed schema, your postcode authority is invisible. 'Best agent in Mayfair' queries bypass you entirely." },
-              { num: "03", title: "No Expertise Graph", text: "Your knowsAbout properties are empty. The machine cannot verify what you specialise in or recommend you for relevant queries." },
+              { num: "01", title: "No Entity Classification", text: "Without RealEstateAgent markup, generative engines classify your site as a generic business — your provenance is indistinguishable from any other website." },
+              { num: "02", title: "Missing Geographic Provenance", text: "Without areaServed schema, your postcode authority carries no weight in the GEO layer. 'Best agent in Mayfair' queries bypass you entirely." },
+              { num: "03", title: "No Expertise Inscription", text: "Your knowsAbout properties are empty. Generative engines cannot verify or cite your specialisation in the answer layer." },
             ].map((item) => (
               <div key={item.num} className="gold-border-subtle p-6 md:p-8 shadow-soft flex gap-6">
                 <span className="font-heading text-2xl font-bold text-gold-light shrink-0">{item.num}</span>
@@ -79,7 +79,7 @@ const JsonLdRealEstate = () => {
         <div className="container mx-auto max-w-3xl">
           <div className="text-center mb-14">
             <span className="inline-block font-body text-[10px] tracking-[0.4em] uppercase text-muted-foreground mb-4">
-              The Solution
+              The Architecture
             </span>
             <h2 className="text-3xl md:text-4xl font-heading font-bold text-foreground">
               What a Sovereign Property Schema Contains
@@ -126,16 +126,16 @@ const JsonLdRealEstate = () => {
       <section className="py-24 px-8">
         <div className="container mx-auto max-w-xl text-center">
           <h2 className="text-3xl md:text-4xl font-heading font-bold text-foreground mb-6">
-            Audit Your Agency in Seconds
+            Establish Your Property Provenance
           </h2>
           <p className="font-body text-sm text-muted-foreground mb-8">
-            Discover exactly what answer engines see when they evaluate your property brand — and what's missing.
+            Discover exactly how generative engines represent your property brand — and where your entity authority falls short.
           </p>
           <button
-            onClick={() => navigate("/auth")}
+            onClick={() => navigate("/")}
             className="bg-primary text-primary-foreground px-12 py-5 font-body text-sm tracking-[0.2em] uppercase transition-all duration-300 hover:shadow-elevated"
           >
-            Begin Free Audit
+            Begin Free Provenance Audit
           </button>
         </div>
       </section>
