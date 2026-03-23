@@ -1,5 +1,5 @@
 import Header from "@/components/Header";
-import JsonLd, { realEstatePageSchema } from "@/components/JsonLd";
+import { PageSeo, realEstatePageSchema } from "@/components/JsonLd";
 import { useNavigate } from "react-router-dom";
 
 const JsonLdRealEstate = () => {
