@@ -1,5 +1,5 @@
 import Header from "@/components/Header";
-import JsonLd, { realEstatePageSchema } from "@/components/JsonLd";
+import { PageSeo, realEstatePageSchema } from "@/components/JsonLd";
 import { useNavigate } from "react-router-dom";
 
 const JsonLdRealEstate = () => {
@@ -16,7 +16,12 @@ const JsonLdRealEstate = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <JsonLd data={realEstatePageSchema} />
+      <PageSeo
+        title="JSON-LD for Real Estate Agents — Schema Architecture | Folio Renaissance"
+        description="Complete guide to RealEstateAgent JSON-LD schema for property agencies. Audit your structured data and answer engine visibility."
+        canonical="https://folio-renaissance-canvas.lovable.app/json-ld-for-real-estate"
+        jsonLd={realEstatePageSchema}
+      />
       <Header />
 
       {/* Hero */}
