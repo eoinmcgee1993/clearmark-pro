@@ -74,6 +74,7 @@ const Terms = () => (
     </section>
     <Footer />
   </div>
+  </>
 );
 
 export default Terms;

@@ -69,6 +69,7 @@ const Privacy = () => (
     </section>
     <Footer />
   </div>
+  </>
 );
 
 export default Privacy;
