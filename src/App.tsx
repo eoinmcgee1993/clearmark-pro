@@ -13,6 +13,8 @@ import History from "./pages/History.tsx";
 import JsonLdMedical from "./pages/JsonLdMedical.tsx";
 import JsonLdRealEstate from "./pages/JsonLdRealEstate.tsx";
 import Blog from "./pages/Blog.tsx";
+import Privacy from "./pages/Privacy.tsx";
+import Terms from "./pages/Terms.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
 const queryClient = new QueryClient();
