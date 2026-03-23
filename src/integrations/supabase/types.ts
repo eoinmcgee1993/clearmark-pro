@@ -21,6 +21,7 @@ export type Database = {
           id: string
           json_ld: Json
           meta: Json
+          paid: boolean
           performance: Json
           score: number
           url: string
@@ -32,6 +33,7 @@ export type Database = {
           id?: string
           json_ld?: Json
           meta?: Json
+          paid?: boolean
           performance?: Json
           score: number
           url: string
@@ -43,6 +45,7 @@ export type Database = {
           id?: string
           json_ld?: Json
           meta?: Json
+          paid?: boolean
           performance?: Json
           score?: number
           url?: string
