@@ -117,6 +117,16 @@ const Scan = () => {
     }
   };
 
+  const handleManageBilling = async () => {
+    try {
+      const { data, error } = await supabase.functions.invoke("customer-portal");
+      if (error) throw error;
+      if (data?.url) window.location.href = data.url;
+    } catch {
+      toast.error("Unable to open billing portal.");
+    }
+  };
+
   const handleSignOut = async () => {
     await supabase.auth.signOut();
     navigate("/", { replace: true });
@@ -149,6 +159,7 @@ const Scan = () => {
               unlocked={unlocked}
               onSubscribe={handleSubscribe}
               onUnlock={handleUnlock}
+              onManageBilling={handleManageBilling}
             />
           )}
         </div>
