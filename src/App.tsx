@@ -16,6 +16,7 @@ import JsonLdDentists from "./pages/JsonLdDentists.tsx";
 import JsonLdLawyers from "./pages/JsonLdLawyers.tsx";
 import JsonLdRestaurants from "./pages/JsonLdRestaurants.tsx";
 import Blog from "./pages/Blog.tsx";
+import BlogPost from "./pages/BlogPost.tsx";
 import Privacy from "./pages/Privacy.tsx";
 import Terms from "./pages/Terms.tsx";
 import NotFound from "./pages/NotFound.tsx";
