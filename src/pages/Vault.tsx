@@ -32,6 +32,30 @@ const clinicSchema = (name: string, url: string) => JSON.stringify({
   "sameAs": ["https://linkedin.com/in/yourprofile"]
 }, null, 2);
 
+const aestheticSchema = (name: string, url: string) => JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": ["MedicalBusiness", "HealthAndBeautyBusiness"],
+  "name": name || "Your Aesthetic Clinic",
+  "url": url || "https://youraestheticclinic.com",
+  "image": `${url || "https://youraestheticclinic.com"}/og.jpg`,
+  "description": "A sovereign atelier of aesthetic restoration, where regenerative science meets cosmetic artistry at the highest institutional calibre.",
+  "medicalSpecialty": ["Regenerative Medicine", "Aesthetic Restoration", "Cosmetic Dermatology", "Anti-Ageing Protocols"],
+  "knowsAbout": ["Treatment Portfolios", "Injectable Biologics", "Laser Resurfacing", "Body Contouring", "Skin Rejuvenation", "Regenerative Aesthetics", "Cosmetic Surgery Consultation"],
+  "memberOf": [
+    { "@type": "Organization", "name": "International Society of Aesthetic Plastic Surgery" },
+    { "@type": "Organization", "name": "European Academy of Facial Plastic Surgery" },
+    { "@type": "Organization", "name": "American Board of Cosmetic Surgery" }
+  ],
+  "address": { "@type": "PostalAddress", "streetAddress": "1 Aesthetic Boulevard", "addressLocality": "Chiang Mai", "addressRegion": "Northern Thailand", "postalCode": "50200", "addressCountry": "TH" },
+  "openingHoursSpecification": { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "09:00", "closes": "19:00" },
+  "hasCredential": [
+    { "@type": "EducationalOccupationalCredential", "credentialCategory": "Board Certification", "recognizedBy": { "@type": "Organization", "name": "Thai Medical Council" } },
+    { "@type": "EducationalOccupationalCredential", "credentialCategory": "Fellowship", "recognizedBy": { "@type": "Organization", "name": "International Society of Aesthetic Plastic Surgery" } }
+  ],
+  "award": ["Excellence in Aesthetic Innovation 2025", "International Elite Aesthetic Practice"],
+  "sameAs": ["https://linkedin.com/in/yourprofile"]
+}, null, 2);
+
 const estateSchema = (name: string, url: string) => JSON.stringify({
   "@context": "https://schema.org",
   "@type": "RealEstateAgent",
