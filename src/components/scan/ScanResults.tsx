@@ -22,12 +22,17 @@ const ScanResults = ({ result, subscribed, unlocked, onSubscribe, onUnlock, onMa
   const scoreLabel =
     result.score >= 80 ? "Provenance Verified" :
     result.score >= 50 ? "Partial Alignment" :
-    "Identity Divergence Detected";
+    "Divergence Detected";
 
   const scoreColor =
     result.score >= 80 ? "text-green-600" :
     result.score >= 50 ? "text-yellow-600" :
-    "text-gold";
+    "text-orange-500";
+
+  const strokeColor =
+    result.score >= 80 ? "stroke-green-500" :
+    result.score >= 50 ? "stroke-yellow-500" :
+    "stroke-orange-500";
 
   const handleSealFolio = async () => {
     setSealLoading(true);
