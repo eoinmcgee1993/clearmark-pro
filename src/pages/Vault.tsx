@@ -146,6 +146,30 @@ const VaultPage = () => {
     verify();
   }, [searchParams, navigate]);
 
+  // Score climbing animation: 42 → 97
+  useEffect(() => {
+    if (!paymentVerified) return;
+    const startScore = 42;
+    const endScore = 97;
+    const duration = 2500;
+    const startTime = Date.now();
+
+    const timer = setInterval(() => {
+      const elapsed = Date.now() - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = Math.round(startScore + (endScore - startScore) * eased);
+      setDisplayScore(current);
+
+      if (progress >= 1) {
+        clearInterval(timer);
+        setTimeout(() => setAnimatingScore(false), 500);
+      }
+    }, 30);
+
+    return () => clearInterval(timer);
+  }, [paymentVerified]);
+
   const currentSchema = niche === "clinic" ? clinicSchema(brandName, brandUrl) : estateSchema(brandName, brandUrl);
   const currentQA = niche === "clinic" ? clinicQA(brandName || "[Practice Name]") : estateQA(brandName || "[Agency Name]");
   const scriptTag = `<script type="application/ld+json" src="${brandUrl || "https://yourdomain.com"}/schema.jsonld"></script>`;
