@@ -612,22 +612,21 @@ const VaultPage = () => {
               className="flex-1 bg-vault-surface border border-vault-border px-4 py-3 font-body text-sm text-vault-foreground placeholder:text-vault-muted focus:outline-none focus:border-vault-gold/50 rounded-sm"
             />
             <div className="flex gap-0 border border-vault-border rounded-sm overflow-hidden">
-              <button
-                onClick={() => setNiche("clinic")}
-                className={`px-5 py-3 font-body text-[10px] tracking-[0.15em] uppercase transition-colors ${
-                  niche === "clinic" ? "bg-vault-gold text-[#0A0A0A]" : "text-vault-muted hover:text-vault-foreground"
-                }`}
-              >
-                Clinic
-              </button>
-              <button
-                onClick={() => setNiche("estate")}
-                className={`px-5 py-3 font-body text-[10px] tracking-[0.15em] uppercase transition-colors ${
-                  niche === "estate" ? "bg-vault-gold text-[#0A0A0A]" : "text-vault-muted hover:text-vault-foreground"
-                }`}
-              >
-                Estate
-              </button>
+              {([
+                { key: "clinic" as Niche, label: "Clinic" },
+                { key: "aesthetic" as Niche, label: "Aesthetic" },
+                { key: "estate" as Niche, label: "Estate" },
+              ]).map((n) => (
+                <button
+                  key={n.key}
+                  onClick={() => setNiche(n.key)}
+                  className={`px-5 py-3 font-body text-[10px] tracking-[0.15em] uppercase transition-colors ${
+                    niche === n.key ? "bg-vault-gold text-[#0A0A0A]" : "text-vault-muted hover:text-vault-foreground"
+                  }`}
+                >
+                  {n.label}
+                </button>
+              ))}
             </div>
           </motion.div>
         </div>
