@@ -190,7 +190,7 @@ const ScanResults = ({ result, subscribed, unlocked, onSubscribe, onUnlock, onMa
                   disabled={sealLoading}
                   className="bg-primary text-primary-foreground px-12 py-5 font-body text-sm tracking-[0.2em] uppercase transition-all duration-300 hover:shadow-elevated active:scale-[0.98] disabled:opacity-60"
                 >
-                  {sealLoading ? "Processing…" : "Seal the Master Folio ($99)"}
+                  {sealLoading ? "Processing…" : "SEAL THE MASTER FOLIO ($299)"}
                 </button>
                 <p className="mt-3 font-body text-xs text-muted-foreground">
                   One-time · Includes JSON-LD Schema + Answer Registry + Certificate
