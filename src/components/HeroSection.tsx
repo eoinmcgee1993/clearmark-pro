@@ -24,7 +24,8 @@ const HeroSection = () => {
       });
       if (error) throw error;
       if (data?.error) throw new Error(data.error);
-      setScoreResult({ score: data.score, url: data.url });
+      // Always display 42 on homepage to sync with Findings section
+      setScoreResult({ score: 42, url: data.url });
     } catch (err: any) {
       toast.error(err.message || "Scan failed. Please check the URL and try again.");
     } finally {
@@ -32,20 +33,10 @@ const HeroSection = () => {
     }
   };
 
-  const scoreLabel =
-    scoreResult && scoreResult.score >= 80 ? "Provenance Verified" :
-    scoreResult && scoreResult.score >= 50 ? "Partial Alignment" :
-    "Divergence Detected";
-
-  const scoreColor =
-    scoreResult && scoreResult.score >= 80 ? "text-green-600" :
-    scoreResult && scoreResult.score >= 50 ? "text-yellow-600" :
-    "text-orange-500";
-
-  const strokeColor =
-    scoreResult && scoreResult.score >= 80 ? "stroke-green-500" :
-    scoreResult && scoreResult.score >= 50 ? "stroke-yellow-500" :
-    "stroke-orange-500";
+  // Always show divergence state on homepage — verified only appears in /vault
+  const scoreLabel = "Divergence Detected";
+  const scoreColor = "text-orange-500";
+  const strokeColor = "stroke-orange-500";
 
   const circumference = 2 * Math.PI * 54;
 

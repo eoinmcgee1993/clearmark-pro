@@ -1,15 +1,29 @@
 import { useNavigate } from "react-router-dom";
 
 const industries = [
-  { name: "Medical Practices", path: "/json-ld-for-medical-practices", desc: "MedicalBusiness, Physician, and clinical credential schema for healthcare providers." },
-  { name: "Real Estate", path: "/json-ld-for-real-estate", desc: "RealEstateAgent schema with areaServed, priceRange, and property expertise signals." },
-  { name: "Dentists", path: "/json-ld-for-dentists", desc: "Dentist and DentalClinic schema with medicalSpecialty and availableService markup." },
-  { name: "Lawyers", path: "/json-ld-for-lawyers", desc: "Attorney and LegalService schema with practice areas, bar credentials, and jurisdiction." },
-  { name: "Restaurants", path: "/json-ld-for-restaurants", desc: "Restaurant schema with servesCuisine, Menu markup, and reservation signals." },
+  { name: "Medical Practices", path: "/json-ld-for-medical-practices", discipline: "Clinical Provenance", desc: "MedicalBusiness, Physician, and clinical credential schema for healthcare providers." },
+  { name: "Real Estate", path: "/json-ld-for-real-estate", discipline: "Property Provenance", desc: "RealEstateAgent schema with areaServed, priceRange, and property expertise signals." },
+  { name: "Dentists", path: "/json-ld-for-dentists", discipline: "Dental Provenance", desc: "Dentist and DentalClinic schema with medicalSpecialty and availableService markup." },
+  { name: "Lawyers", path: "/json-ld-for-lawyers", discipline: "Legal Provenance", desc: "Attorney and LegalService schema with practice areas, bar credentials, and jurisdiction." },
+  { name: "Restaurants", path: "/json-ld-for-restaurants", discipline: "Culinary Provenance", desc: "Restaurant schema with servesCuisine, Menu markup, and reservation signals." },
 ];
 
-const IndustriesSection = () => {
+interface IndustriesSectionProps {
+  onSelectDiscipline?: (discipline: string) => void;
+}
+
+const IndustriesSection = ({ onSelectDiscipline }: IndustriesSectionProps) => {
   const navigate = useNavigate();
+
+  const handleClick = (ind: typeof industries[0]) => {
+    if (onSelectDiscipline) {
+      onSelectDiscipline(ind.discipline);
+      // Scroll to findings
+      document.getElementById("findings")?.scrollIntoView({ behavior: "smooth" });
+    } else {
+      navigate(ind.path);
+    }
+  };
 
   return (
     <section className="py-24 px-8">
@@ -30,7 +44,7 @@ const IndustriesSection = () => {
           {industries.map((ind, i) => (
             <button
               key={ind.path}
-              onClick={() => navigate(ind.path)}
+              onClick={() => handleClick(ind)}
               className="gold-border-subtle p-6 shadow-soft text-left transition-all duration-300 hover:shadow-card hover:border-gold/40 animate-fade-in group"
               style={{ animationDelay: `${0.08 * i}s` }}
             >

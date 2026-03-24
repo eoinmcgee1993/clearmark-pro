@@ -2,7 +2,11 @@ import { useState, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 
-const AuditResults = () => {
+interface AuditResultsProps {
+  discipline?: string | null;
+}
+
+const AuditResults = ({ discipline }: AuditResultsProps) => {
   const [loading, setLoading] = useState(false);
   const [aligning, setAligning] = useState(true);
   const [progress, setProgress] = useState(0);
@@ -100,23 +104,24 @@ const AuditResults = () => {
       id: "01",
       title: "Conflict of Heritage",
       description:
-        "Answer engines are unable to verify the declared primary specialty.",
+        "Answer engines are unable to verify the primary clinical specialty. Secondary directories are currently being indexed as the authoritative source.",
     },
     {
       id: "02",
       title: "Semantic Noise",
       description:
-        "Data is fragmented and inconsistently represented across multiple global registries.",
+        "Non-canonical records detected across multiple global registries, diluting the professional resonance of the brand.",
     },
     {
       id: "03",
       title: "Structural Absence",
-      description: "A validated JSON-LD schema is not present.",
+      description:
+        "The foundational JSON-LD architectural layer is absent or fragmented, preventing Answer Engines from establishing a Sovereign Record.",
     },
   ];
 
   return (
-    <section className="py-24 px-8">
+    <section id="findings" className="py-24 px-8">
       <div className="container mx-auto max-w-4xl">
         {/* Section Header */}
         <div className="text-center mb-16 animate-fade-in">
@@ -124,7 +129,7 @@ const AuditResults = () => {
             Diagnostic Summary
           </span>
           <h2 className="text-4xl md:text-5xl font-heading font-bold text-foreground">
-            The Findings
+            {discipline ? `${discipline} Audit` : "The Findings"}
           </h2>
         </div>
 

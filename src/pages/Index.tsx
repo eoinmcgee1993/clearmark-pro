@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useState, useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import Header from "@/components/Header";
 import HeroSection from "@/components/HeroSection";
@@ -9,6 +9,7 @@ import Footer from "@/components/Footer";
 
 const Index = () => {
   const location = useLocation();
+  const [discipline, setDiscipline] = useState<string | null>(null);
 
   useEffect(() => {
     if (location.hash === "#pricing") {
@@ -22,8 +23,8 @@ const Index = () => {
     <div className="min-h-screen bg-background">
       <Header />
       <HeroSection />
-      <AuditResults />
-      <IndustriesSection />
+      <AuditResults discipline={discipline} />
+      <IndustriesSection onSelectDiscipline={setDiscipline} />
       <PricingSection />
       <Footer />
     </div>
