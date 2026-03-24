@@ -57,7 +57,7 @@ const ScanResults = ({ result, subscribed, unlocked, onSubscribe, onUnlock, onMa
               <circle cx="60" cy="60" r="54" fill="none" className="stroke-parchment-dark" strokeWidth="6" />
               <circle
                 cx="60" cy="60" r="54" fill="none"
-                className="stroke-gold"
+                className={strokeColor}
                 strokeWidth="6"
                 strokeLinecap="round"
                 strokeDasharray={circumference}
