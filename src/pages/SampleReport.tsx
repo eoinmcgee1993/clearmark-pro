@@ -3,175 +3,258 @@ import Footer from "@/components/Footer";
 import { Helmet } from "react-helmet-async";
 import { useNavigate } from "react-router-dom";
 
-const sampleResult = {
-  score: 62,
-  url: "https://example-clinic.com",
-  findings: [
-    { id: "01", title: "Schema Detected", description: "Valid JSON-LD found with type(s): MedicalBusiness. Entity classification is possible.", severity: "pass" as const },
-    { id: "02", title: "Schema Deficiency", description: "MedicalBusiness missing 'medicalSpecialty' — answer engines cannot determine clinical focus.", severity: "warning" as const },
-    { id: "03", title: "Schema Deficiency", description: "Medical entity missing credentials. Without hasCredential, authority signals are absent.", severity: "warning" as const },
-    { id: "04", title: "Narrative Absence", description: "No meta description found. Answer engines have no textual summary to reference.", severity: "warning" as const },
-    { id: "05", title: "Canonical Drift", description: "No canonical URL declared. Duplicate content signals may fragment authority across multiple URLs.", severity: "warning" as const },
-    { id: "06", title: "Social Graph Void", description: "No Open Graph metadata detected. The entity has no visual presence in shared contexts.", severity: "critical" as const },
-  ],
-  meta: {
-    title: "Example Clinic — Board Certified Dermatology",
-    description: null,
-    ogTitle: null,
-    ogDescription: null,
-    ogImage: null,
-    canonical: null,
-    robotsMeta: null,
+const sampleScore = 42;
+const sampleUrl = "https://example-clinic.com";
+
+const sampleFindings = [
+  {
+    id: "I",
+    label: "Semantic Noise Analysis",
+    finding:
+      "Global Answer Engines (Perplexity, ChatGPT, Gemini) are currently bypassing this domain in favor of secondary, unverified directories.",
+    risk:
+      'Clinical mastery is being narrated by third-party algorithms rather than an authoritative voice. This leads to "Hallucinated" credentials and diluted prestige.',
   },
-  performance: {
-    responseTime: 1240,
-    statusCode: 200,
-    hasHttps: true,
-    hasMobileViewport: true,
+  {
+    id: "II",
+    label: "Structural Fragmentation",
+    finding:
+      "The website lacks a Sovereign Metadata Layer (JSON-LD). MedicalBusiness detected but missing medicalSpecialty and hasCredential properties.",
+    risk:
+      'Without a hardcoded architectural blueprint, AI crawlers see the site as a collection of "Ranked Links" rather than a Canonical Source of Truth.',
   },
-  jsonLd: {
-    found: true,
-    types: ["MedicalBusiness"],
-    raw: [],
-    issues: ["MedicalBusiness missing 'medicalSpecialty'", "Medical entity missing credentials"],
+  {
+    id: "III",
+    label: "Narrative Absence",
+    finding:
+      "No meta description found. Answer engines have no textual summary to reference when constructing entity profiles.",
+    risk:
+      "Without a textual summary, answer engines will fabricate one from secondary sources, diluting the professional narrative.",
   },
-};
+  {
+    id: "IV",
+    label: "Social Graph Void",
+    finding:
+      "No Open Graph metadata detected. The entity has no visual or contextual presence when shared across platforms.",
+    risk:
+      "Shared links render as generic text, reducing referral authority and click-through from social discovery layers.",
+  },
+  {
+    id: "V",
+    label: "Canonical Drift",
+    finding:
+      "No canonical URL declared. Duplicate content signals may fragment authority across multiple URLs.",
+    risk:
+      "Search and answer engines split ranking signals across variants, weakening the Provenance Index by up to 40%.",
+  },
+];
+
+const circumference = 2 * Math.PI * 54;
+const offset = circumference - (sampleScore / 100) * circumference;
 
 const SampleReport = () => {
   const navigate = useNavigate();
-  const circumference = 2 * Math.PI * 54;
-  const offset = circumference - (sampleResult.score / 100) * circumference;
-
-  const scoreLabel = "Partial Alignment";
-  const scoreColor = "text-yellow-600";
 
   return (
     <>
       <Helmet>
-        <title>Sample Scan Report — Folio Renaissance</title>
-        <meta name="description" content="See a full example of our AI visibility audit. Understand exactly what your Provenance Index report includes before scanning your own site." />
+        <title>Sample Diagnostic Report — Folio Renaissance</title>
+        <meta
+          name="description"
+          content="Preview a full Provenance Diagnostic Report. See the exact findings, risk analysis, and restoration protocol included in every $9 audit."
+        />
         <link rel="canonical" href="https://folio-renaissance-canvas.lovable.app/sample-report" />
         <script type="application/ld+json">
           {JSON.stringify({
             "@context": "https://schema.org",
             "@type": "WebPage",
-            name: "Sample Scan Report",
-            description: "Example Provenance Index audit report showing JSON-LD schema analysis and AI search visibility scoring.",
+            name: "Sample Diagnostic Report",
+            description:
+              "Example Provenance Index diagnostic report showing AI visibility findings and risk analysis.",
             isPartOf: { "@type": "WebSite", name: "Folio Renaissance" },
           })}
         </script>
       </Helmet>
-      <div className="min-h-screen bg-background">
-        <Header />
-        <section className="pt-32 pb-16 px-8">
-          <div className="container mx-auto max-w-4xl">
-            {/* Banner */}
-            <div className="bg-primary/5 border border-primary/20 px-6 py-3 mb-10 text-center animate-fade-in">
-              <p className="font-body text-sm text-foreground">
-                This is a <strong>sample report</strong> using demo data.{" "}
-                <button onClick={() => navigate("/")} className="text-primary underline underline-offset-2 hover:text-primary/80 transition-colors">
-                  Scan your own site for free →
-                </button>
-              </p>
-            </div>
 
-            <div className="text-center mb-12 animate-fade-in">
-              <span className="inline-block font-body text-[10px] tracking-[0.4em] uppercase text-muted-foreground mb-4">
-                Example Report
-              </span>
-              <h1 className="text-4xl md:text-5xl font-heading font-bold text-foreground mb-4">
-                Sample <span className="text-gold italic">Provenance Audit</span>
-              </h1>
-              <p className="font-body text-sm text-muted-foreground max-w-lg mx-auto">
-                Here's what a full scan report looks like — including the score, diagnostic findings, and page identity analysis.
-              </p>
-            </div>
+      <div className="min-h-screen bg-background relative">
+        {/* Blueprint grid overlay */}
+        <div
+          className="pointer-events-none fixed inset-0 z-0"
+          style={{
+            backgroundImage:
+              "linear-gradient(hsl(var(--border) / 0.25) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--border) / 0.25) 1px, transparent 1px)",
+            backgroundSize: "60px 60px",
+          }}
+        />
 
-            {/* Score Gauge */}
-            <div className="gold-border-subtle p-10 md:p-14 shadow-card mb-10 animate-fade-in">
-              <div className="flex flex-col items-center">
-                <div className="relative w-36 h-36 mb-8">
+        <div className="relative z-10">
+          <Header />
+
+          <section className="pt-32 pb-24 px-8">
+            <div className="container mx-auto max-w-3xl">
+              {/* Sample Banner */}
+              <div className="bg-primary/5 border border-primary/20 px-6 py-3 mb-10 text-center animate-fade-in">
+                <p className="font-body text-sm text-foreground">
+                  This is a <strong>sample report</strong> using demo data.{" "}
+                  <button
+                    onClick={() => navigate("/")}
+                    className="text-primary underline underline-offset-2 hover:text-primary/80 transition-colors"
+                  >
+                    Scan your own site →
+                  </button>
+                </p>
+              </div>
+
+              {/* Report Header */}
+              <div className="text-center mb-4 animate-fade-in">
+                <span className="inline-block font-body text-[9px] tracking-[0.5em] uppercase text-muted-foreground mb-6 border border-border px-4 py-2">
+                  Provenance Diagnostic Record #FR-SAMPLE
+                </span>
+              </div>
+
+              <div className="gold-border-subtle p-4 mb-12 animate-fade-in">
+                <div className="flex items-center justify-between font-body text-[10px] tracking-[0.2em] uppercase">
+                  <span className="text-destructive font-semibold">
+                    ● Critical Identity Divergence Detected
+                  </span>
+                  <span className="text-muted-foreground">
+                    Current Index: {sampleScore}/100
+                  </span>
+                </div>
+              </div>
+
+              {/* Score Gauge */}
+              <div className="flex flex-col items-center mb-16 animate-fade-in">
+                <div className="relative w-44 h-44 mb-6">
                   <svg className="w-full h-full -rotate-90" viewBox="0 0 120 120">
-                    <circle cx="60" cy="60" r="54" fill="none" className="stroke-parchment-dark" strokeWidth="6" />
-                    <circle cx="60" cy="60" r="54" fill="none" className="stroke-gold" strokeWidth="6" strokeLinecap="round"
-                      strokeDasharray={circumference} strokeDashoffset={offset}
+                    <circle cx="60" cy="60" r="54" fill="none" className="stroke-border" strokeWidth="3" />
+                    <circle
+                      cx="60" cy="60" r="54" fill="none"
+                      className="stroke-orange-500" strokeWidth="4"
+                      strokeLinecap="round"
+                      strokeDasharray={circumference}
+                      strokeDashoffset={offset}
                       style={{ transition: "stroke-dashoffset 1.5s ease-out" }}
                     />
                   </svg>
                   <div className="absolute inset-0 flex flex-col items-center justify-center">
-                    <span className="font-heading text-3xl font-bold text-foreground">{sampleResult.score}</span>
-                    <span className="font-body text-[9px] tracking-[0.15em] uppercase text-muted-foreground">of 100</span>
+                    <span className="font-heading text-4xl font-bold text-foreground">{sampleScore}</span>
+                    <span className="font-body text-[9px] tracking-[0.2em] uppercase text-muted-foreground">of 100</span>
                   </div>
                 </div>
-                <span className={`font-body text-[10px] tracking-[0.3em] uppercase ${scoreColor} mb-3`}>Provenance Index</span>
-                <h3 className="font-heading text-2xl md:text-3xl font-bold text-foreground text-center">{scoreLabel}</h3>
-                <p className="font-body text-xs text-muted-foreground mt-2">{sampleResult.url}</p>
+                <span className="font-body text-[10px] tracking-[0.3em] uppercase text-orange-500 mb-1">
+                  Provenance Index
+                </span>
+                <h1 className="font-heading text-2xl font-bold text-foreground">
+                  The Anatomy of Divergence
+                </h1>
+                <p className="font-body text-xs text-muted-foreground mt-2">{sampleUrl}</p>
               </div>
-            </div>
 
-            {/* Meta Summary */}
-            <div className="gold-border-subtle p-6 md:p-8 shadow-soft mb-6 animate-fade-in">
-              <h4 className="font-heading text-lg font-bold text-foreground mb-4">Page Identity</h4>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 font-body text-sm">
-                <div>
-                  <span className="text-muted-foreground text-[10px] tracking-[0.15em] uppercase block mb-1">Title</span>
-                  <p className="text-foreground">{sampleResult.meta.title}</p>
-                </div>
-                <div>
-                  <span className="text-muted-foreground text-[10px] tracking-[0.15em] uppercase block mb-1">Description</span>
-                  <p className="text-foreground">—</p>
-                </div>
-                <div>
-                  <span className="text-muted-foreground text-[10px] tracking-[0.15em] uppercase block mb-1">Schema Types</span>
-                  <p className="text-foreground">{sampleResult.jsonLd.types.join(", ")}</p>
-                </div>
-                <div>
-                  <span className="text-muted-foreground text-[10px] tracking-[0.15em] uppercase block mb-1">Response</span>
-                  <p className="text-foreground">{sampleResult.performance.statusCode} · {sampleResult.performance.responseTime}ms</p>
-                </div>
-              </div>
-            </div>
+              {/* Findings Cards */}
+              <div className="space-y-6 mb-20">
+                {sampleFindings.map((f, i) => (
+                  <div
+                    key={f.id}
+                    className="gold-border-subtle p-8 md:p-10 shadow-soft animate-fade-in"
+                    style={{ animationDelay: `${0.15 * (i + 1)}s` }}
+                  >
+                    <div className="flex items-start gap-6">
+                      <span className="font-heading text-3xl font-bold text-gold/60 shrink-0 leading-none mt-1">
+                        {f.id}
+                      </span>
+                      <div className="flex-1">
+                        <h3 className="font-heading text-lg font-bold text-foreground mb-4">
+                          {f.label}
+                        </h3>
 
-            {/* Findings */}
-            <div className="space-y-4 mb-14">
-              <h4 className="font-heading text-lg font-bold text-foreground mb-2">Diagnostic Findings</h4>
-              {sampleResult.findings.map((finding, i) => (
-                <div key={finding.id} className="gold-border-subtle p-6 md:p-8 shadow-soft animate-fade-in flex gap-6"
-                  style={{ animationDelay: `${0.1 * (i + 1)}s` }}>
-                  <div className="shrink-0">
-                    <span className={`font-heading text-2xl font-bold ${
-                      finding.severity === "critical" ? "text-destructive" :
-                      finding.severity === "warning" ? "text-gold-light" : "text-green-500"
-                    }`}>{finding.id}</span>
-                  </div>
-                  <div>
-                    <div className="flex items-center gap-2 mb-1">
-                      <h4 className="font-heading text-lg font-bold text-foreground">{finding.title}</h4>
-                      <span className={`font-body text-[9px] tracking-[0.15em] uppercase px-2 py-0.5 ${
-                        finding.severity === "critical" ? "bg-destructive/10 text-destructive" :
-                        finding.severity === "warning" ? "bg-gold/10 text-gold" : "bg-green-500/10 text-green-600"
-                      }`}>{finding.severity}</span>
+                        <div className="mb-4">
+                          <span className="font-body text-[9px] tracking-[0.3em] uppercase text-muted-foreground block mb-2">
+                            Finding
+                          </span>
+                          <p className="font-body text-sm text-foreground leading-relaxed font-light">
+                            {f.finding}
+                          </p>
+                        </div>
+
+                        <div className="border-t border-border pt-4">
+                          <span className="font-body text-[9px] tracking-[0.3em] uppercase text-destructive block mb-2">
+                            The Risk
+                          </span>
+                          <p className="font-body text-sm text-muted-foreground leading-relaxed font-light italic">
+                            {f.risk}
+                          </p>
+                        </div>
+                      </div>
                     </div>
-                    <p className="font-body text-sm text-muted-foreground font-light leading-relaxed">{finding.description}</p>
+                  </div>
+                ))}
+              </div>
+
+              {/* Restoration Protocol — CTA */}
+              <div className="animate-fade-in" style={{ animationDelay: "0.6s" }}>
+                <div className="text-center mb-10">
+                  <span className="inline-block font-body text-[10px] tracking-[0.5em] uppercase text-gold mb-4">
+                    Restoration Protocol
+                  </span>
+                  <h2 className="font-heading text-3xl md:text-4xl font-bold text-foreground mb-6">
+                    The Path to <span className="text-gold italic">Permanence</span>
+                  </h2>
+                  <p className="font-body text-sm text-muted-foreground max-w-lg mx-auto leading-relaxed mb-2">
+                    This sample shows what a real diagnostic reveals about any domain.
+                  </p>
+                  <p className="font-body text-sm text-muted-foreground max-w-lg mx-auto leading-relaxed">
+                    Ready to see <span className="text-foreground font-medium">your own</span> Anatomy of Divergence?
+                  </p>
+                </div>
+
+                <div className="gold-border-subtle p-10 md:p-14 shadow-card bg-card">
+                  <div className="text-center mb-8">
+                    <span className="font-body text-[9px] tracking-[0.4em] uppercase text-gold block mb-2">
+                      Start Here
+                    </span>
+                    <h3 className="font-heading text-2xl font-bold text-foreground mb-1">
+                      Scan Your Domain
+                    </h3>
+                    <p className="font-body text-xs text-muted-foreground mt-2 max-w-sm mx-auto">
+                      Get your free Provenance Index score instantly. Unlock the full diagnostic for $9.
+                    </p>
+                  </div>
+
+                  <div className="space-y-5 mb-10 max-w-md mx-auto">
+                    {[
+                      { title: "Free Score", desc: "See your Provenance Index in seconds — no login required." },
+                      { title: "$9 Diagnostic", desc: "Unlock the full Anatomy of Divergence with personalized risk analysis." },
+                      { title: "$299 Master Folio", desc: "Seal your credentials permanently into the AI discovery layer." },
+                    ].map((item) => (
+                      <div key={item.title} className="flex items-start gap-3">
+                        <span className="text-gold mt-1 shrink-0 text-lg">✓</span>
+                        <div>
+                          <span className="font-heading text-sm font-bold text-foreground block">{item.title}</span>
+                          <span className="font-body text-xs text-muted-foreground font-light">{item.desc}</span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="text-center">
+                    <button
+                      onClick={() => navigate("/")}
+                      className="bg-primary text-primary-foreground px-16 py-6 font-body text-sm tracking-[0.25em] uppercase transition-all duration-300 hover:shadow-elevated active:scale-[0.98]"
+                    >
+                      SCAN YOUR SITE FREE
+                    </button>
+                    <p className="mt-4 font-body text-[10px] text-muted-foreground tracking-wider">
+                      Free score · No credit card required
+                    </p>
                   </div>
                 </div>
-              ))}
+              </div>
             </div>
+          </section>
 
-            {/* CTA */}
-            <div className="text-center gold-border-subtle p-10 shadow-card animate-fade-in">
-              <h3 className="font-heading text-2xl font-bold text-foreground mb-3">Ready to see your own score?</h3>
-              <p className="font-body text-sm text-muted-foreground mb-8 max-w-md mx-auto">
-                Enter your URL on the homepage to get your Provenance Index instantly — no login required for the score.
-              </p>
-              <button onClick={() => navigate("/")}
-                className="bg-primary text-primary-foreground px-12 py-5 font-body text-sm tracking-[0.2em] uppercase transition-all duration-300 hover:shadow-elevated active:scale-[0.98]">
-                Scan Your Site Free
-              </button>
-            </div>
-          </div>
-        </section>
-        <Footer />
+          <Footer />
+        </div>
       </div>
     </>
   );
