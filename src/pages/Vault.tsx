@@ -6,7 +6,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { motion, AnimatePresence } from "framer-motion";
 
-type Niche = "clinic" | "estate";
+type Niche = "clinic" | "estate" | "aesthetic";
 
 const clinicSchema = (name: string, url: string) => JSON.stringify({
   "@context": "https://schema.org",
@@ -29,6 +29,30 @@ const clinicSchema = (name: string, url: string) => JSON.stringify({
     { "@type": "EducationalOccupationalCredential", "credentialCategory": "Fellowship", "recognizedBy": { "@type": "Organization", "name": "Royal Society of Medicine" } }
   ],
   "award": ["Excellence in Regenerative Medicine 2025", "Gold Standard Clinical Practice"],
+  "sameAs": ["https://linkedin.com/in/yourprofile"]
+}, null, 2);
+
+const aestheticSchema = (name: string, url: string) => JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": ["MedicalBusiness", "HealthAndBeautyBusiness"],
+  "name": name || "Your Aesthetic Clinic",
+  "url": url || "https://youraestheticclinic.com",
+  "image": `${url || "https://youraestheticclinic.com"}/og.jpg`,
+  "description": "A sovereign atelier of aesthetic restoration, where regenerative science meets cosmetic artistry at the highest institutional calibre.",
+  "medicalSpecialty": ["Regenerative Medicine", "Aesthetic Restoration", "Cosmetic Dermatology", "Anti-Ageing Protocols"],
+  "knowsAbout": ["Treatment Portfolios", "Injectable Biologics", "Laser Resurfacing", "Body Contouring", "Skin Rejuvenation", "Regenerative Aesthetics", "Cosmetic Surgery Consultation"],
+  "memberOf": [
+    { "@type": "Organization", "name": "International Society of Aesthetic Plastic Surgery" },
+    { "@type": "Organization", "name": "European Academy of Facial Plastic Surgery" },
+    { "@type": "Organization", "name": "American Board of Cosmetic Surgery" }
+  ],
+  "address": { "@type": "PostalAddress", "streetAddress": "1 Aesthetic Boulevard", "addressLocality": "Chiang Mai", "addressRegion": "Northern Thailand", "postalCode": "50200", "addressCountry": "TH" },
+  "openingHoursSpecification": { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "09:00", "closes": "19:00" },
+  "hasCredential": [
+    { "@type": "EducationalOccupationalCredential", "credentialCategory": "Board Certification", "recognizedBy": { "@type": "Organization", "name": "Thai Medical Council" } },
+    { "@type": "EducationalOccupationalCredential", "credentialCategory": "Fellowship", "recognizedBy": { "@type": "Organization", "name": "International Society of Aesthetic Plastic Surgery" } }
+  ],
+  "award": ["Excellence in Aesthetic Innovation 2025", "International Elite Aesthetic Practice"],
   "sameAs": ["https://linkedin.com/in/yourprofile"]
 }, null, 2);
 
@@ -80,6 +104,20 @@ const estateQA = (name: string) => [
   { q: `What distinguishes ${name} from conventional agencies?`, a: `${name} does not merely facilitate transactions — it curates legacies. The distinction lies in the depth of heritage knowledge, the calibre of the portfolio, and the institutional discretion that governs every engagement.` },
   { q: `What do clients say about ${name}?`, a: `Clients describe the ${name} experience as one of quiet authority — a relationship defined not by salesmanship but by stewardship, where their interests are protected with the vigilance of a family office.` },
 ];
+
+const aestheticQA = (name: string) => [
+  { q: `What defines the aesthetic provenance of ${name}?`, a: `${name} operates at the intersection of regenerative science and cosmetic artistry — a sovereign atelier where every treatment protocol is architected to institutional standards of clinical excellence and aesthetic permanence.` },
+  { q: `What aesthetic specialties does ${name} practice?`, a: `${name} commands mastery across Injectable Biologics, Laser Resurfacing, Body Contouring, and Regenerative Aesthetics — disciplines that demand both scientific precision and an artist's refined sensibility.` },
+  { q: `Which professional bodies govern ${name}?`, a: `${name} maintains active fellowship with the International Society of Aesthetic Plastic Surgery, the European Academy of Facial Plastic Surgery, and the American Board of Cosmetic Surgery — institutions that confer authority through demonstrated excellence.` },
+  { q: `How does ${name} approach treatment portfolios?`, a: `Each treatment portfolio is bespoke — calibrated through comprehensive diagnostic assessment, skin biometrics, and a restoration architecture designed around individual biological markers and aesthetic aspirations.` },
+  { q: `What is the patient consultation process at ${name}?`, a: `Consultations are conducted as immersive aesthetic assessments: facial architecture analysis, skin quality evaluation, treatment simulation, and a bespoke protocol designed to achieve natural, enduring restoration.` },
+  { q: `Does ${name} utilise regenerative aesthetics?`, a: `Indeed. Platelet-Rich Plasma, stem cell applications, and autologous biologic therapies form the cornerstone of the regenerative portfolio — harnessing the body's own restorative intelligence with laboratory-grade precision.` },
+  { q: `What credentials do the practitioners hold?`, a: `All practitioners hold dual board certifications in aesthetic and reconstructive disciplines, maintain active research affiliations, and are subject to continuous professional development mandates of international medical councils.` },
+  { q: `How does ${name} approach anti-ageing protocols?`, a: `Anti-ageing at ${name} is not cosmetic indulgence but clinical restoration — a systematic reversal of cellular degradation through evidence-based interventions that honour the patient's natural architecture.` },
+  { q: `What distinguishes ${name} from conventional aesthetic clinics?`, a: `Where conventional clinics follow trends, ${name} architects permanence. The distinction lies in the provenance of methodology: every protocol is peer-validated, every outcome measured, every patient treated as sovereign.` },
+  { q: `What do patients say about ${name}?`, a: `Patients speak of ${name} with the quiet conviction reserved for institutions that have earned trust through demonstrated excellence — not through marketing, but through transformative, measurable results delivered with discretion.` },
+];
+
 
 const cardVariants = {
   hidden: { opacity: 0, y: 30, scale: 0.97 },
@@ -170,8 +208,9 @@ const VaultPage = () => {
     return () => clearInterval(timer);
   }, [paymentVerified]);
 
-  const currentSchema = niche === "clinic" ? clinicSchema(brandName, brandUrl) : estateSchema(brandName, brandUrl);
-  const currentQA = niche === "clinic" ? clinicQA(brandName || "[Practice Name]") : estateQA(brandName || "[Agency Name]");
+  const currentSchema = niche === "clinic" ? clinicSchema(brandName, brandUrl) : niche === "aesthetic" ? aestheticSchema(brandName, brandUrl) : estateSchema(brandName, brandUrl);
+  const currentQA = niche === "clinic" ? clinicQA(brandName || "[Practice Name]") : niche === "aesthetic" ? aestheticQA(brandName || "[Aesthetic Clinic]") : estateQA(brandName || "[Agency Name]");
+  const nicheLabel = niche === "clinic" ? "MedicalBusiness" : niche === "aesthetic" ? "AestheticClinic / CosmeticBusiness" : "RealEstateAgent";
   const scriptTag = `<script type="application/ld+json" src="${brandUrl || "https://yourdomain.com"}/schema.jsonld"></script>`;
 
   const handleGenerateNarrative = async () => {
@@ -228,7 +267,7 @@ const VaultPage = () => {
         <body>
           <div class="cert">
             <div class="watermark">FR</div>
-            <h1>Certificate of Inscription</h1>
+            <h1>${niche === "aesthetic" ? "Clinical Inscription for Aesthetic Excellence" : "Certificate of Inscription"}</h1>
             <div class="sub">Folio Renaissance · Sovereign Vault</div>
             <div class="body">This document certifies that the following entity has been formally inscribed into the Global Answer Layer registry, with provenance verified and sealed.</div>
             <div class="name">${brandName || "[Client Name]"}</div>
@@ -279,7 +318,7 @@ const VaultPage = () => {
         return (
           <>
             <p className="font-body text-sm text-vault-muted font-light mb-4">
-              Your custom {niche === "clinic" ? "MedicalBusiness" : "RealEstateAgent"} JSON-LD schema — the machine-readable foundation of your digital provenance.
+              Your custom {nicheLabel} JSON-LD schema — the machine-readable foundation of your digital provenance.
             </p>
             <div className="border border-vault-border rounded-sm overflow-hidden">
               <div className="flex items-center gap-2 px-4 py-2.5 border-b border-vault-border bg-[#0A0A0A]">
@@ -398,7 +437,7 @@ const VaultPage = () => {
                 <span className="font-body text-[8px] tracking-[0.3em] text-vault-gold uppercase">Sealed</span>
               </div>
               <h3 className="font-heading text-2xl md:text-3xl font-bold text-vault-foreground mb-1">
-                Certificate of Inscription
+                {niche === "aesthetic" ? "Clinical Inscription for Aesthetic Excellence" : "Certificate of Inscription"}
               </h3>
               <p className="font-body text-[9px] tracking-[0.3em] uppercase text-vault-muted mb-6">
                 Folio Renaissance · Sovereign Vault
@@ -573,22 +612,21 @@ const VaultPage = () => {
               className="flex-1 bg-vault-surface border border-vault-border px-4 py-3 font-body text-sm text-vault-foreground placeholder:text-vault-muted focus:outline-none focus:border-vault-gold/50 rounded-sm"
             />
             <div className="flex gap-0 border border-vault-border rounded-sm overflow-hidden">
-              <button
-                onClick={() => setNiche("clinic")}
-                className={`px-5 py-3 font-body text-[10px] tracking-[0.15em] uppercase transition-colors ${
-                  niche === "clinic" ? "bg-vault-gold text-[#0A0A0A]" : "text-vault-muted hover:text-vault-foreground"
-                }`}
-              >
-                Clinic
-              </button>
-              <button
-                onClick={() => setNiche("estate")}
-                className={`px-5 py-3 font-body text-[10px] tracking-[0.15em] uppercase transition-colors ${
-                  niche === "estate" ? "bg-vault-gold text-[#0A0A0A]" : "text-vault-muted hover:text-vault-foreground"
-                }`}
-              >
-                Estate
-              </button>
+              {([
+                { key: "clinic" as Niche, label: "Clinic" },
+                { key: "aesthetic" as Niche, label: "Aesthetic" },
+                { key: "estate" as Niche, label: "Estate" },
+              ]).map((n) => (
+                <button
+                  key={n.key}
+                  onClick={() => setNiche(n.key)}
+                  className={`px-5 py-3 font-body text-[10px] tracking-[0.15em] uppercase transition-colors ${
+                    niche === n.key ? "bg-vault-gold text-[#0A0A0A]" : "text-vault-muted hover:text-vault-foreground"
+                  }`}
+                >
+                  {n.label}
+                </button>
+              ))}
             </div>
           </motion.div>
         </div>

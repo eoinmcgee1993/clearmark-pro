@@ -15,6 +15,7 @@ import JsonLdRealEstate from "./pages/JsonLdRealEstate.tsx";
 import JsonLdDentists from "./pages/JsonLdDentists.tsx";
 import JsonLdLawyers from "./pages/JsonLdLawyers.tsx";
 import JsonLdRestaurants from "./pages/JsonLdRestaurants.tsx";
+import JsonLdAestheticClinics from "./pages/JsonLdAestheticClinics.tsx";
 import Blog from "./pages/Blog.tsx";
 import BlogPost from "./pages/BlogPost.tsx";
 import Privacy from "./pages/Privacy.tsx";
@@ -47,6 +48,7 @@ const App = () => (
             <Route path="/json-ld-for-dentists" element={<JsonLdDentists />} />
             <Route path="/json-ld-for-lawyers" element={<JsonLdLawyers />} />
             <Route path="/json-ld-for-restaurants" element={<JsonLdRestaurants />} />
+            <Route path="/json-ld-for-aesthetic-clinics" element={<JsonLdAestheticClinics />} />
             <Route path="/blog" element={<Blog />} />
             <Route path="/blog/:slug" element={<BlogPost />} />
             <Route path="/vault" element={<Vault />} />

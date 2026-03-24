@@ -42,6 +42,8 @@ function mapFindingToRisk(f: Finding): string {
       "Incomplete schema properties reduce the depth of your entity profile in answer engine knowledge graphs.",
     "Latency Detected":
       "Slow server response times cause answer engine crawlers to abandon indexing, resulting in incomplete entity records.",
+    "Treatment Portfolio Divergence":
+      "AI engines are conflating your specialist aesthetic protocols with generic beauty services. Without structured treatment portfolios, your clinical precision is invisible to the discovery layer.",
   };
   return riskMap[f.title] || `This issue degrades your Provenance Index and reduces authority across AI discovery layers.`;
 }

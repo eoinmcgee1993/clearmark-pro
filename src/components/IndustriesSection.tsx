@@ -2,6 +2,7 @@ import { useNavigate } from "react-router-dom";
 
 const industries = [
   { name: "Medical Practices", path: "/json-ld-for-medical-practices", discipline: "Clinical Provenance", subtext: "Analyzing Clinical Heritage…", desc: "MedicalBusiness, Physician, and clinical credential schema for healthcare providers." },
+  { name: "Aesthetic Clinics", path: "/json-ld-for-aesthetic-clinics", discipline: "Aesthetic Provenance", subtext: "Analyzing Aesthetic Heritage…", desc: "AestheticClinic and CosmeticBusiness schema with specialist protocols, treatment portfolios, and clinical provenance signals." },
   { name: "Real Estate", path: "/json-ld-for-real-estate", discipline: "Property Provenance", subtext: "Analyzing Property Authority…", desc: "RealEstateAgent schema with areaServed, priceRange, and property expertise signals." },
   { name: "Dentists", path: "/json-ld-for-dentists", discipline: "Dental Provenance", subtext: "Analyzing Dental Practice Heritage…", desc: "Dentist and DentalClinic schema with medicalSpecialty and availableService markup." },
   { name: "Lawyers", path: "/json-ld-for-lawyers", discipline: "Legal Provenance", subtext: "Analyzing Legal Authority…", desc: "Attorney and LegalService schema with practice areas, bar credentials, and jurisdiction." },
