@@ -145,9 +145,7 @@ const DiagnosticReport = () => {
     },
   ];
 
-  if (!findings.length && !loading) {
-    setFindings(fallbackFindings);
-  }
+  const displayFindings = findings.length > 0 ? findings : fallbackFindings;
 
   return (
     <div className="min-h-screen bg-background relative">
