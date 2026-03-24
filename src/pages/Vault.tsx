@@ -208,8 +208,9 @@ const VaultPage = () => {
     return () => clearInterval(timer);
   }, [paymentVerified]);
 
-  const currentSchema = niche === "clinic" ? clinicSchema(brandName, brandUrl) : estateSchema(brandName, brandUrl);
-  const currentQA = niche === "clinic" ? clinicQA(brandName || "[Practice Name]") : estateQA(brandName || "[Agency Name]");
+  const currentSchema = niche === "clinic" ? clinicSchema(brandName, brandUrl) : niche === "aesthetic" ? aestheticSchema(brandName, brandUrl) : estateSchema(brandName, brandUrl);
+  const currentQA = niche === "clinic" ? clinicQA(brandName || "[Practice Name]") : niche === "aesthetic" ? aestheticQA(brandName || "[Aesthetic Clinic]") : estateQA(brandName || "[Agency Name]");
+  const nicheLabel = niche === "clinic" ? "MedicalBusiness" : niche === "aesthetic" ? "AestheticClinic / CosmeticBusiness" : "RealEstateAgent";
   const scriptTag = `<script type="application/ld+json" src="${brandUrl || "https://yourdomain.com"}/schema.jsonld"></script>`;
 
   const handleGenerateNarrative = async () => {
