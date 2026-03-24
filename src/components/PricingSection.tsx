@@ -46,7 +46,7 @@ const tiers = [
       "Downloadable PDF Certificate of Inscription",
       "Sovereign Vault access (dark luxury portal)",
     ],
-    cta: "Seal Your Folio",
+    cta: "SEAL THE MASTER FOLIO ($299)",
     highlighted: false,
   },
 ];
