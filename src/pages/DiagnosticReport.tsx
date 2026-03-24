@@ -310,7 +310,7 @@ const DiagnosticReport = () => {
                     },
                     {
                       title: "Restore the Index",
-                      desc: "Jump your Provenance Score from 42 to 97+.",
+                      desc: `Jump your Provenance Score from ${score} to 97+.`,
                     },
                   ].map((item) => (
                     <div key={item.title} className="flex items-start gap-3">
