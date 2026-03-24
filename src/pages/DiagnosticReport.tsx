@@ -231,7 +231,7 @@ const DiagnosticReport = () => {
 
             {/* Findings Cards */}
             <div className="space-y-6 mb-20">
-              {findings.map((f, i) => (
+              {displayFindings.map((f, i) => (
                 <div
                   key={f.id}
                   className="gold-border-subtle p-8 md:p-10 shadow-soft animate-fade-in"
