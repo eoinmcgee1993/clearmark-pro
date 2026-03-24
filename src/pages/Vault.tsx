@@ -460,35 +460,83 @@ const VaultPage = () => {
       {/* Hero Stat */}
       <section className="px-6 py-12 md:py-16">
         <div className="max-w-4xl mx-auto flex flex-col items-center text-center">
-          {/* Glowing Gold Ring with pulse */}
+          {/* Provenance Index Ring with Score */}
           <motion.div
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
             className="relative w-40 h-40 md:w-48 md:h-48 mb-8"
           >
+            {/* Animated SVG gauge */}
+            <svg className="w-full h-full -rotate-90" viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="54" fill="none" stroke="hsl(0,0%,15%)" strokeWidth="4" />
+              <circle
+                cx="60" cy="60" r="54" fill="none"
+                stroke="hsl(38,75%,52%)"
+                strokeWidth="4"
+                strokeLinecap="round"
+                strokeDasharray={2 * Math.PI * 54}
+                strokeDashoffset={2 * Math.PI * 54 - (displayScore / 100) * 2 * Math.PI * 54}
+                style={{ transition: "stroke-dashoffset 0.1s ease-out" }}
+              />
+            </svg>
             <motion.div
-              animate={{
+              animate={!animatingScore ? {
                 boxShadow: [
-                  "0 0 30px -8px hsl(38,75%,52%,0.25), inset 0 0 20px -10px hsl(38,75%,52%,0.1)",
-                  "0 0 50px -6px hsl(38,75%,52%,0.45), inset 0 0 35px -8px hsl(38,75%,52%,0.2)",
-                  "0 0 30px -8px hsl(38,75%,52%,0.25), inset 0 0 20px -10px hsl(38,75%,52%,0.1)",
+                  "0 0 30px -8px hsl(38,75%,52%,0.25)",
+                  "0 0 50px -6px hsl(38,75%,52%,0.45)",
+                  "0 0 30px -8px hsl(38,75%,52%,0.25)",
                 ],
-              }}
+              } : {}}
               transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
               className="absolute inset-0 rounded-full border-2 border-vault-gold/70"
             />
-            <motion.div
-              animate={{ opacity: [0.2, 0.4, 0.2] }}
-              transition={{ duration: 3, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
-              className="absolute inset-2 rounded-full border border-vault-gold/20"
-            />
             <div className="absolute inset-0 flex flex-col items-center justify-center">
-              <span className="font-body text-[8px] md:text-[9px] tracking-[0.4em] uppercase text-vault-gold/60 mb-1">Status</span>
-              <span className="font-heading text-lg md:text-xl font-bold text-vault-gold">PROVENANCE</span>
-              <span className="font-heading text-lg md:text-xl font-bold text-vault-gold">SECURED</span>
+              <span className="font-heading text-3xl md:text-4xl font-bold text-vault-gold">
+                {displayScore}
+              </span>
+              <span className="font-body text-[8px] tracking-[0.15em] uppercase text-vault-muted">of 100</span>
             </div>
           </motion.div>
+
+          <span className="font-body text-[10px] tracking-[0.3em] uppercase text-vault-gold/60 mb-2">
+            Provenance Index
+          </span>
+
+          <AnimatePresence mode="wait">
+            {animatingScore ? (
+              <motion.h2
+                key="climbing"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                className="font-heading text-xl md:text-2xl font-bold text-vault-gold"
+              >
+                Calibrating Provenance…
+              </motion.h2>
+            ) : (
+              <motion.h2
+                key="sealed"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="font-heading text-xl md:text-2xl font-bold text-vault-gold"
+              >
+                PROVENANCE SEALED: AUTHORITATIVE RECORD ACTIVE
+              </motion.h2>
+            )}
+          </AnimatePresence>
+
+          {/* Gold Compass Logo */}
+          {!animatingScore && (
+            <motion.div
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.3, duration: 0.6 }}
+              className="mt-4 w-12 h-12 rounded-full border-2 border-vault-gold/60 flex items-center justify-center"
+            >
+              <span className="font-body text-[8px] tracking-[0.3em] text-vault-gold uppercase">FR</span>
+            </motion.div>
+          )}
 
           <motion.div
             initial={{ opacity: 0 }}
