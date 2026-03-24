@@ -5,6 +5,7 @@ import HeroSection from "@/components/HeroSection";
 import AuditResults from "@/components/AuditResults";
 import IndustriesSection from "@/components/IndustriesSection";
 import PricingSection from "@/components/PricingSection";
+import TestimonialsSection from "@/components/TestimonialsSection";
 import Footer from "@/components/Footer";
 
 const Index = () => {
@@ -29,6 +30,7 @@ const Index = () => {
       <HeroSection onSelectIndustry={handleSelectIndustry} />
       <AuditResults discipline={discipline} />
       <IndustriesSection onSelectDiscipline={setDiscipline} onSelectIndustry={handleSelectIndustry} />
+      <TestimonialsSection />
       <PricingSection />
       <Footer />
     </div>
