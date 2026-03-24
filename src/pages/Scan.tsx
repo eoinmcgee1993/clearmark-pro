@@ -63,15 +63,16 @@ const Scan = () => {
   // Handle returning from Stripe checkout with unlocked scan
   useEffect(() => {
     const unlockedId = searchParams.get("unlocked");
+    const returnedUrl = searchParams.get("url");
     if (unlockedId) {
       supabase.functions.invoke("verify-scan-payment", { body: { scanId: unlockedId } }).then(({ data }) => {
         if (data?.paid) {
-          setUnlocked(true);
           toast.success("Scan results unlocked!");
+          navigate(`/diagnostic-report?id=${unlockedId}&url=${encodeURIComponent(returnedUrl || "")}`, { replace: true });
         }
       });
     }
-  }, [searchParams]);
+  }, [searchParams, navigate]);
 
   const handleScan = async (url: string) => {
     setScanning(true);
