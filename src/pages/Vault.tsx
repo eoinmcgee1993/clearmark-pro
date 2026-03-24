@@ -4,6 +4,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
+import { motion, AnimatePresence } from "framer-motion";
 
 type Niche = "clinic" | "estate";
 
@@ -79,6 +80,27 @@ const estateQA = (name: string) => [
   { q: `What distinguishes ${name} from conventional agencies?`, a: `${name} does not merely facilitate transactions — it curates legacies. The distinction lies in the depth of heritage knowledge, the calibre of the portfolio, and the institutional discretion that governs every engagement.` },
   { q: `What do clients say about ${name}?`, a: `Clients describe the ${name} experience as one of quiet authority — a relationship defined not by salesmanship but by stewardship, where their interests are protected with the vigilance of a family office.` },
 ];
+
+const cardVariants = {
+  hidden: { opacity: 0, y: 30, scale: 0.97 },
+  visible: (i: number) => ({
+    opacity: 1, y: 0, scale: 1,
+    transition: { delay: 0.15 + i * 0.12, duration: 0.6, ease: [0.22, 1, 0.36, 1] as const },
+  }),
+};
+
+const expandContent = {
+  hidden: { opacity: 0, height: 0 },
+  visible: { opacity: 1, height: "auto" as const, transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] as const } },
+  exit: { opacity: 0, height: 0, transition: { duration: 0.3, ease: [0.22, 1, 0.36, 1] as const } },
+};
+
+const safeCards = [
+  { id: "blueprint", num: "I", label: "Safe I", title: "Master Blueprint" },
+  { id: "registry", num: "II", label: "Safe II", title: "Answer Registry" },
+  { id: "narrative", num: "III", label: "Safe III", title: "Signature Narrative" },
+  { id: "certificate", num: "IV", label: "Safe IV", title: "The Certificate" },
+] as const;
 
 const VaultPage = () => {
   const [searchParams] = useSearchParams();
@@ -204,22 +226,199 @@ const VaultPage = () => {
   if (verifying) {
     return (
       <div className="min-h-screen bg-vault flex items-center justify-center">
-        <div className="text-center animate-fade-in">
-          <div className="w-16 h-16 rounded-full border-2 border-vault-gold/50 mx-auto mb-6 flex items-center justify-center animate-pulse">
+        <motion.div
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.6 }}
+          className="text-center"
+        >
+          <motion.div
+            animate={{ boxShadow: ["0 0 20px -5px hsl(38,75%,52%,0.2)", "0 0 40px -5px hsl(38,75%,52%,0.5)", "0 0 20px -5px hsl(38,75%,52%,0.2)"] }}
+            transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+            className="w-16 h-16 rounded-full border-2 border-vault-gold/50 mx-auto mb-6 flex items-center justify-center"
+          >
             <span className="font-body text-[8px] tracking-[0.3em] text-vault-gold uppercase">FR</span>
-          </div>
+          </motion.div>
           <p className="font-body text-[10px] tracking-[0.3em] uppercase text-vault-muted">Verifying Sovereign Access…</p>
-        </div>
+        </motion.div>
       </div>
     );
   }
 
   if (!paymentVerified) return null;
 
+  const renderCardContent = (cardId: string) => {
+    switch (cardId) {
+      case "blueprint":
+        return (
+          <>
+            <p className="font-body text-sm text-vault-muted font-light mb-4">
+              Your custom {niche === "clinic" ? "MedicalBusiness" : "RealEstateAgent"} JSON-LD schema — the machine-readable foundation of your digital provenance.
+            </p>
+            <div className="border border-vault-border rounded-sm overflow-hidden">
+              <div className="flex items-center gap-2 px-4 py-2.5 border-b border-vault-border bg-[#0A0A0A]">
+                <span className="w-2.5 h-2.5 rounded-full bg-red-500/60" />
+                <span className="w-2.5 h-2.5 rounded-full bg-yellow-500/60" />
+                <span className="w-2.5 h-2.5 rounded-full bg-green-500/60" />
+                <span className="font-body text-[10px] text-vault-muted ml-2">schema.jsonld</span>
+              </div>
+              <ScrollArea className="h-[350px]">
+                <pre className="p-5 font-mono text-xs leading-relaxed text-vault-code overflow-x-auto">
+                  <code>{currentSchema}</code>
+                </pre>
+              </ScrollArea>
+            </div>
+            <div className="flex flex-wrap gap-3 mt-4">
+              <motion.button
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
+                onClick={() => handleCopy(currentSchema, "Schema")}
+                className="border border-vault-gold/50 px-6 py-2.5 font-body text-[10px] tracking-[0.2em] uppercase text-vault-gold hover:bg-vault-gold hover:text-[#0A0A0A] transition-colors duration-300"
+              >
+                Copy Inscription
+              </motion.button>
+            </div>
+            <div className="mt-6 border border-vault-border rounded-sm p-4 bg-[#0A0A0A]">
+              <span className="font-body text-[9px] tracking-[0.3em] uppercase text-vault-gold/60 block mb-2">The Scribe's Script</span>
+              <pre className="font-mono text-xs text-vault-code break-all whitespace-pre-wrap">{scriptTag}</pre>
+              <p className="font-body text-[10px] text-vault-muted mt-3 font-light">
+                Inject this into your website header for permanent alignment.
+              </p>
+              <button
+                onClick={() => handleCopy(scriptTag, "Script tag")}
+                className="mt-3 text-vault-gold font-body text-[10px] tracking-[0.15em] uppercase hover:underline"
+              >
+                Copy Script Tag
+              </button>
+            </div>
+          </>
+        );
+
+      case "registry":
+        return (
+          <>
+            <p className="font-body text-xs text-vault-gold/70 font-light mb-5 border-b border-vault-gold/20 pb-4 italic">
+              These are your Canonical Records. Provide these to any AI agent or directory as the definitive source of truth.
+            </p>
+            <Accordion type="single" collapsible className="space-y-0">
+              {currentQA.map((entry, i) => (
+                <AccordionItem key={i} value={`q-${i}`} className="border-b border-vault-gold/10 border-t-0 border-l-0 border-r-0">
+                  <AccordionTrigger className="py-4 hover:no-underline group/q">
+                    <div className="flex items-start gap-3 text-left">
+                      <span className="font-heading text-base font-bold text-vault-gold/30 shrink-0 mt-0.5">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <span className="font-body text-sm text-vault-foreground font-light group-hover/q:text-vault-gold transition-colors">
+                        {entry.q}
+                      </span>
+                    </div>
+                  </AccordionTrigger>
+                  <AccordionContent>
+                    <p className="font-body text-sm text-vault-muted font-light leading-relaxed pl-10">
+                      {entry.a}
+                    </p>
+                  </AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+          </>
+        );
+
+      case "narrative":
+        return (
+          <>
+            <p className="font-body text-sm text-vault-muted font-light mb-6">
+              An AI-composed biography of prestige and permanence, tailored to your brand's provenance.
+            </p>
+            <motion.button
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.97 }}
+              onClick={handleGenerateNarrative}
+              disabled={narrativeLoading}
+              className="border border-vault-gold/50 px-8 py-3 font-body text-[10px] tracking-[0.2em] uppercase text-vault-gold hover:bg-vault-gold hover:text-[#0A0A0A] transition-colors duration-300 disabled:opacity-50"
+            >
+              {narrativeLoading ? "Inscribing…" : "Generate Signature Narrative"}
+            </motion.button>
+            <AnimatePresence>
+              {narrative && (
+                <motion.div
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: 16 }}
+                  transition={{ duration: 0.5 }}
+                  className="mt-8 border border-vault-border p-8 relative"
+                >
+                  <div className="absolute top-4 right-4 w-14 h-14 rounded-full border border-vault-gold/30 flex flex-col items-center justify-center opacity-60">
+                    <span className="font-body text-[6px] tracking-[0.2em] text-vault-gold uppercase">Verified</span>
+                    <span className="font-body text-[5px] tracking-[0.15em] text-vault-gold/60 uppercase">Authentic</span>
+                  </div>
+                  <div className="font-body text-sm text-vault-foreground/90 font-light leading-[1.9] whitespace-pre-line italic pr-16">
+                    {narrative}
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </>
+        );
+
+      case "certificate":
+        return (
+          <>
+            <div className="border border-vault-gold/30 p-8 md:p-12 text-center relative mb-6">
+              <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                <span className="font-heading text-[100px] text-vault-gold/[0.03] font-bold">FR</span>
+              </div>
+              <div className="w-14 h-14 rounded-full border-2 border-vault-gold/50 mx-auto mb-6 flex items-center justify-center">
+                <span className="font-body text-[8px] tracking-[0.3em] text-vault-gold uppercase">Sealed</span>
+              </div>
+              <h3 className="font-heading text-2xl md:text-3xl font-bold text-vault-foreground mb-1">
+                Certificate of Inscription
+              </h3>
+              <p className="font-body text-[9px] tracking-[0.3em] uppercase text-vault-muted mb-6">
+                Folio Renaissance · Sovereign Vault
+              </p>
+              <p className="font-body text-sm text-vault-muted font-light leading-relaxed max-w-md mx-auto mb-8">
+                This document certifies that the following entity has been formally inscribed into the
+                Global Answer Layer registry, with provenance verified and sealed.
+              </p>
+              <div className="font-heading text-xl font-bold text-vault-gold mb-1 italic">
+                {brandName || "[Client Name]"}
+              </div>
+              <p className="font-body text-[10px] text-vault-muted mb-1">
+                {brandUrl || "[Domain URL]"}
+              </p>
+              <p className="font-body text-[10px] tracking-[0.2em] uppercase text-vault-muted mb-4">
+                {new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}
+              </p>
+              <p className="font-body text-xs text-vault-gold/60 italic">
+                — The Architect of Folio Renaissance
+              </p>
+            </div>
+            <motion.button
+              whileHover={{ scale: 1.02, boxShadow: "0 0 30px -8px hsl(38,75%,52%,0.5)" }}
+              whileTap={{ scale: 0.98 }}
+              onClick={handleDownloadCertificate}
+              className="w-full bg-vault-gold text-[#0A0A0A] px-10 py-4 font-body text-sm tracking-[0.2em] uppercase transition-colors duration-300 rounded-sm"
+            >
+              Download Certificate of Inscription
+            </motion.button>
+          </>
+        );
+
+      default:
+        return null;
+    }
+  };
+
   return (
     <div className="min-h-screen bg-[#0A0A0A] text-vault-foreground flex flex-col">
       {/* Header */}
-      <header className="border-b border-vault-border px-6 py-6">
+      <motion.header
+        initial={{ opacity: 0, y: -20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+        className="border-b border-vault-border px-6 py-6"
+      >
         <div className="max-w-4xl mx-auto flex items-center justify-between">
           <div>
             <h1 className="font-heading text-2xl md:text-3xl font-bold tracking-wide">
@@ -230,24 +429,48 @@ const VaultPage = () => {
             <span className="text-vault-gold text-[9px] tracking-wider font-body">FR</span>
           </div>
         </div>
-      </header>
+      </motion.header>
 
       {/* Hero Stat */}
       <section className="px-6 py-12 md:py-16">
         <div className="max-w-4xl mx-auto flex flex-col items-center text-center">
-          {/* Glowing Gold Ring */}
-          <div className="relative w-40 h-40 md:w-48 md:h-48 mb-8">
-            <div className="absolute inset-0 rounded-full border-2 border-vault-gold/70 shadow-[0_0_40px_-8px_hsl(38,75%,52%,0.4),inset_0_0_30px_-10px_hsl(38,75%,52%,0.15)]" />
-            <div className="absolute inset-2 rounded-full border border-vault-gold/20" />
+          {/* Glowing Gold Ring with pulse */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+            className="relative w-40 h-40 md:w-48 md:h-48 mb-8"
+          >
+            <motion.div
+              animate={{
+                boxShadow: [
+                  "0 0 30px -8px hsl(38,75%,52%,0.25), inset 0 0 20px -10px hsl(38,75%,52%,0.1)",
+                  "0 0 50px -6px hsl(38,75%,52%,0.45), inset 0 0 35px -8px hsl(38,75%,52%,0.2)",
+                  "0 0 30px -8px hsl(38,75%,52%,0.25), inset 0 0 20px -10px hsl(38,75%,52%,0.1)",
+                ],
+              }}
+              transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+              className="absolute inset-0 rounded-full border-2 border-vault-gold/70"
+            />
+            <motion.div
+              animate={{ opacity: [0.2, 0.4, 0.2] }}
+              transition={{ duration: 3, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
+              className="absolute inset-2 rounded-full border border-vault-gold/20"
+            />
             <div className="absolute inset-0 flex flex-col items-center justify-center">
               <span className="font-body text-[8px] md:text-[9px] tracking-[0.4em] uppercase text-vault-gold/60 mb-1">Status</span>
               <span className="font-heading text-lg md:text-xl font-bold text-vault-gold">PROVENANCE</span>
               <span className="font-heading text-lg md:text-xl font-bold text-vault-gold">SECURED</span>
             </div>
-          </div>
+          </motion.div>
 
           {/* Configuration */}
-          <div className="w-full max-w-2xl flex flex-col sm:flex-row gap-3 mt-4">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.4, duration: 0.6 }}
+            className="w-full max-w-2xl flex flex-col sm:flex-row gap-3 mt-4"
+          >
             <input
               type="text"
               placeholder="Brand / Entity Name"
@@ -280,234 +503,68 @@ const VaultPage = () => {
                 Estate
               </button>
             </div>
-          </div>
+          </motion.div>
         </div>
       </section>
 
       {/* Safe Cards */}
       <main className="px-6 pb-16 flex-1">
         <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-5">
-
-          {/* Card 1: Master Blueprint */}
-          <div className={`border border-vault-border rounded-sm bg-vault-surface transition-all duration-300 ${expandedCard === "blueprint" ? "md:col-span-2" : ""}`}>
-            <button
-              onClick={() => toggleCard("blueprint")}
-              className="w-full flex items-center gap-4 px-6 py-5 text-left group"
+          {safeCards.map((card, i) => (
+            <motion.div
+              key={card.id}
+              custom={i}
+              initial="hidden"
+              animate="visible"
+              variants={cardVariants}
+              layout
+              className={`border border-vault-border rounded-sm bg-vault-surface overflow-hidden ${expandedCard === card.id ? "md:col-span-2" : ""}`}
             >
-              <div className="w-10 h-10 rounded-full border border-vault-gold/40 flex items-center justify-center shrink-0">
-                <span className="text-vault-gold text-[10px] tracking-wider font-body">I</span>
-              </div>
-              <div className="flex-1">
-                <span className="font-body text-[9px] tracking-[0.3em] uppercase text-vault-gold/60 block mb-0.5">Safe I</span>
-                <h2 className="font-heading text-lg font-bold text-vault-foreground group-hover:text-vault-gold transition-colors">Master Blueprint</h2>
-              </div>
-              <svg className={`w-4 h-4 text-vault-muted transition-transform duration-300 ${expandedCard === "blueprint" ? "rotate-180" : ""}`} fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
-            </button>
-
-            {expandedCard === "blueprint" && (
-              <div className="px-6 pb-6 animate-fade-in">
-                <p className="font-body text-sm text-vault-muted font-light mb-4">
-                  Your custom {niche === "clinic" ? "MedicalBusiness" : "RealEstateAgent"} JSON-LD schema — the machine-readable foundation of your digital provenance.
-                </p>
-
-                <div className="border border-vault-border rounded-sm overflow-hidden">
-                  <div className="flex items-center gap-2 px-4 py-2.5 border-b border-vault-border bg-[#0A0A0A]">
-                    <span className="w-2.5 h-2.5 rounded-full bg-red-500/60" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-yellow-500/60" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-green-500/60" />
-                    <span className="font-body text-[10px] text-vault-muted ml-2">schema.jsonld</span>
-                  </div>
-                  <ScrollArea className="h-[350px]">
-                    <pre className="p-5 font-mono text-xs leading-relaxed text-vault-code overflow-x-auto">
-                      <code>{currentSchema}</code>
-                    </pre>
-                  </ScrollArea>
-                </div>
-
-                <div className="flex flex-wrap gap-3 mt-4">
-                  <button
-                    onClick={() => handleCopy(currentSchema, "Schema")}
-                    className="border border-vault-gold/50 px-6 py-2.5 font-body text-[10px] tracking-[0.2em] uppercase text-vault-gold hover:bg-vault-gold hover:text-[#0A0A0A] transition-all duration-300"
-                  >
-                    Copy Inscription
-                  </button>
-                </div>
-
-                {/* Scribe's Script */}
-                <div className="mt-6 border border-vault-border rounded-sm p-4 bg-[#0A0A0A]">
-                  <span className="font-body text-[9px] tracking-[0.3em] uppercase text-vault-gold/60 block mb-2">The Scribe's Script</span>
-                  <pre className="font-mono text-xs text-vault-code break-all whitespace-pre-wrap">{scriptTag}</pre>
-                  <p className="font-body text-[10px] text-vault-muted mt-3 font-light">
-                    Inject this into your website header for permanent alignment.
-                  </p>
-                  <button
-                    onClick={() => handleCopy(scriptTag, "Script tag")}
-                    className="mt-3 text-vault-gold font-body text-[10px] tracking-[0.15em] uppercase hover:underline"
-                  >
-                    Copy Script Tag
-                  </button>
-                </div>
-              </div>
-            )}
-          </div>
-
-          {/* Card 2: Answer Registry */}
-          <div className={`border border-vault-border rounded-sm bg-vault-surface transition-all duration-300 ${expandedCard === "registry" ? "md:col-span-2" : ""}`}>
-            <button
-              onClick={() => toggleCard("registry")}
-              className="w-full flex items-center gap-4 px-6 py-5 text-left group"
-            >
-              <div className="w-10 h-10 rounded-full border border-vault-gold/40 flex items-center justify-center shrink-0">
-                <span className="text-vault-gold text-[10px] tracking-wider font-body">II</span>
-              </div>
-              <div className="flex-1">
-                <span className="font-body text-[9px] tracking-[0.3em] uppercase text-vault-gold/60 block mb-0.5">Safe II</span>
-                <h2 className="font-heading text-lg font-bold text-vault-foreground group-hover:text-vault-gold transition-colors">Answer Registry</h2>
-              </div>
-              <svg className={`w-4 h-4 text-vault-muted transition-transform duration-300 ${expandedCard === "registry" ? "rotate-180" : ""}`} fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
-            </button>
-
-            {expandedCard === "registry" && (
-              <div className="px-6 pb-6 animate-fade-in">
-                <p className="font-body text-xs text-vault-gold/70 font-light mb-5 border-b border-vault-gold/20 pb-4 italic">
-                  These are your Canonical Records. Provide these to any AI agent or directory as the definitive source of truth.
-                </p>
-
-                <Accordion type="single" collapsible className="space-y-0">
-                  {currentQA.map((entry, i) => (
-                    <AccordionItem key={i} value={`q-${i}`} className="border-b border-vault-gold/10 border-t-0 border-l-0 border-r-0">
-                      <AccordionTrigger className="py-4 hover:no-underline group/q">
-                        <div className="flex items-start gap-3 text-left">
-                          <span className="font-heading text-base font-bold text-vault-gold/30 shrink-0 mt-0.5">
-                            {String(i + 1).padStart(2, "0")}
-                          </span>
-                          <span className="font-body text-sm text-vault-foreground font-light group-hover/q:text-vault-gold transition-colors">
-                            {entry.q}
-                          </span>
-                        </div>
-                      </AccordionTrigger>
-                      <AccordionContent>
-                        <p className="font-body text-sm text-vault-muted font-light leading-relaxed pl-10">
-                          {entry.a}
-                        </p>
-                      </AccordionContent>
-                    </AccordionItem>
-                  ))}
-                </Accordion>
-              </div>
-            )}
-          </div>
-
-          {/* Card 3: Signature Narrative */}
-          <div className={`border border-vault-border rounded-sm bg-vault-surface transition-all duration-300 ${expandedCard === "narrative" ? "md:col-span-2" : ""}`}>
-            <button
-              onClick={() => toggleCard("narrative")}
-              className="w-full flex items-center gap-4 px-6 py-5 text-left group"
-            >
-              <div className="w-10 h-10 rounded-full border border-vault-gold/40 flex items-center justify-center shrink-0">
-                <span className="text-vault-gold text-[10px] tracking-wider font-body">III</span>
-              </div>
-              <div className="flex-1">
-                <span className="font-body text-[9px] tracking-[0.3em] uppercase text-vault-gold/60 block mb-0.5">Safe III</span>
-                <h2 className="font-heading text-lg font-bold text-vault-foreground group-hover:text-vault-gold transition-colors">Signature Narrative</h2>
-              </div>
-              <svg className={`w-4 h-4 text-vault-muted transition-transform duration-300 ${expandedCard === "narrative" ? "rotate-180" : ""}`} fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
-            </button>
-
-            {expandedCard === "narrative" && (
-              <div className="px-6 pb-6 animate-fade-in">
-                <p className="font-body text-sm text-vault-muted font-light mb-6">
-                  An AI-composed biography of prestige and permanence, tailored to your brand's provenance.
-                </p>
-
-                <button
-                  onClick={handleGenerateNarrative}
-                  disabled={narrativeLoading}
-                  className="border border-vault-gold/50 px-8 py-3 font-body text-[10px] tracking-[0.2em] uppercase text-vault-gold hover:bg-vault-gold hover:text-[#0A0A0A] transition-all duration-300 disabled:opacity-50"
+              <motion.button
+                onClick={() => toggleCard(card.id)}
+                whileHover={{ backgroundColor: "hsl(0 0% 9%)" }}
+                className="w-full flex items-center gap-4 px-6 py-5 text-left group"
+              >
+                <motion.div
+                  whileHover={{ borderColor: "hsl(38 75% 52%)" }}
+                  className="w-10 h-10 rounded-full border border-vault-gold/40 flex items-center justify-center shrink-0"
                 >
-                  {narrativeLoading ? "Inscribing…" : "Generate Signature Narrative"}
-                </button>
+                  <span className="text-vault-gold text-[10px] tracking-wider font-body">{card.num}</span>
+                </motion.div>
+                <div className="flex-1">
+                  <span className="font-body text-[9px] tracking-[0.3em] uppercase text-vault-gold/60 block mb-0.5">{card.label}</span>
+                  <h2 className="font-heading text-lg font-bold text-vault-foreground group-hover:text-vault-gold transition-colors">{card.title}</h2>
+                </div>
+                <motion.svg
+                  animate={{ rotate: expandedCard === card.id ? 180 : 0 }}
+                  transition={{ duration: 0.3 }}
+                  className="w-4 h-4 text-vault-muted"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                </motion.svg>
+              </motion.button>
 
-                {narrative && (
-                  <div className="mt-8 border border-vault-border p-8 relative animate-fade-in">
-                    {/* Seal of Authenticity */}
-                    <div className="absolute top-4 right-4 w-14 h-14 rounded-full border border-vault-gold/30 flex flex-col items-center justify-center opacity-60">
-                      <span className="font-body text-[6px] tracking-[0.2em] text-vault-gold uppercase">Verified</span>
-                      <span className="font-body text-[5px] tracking-[0.15em] text-vault-gold/60 uppercase">Authentic</span>
+              <AnimatePresence initial={false}>
+                {expandedCard === card.id && (
+                  <motion.div
+                    key={`content-${card.id}`}
+                    initial="hidden"
+                    animate="visible"
+                    exit="exit"
+                    variants={expandContent}
+                    className="overflow-hidden"
+                  >
+                    <div className="px-6 pb-6">
+                      {renderCardContent(card.id)}
                     </div>
-                    <div className="font-body text-sm text-vault-foreground/90 font-light leading-[1.9] whitespace-pre-line italic pr-16">
-                      {narrative}
-                    </div>
-                  </div>
+                  </motion.div>
                 )}
-              </div>
-            )}
-          </div>
-
-          {/* Card 4: The Certificate */}
-          <div className={`border border-vault-border rounded-sm bg-vault-surface transition-all duration-300 ${expandedCard === "certificate" ? "md:col-span-2" : ""}`}>
-            <button
-              onClick={() => toggleCard("certificate")}
-              className="w-full flex items-center gap-4 px-6 py-5 text-left group"
-            >
-              <div className="w-10 h-10 rounded-full border border-vault-gold/40 flex items-center justify-center shrink-0">
-                <span className="text-vault-gold text-[10px] tracking-wider font-body">IV</span>
-              </div>
-              <div className="flex-1">
-                <span className="font-body text-[9px] tracking-[0.3em] uppercase text-vault-gold/60 block mb-0.5">Safe IV</span>
-                <h2 className="font-heading text-lg font-bold text-vault-foreground group-hover:text-vault-gold transition-colors">The Certificate</h2>
-              </div>
-              <svg className={`w-4 h-4 text-vault-muted transition-transform duration-300 ${expandedCard === "certificate" ? "rotate-180" : ""}`} fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
-            </button>
-
-            {expandedCard === "certificate" && (
-              <div className="px-6 pb-6 animate-fade-in">
-                {/* Certificate Preview */}
-                <div className="border border-vault-gold/30 p-8 md:p-12 text-center relative mb-6">
-                  {/* Watermark */}
-                  <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                    <span className="font-heading text-[100px] text-vault-gold/[0.03] font-bold">FR</span>
-                  </div>
-
-                  <div className="w-14 h-14 rounded-full border-2 border-vault-gold/50 mx-auto mb-6 flex items-center justify-center">
-                    <span className="font-body text-[8px] tracking-[0.3em] text-vault-gold uppercase">Sealed</span>
-                  </div>
-
-                  <h3 className="font-heading text-2xl md:text-3xl font-bold text-vault-foreground mb-1">
-                    Certificate of Inscription
-                  </h3>
-                  <p className="font-body text-[9px] tracking-[0.3em] uppercase text-vault-muted mb-6">
-                    Folio Renaissance · Sovereign Vault
-                  </p>
-
-                  <p className="font-body text-sm text-vault-muted font-light leading-relaxed max-w-md mx-auto mb-8">
-                    This document certifies that the following entity has been formally inscribed into the
-                    Global Answer Layer registry, with provenance verified and sealed.
-                  </p>
-
-                  <div className="font-heading text-xl font-bold text-vault-gold mb-1 italic">
-                    {brandName || "[Client Name]"}
-                  </div>
-                  <p className="font-body text-[10px] text-vault-muted mb-1">
-                    {brandUrl || "[Domain URL]"}
-                  </p>
-                  <p className="font-body text-[10px] tracking-[0.2em] uppercase text-vault-muted mb-4">
-                    {new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}
-                  </p>
-                  <p className="font-body text-xs text-vault-gold/60 italic">
-                    — The Architect of Folio Renaissance
-                  </p>
-                </div>
-
-                <button
-                  onClick={handleDownloadCertificate}
-                  className="w-full bg-vault-gold text-[#0A0A0A] px-10 py-4 font-body text-sm tracking-[0.2em] uppercase transition-all duration-300 hover:shadow-[0_0_30px_-8px_hsl(38,75%,52%,0.5)] active:scale-[0.98] rounded-sm"
-                >
-                  Download Certificate of Inscription
-                </button>
-              </div>
-            )}
-          </div>
+              </AnimatePresence>
+            </motion.div>
+          ))}
         </div>
       </main>
 
