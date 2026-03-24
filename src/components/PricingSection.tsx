@@ -148,6 +148,14 @@ const PricingSection = () => {
               >
                 {tier.cta}
               </button>
+              {tier.label === "Per Scan" && (
+                <a
+                  href="/sample-report"
+                  className="block text-center mt-3 font-body text-[10px] tracking-[0.15em] uppercase text-gold underline underline-offset-4 hover:text-gold/80 transition-colors"
+                >
+                  Preview Sample Report →
+                </a>
+              )}
             </div>
           ))}
         </div>
