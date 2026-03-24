@@ -99,7 +99,7 @@ const Scan = () => {
     }
     try {
       const { data, error } = await supabase.functions.invoke("unlock-scan", {
-        body: { scanId: result.scanId },
+        body: { scanId: result.scanId, scannedUrl: result.url },
       });
       if (error) throw error;
       if (data?.url) window.location.href = data.url;
