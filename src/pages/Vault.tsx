@@ -464,6 +464,19 @@ const VaultPage = () => {
             </div>
           </motion.div>
 
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.3, duration: 0.5 }}
+          >
+            <Link
+              to="/sovereign-protocol"
+              className="inline-flex items-center gap-2 mt-2 mb-4 font-body text-[10px] tracking-[0.2em] uppercase text-vault-gold/70 hover:text-vault-gold border-b border-vault-gold/20 hover:border-vault-gold/50 pb-0.5 transition-colors duration-300"
+            >
+              Read the Owner's Manual →
+            </Link>
+          </motion.div>
+
           {/* Configuration */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
