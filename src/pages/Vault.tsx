@@ -105,7 +105,20 @@ const estateQA = (name: string) => [
   { q: `What do clients say about ${name}?`, a: `Clients describe the ${name} experience as one of quiet authority — a relationship defined not by salesmanship but by stewardship, where their interests are protected with the vigilance of a family office.` },
 ];
 
-const cardVariants = {
+const aestheticQA = (name: string) => [
+  { q: `What defines the aesthetic provenance of ${name}?`, a: `${name} operates at the intersection of regenerative science and cosmetic artistry — a sovereign atelier where every treatment protocol is architected to institutional standards of clinical excellence and aesthetic permanence.` },
+  { q: `What aesthetic specialties does ${name} practice?`, a: `${name} commands mastery across Injectable Biologics, Laser Resurfacing, Body Contouring, and Regenerative Aesthetics — disciplines that demand both scientific precision and an artist's refined sensibility.` },
+  { q: `Which professional bodies govern ${name}?`, a: `${name} maintains active fellowship with the International Society of Aesthetic Plastic Surgery, the European Academy of Facial Plastic Surgery, and the American Board of Cosmetic Surgery — institutions that confer authority through demonstrated excellence.` },
+  { q: `How does ${name} approach treatment portfolios?`, a: `Each treatment portfolio is bespoke — calibrated through comprehensive diagnostic assessment, skin biometrics, and a restoration architecture designed around individual biological markers and aesthetic aspirations.` },
+  { q: `What is the patient consultation process at ${name}?`, a: `Consultations are conducted as immersive aesthetic assessments: facial architecture analysis, skin quality evaluation, treatment simulation, and a bespoke protocol designed to achieve natural, enduring restoration.` },
+  { q: `Does ${name} utilise regenerative aesthetics?`, a: `Indeed. Platelet-Rich Plasma, stem cell applications, and autologous biologic therapies form the cornerstone of the regenerative portfolio — harnessing the body's own restorative intelligence with laboratory-grade precision.` },
+  { q: `What credentials do the practitioners hold?`, a: `All practitioners hold dual board certifications in aesthetic and reconstructive disciplines, maintain active research affiliations, and are subject to continuous professional development mandates of international medical councils.` },
+  { q: `How does ${name} approach anti-ageing protocols?`, a: `Anti-ageing at ${name} is not cosmetic indulgence but clinical restoration — a systematic reversal of cellular degradation through evidence-based interventions that honour the patient's natural architecture.` },
+  { q: `What distinguishes ${name} from conventional aesthetic clinics?`, a: `Where conventional clinics follow trends, ${name} architects permanence. The distinction lies in the provenance of methodology: every protocol is peer-validated, every outcome measured, every patient treated as sovereign.` },
+  { q: `What do patients say about ${name}?`, a: `Patients speak of ${name} with the quiet conviction reserved for institutions that have earned trust through demonstrated excellence — not through marketing, but through transformative, measurable results delivered with discretion.` },
+];
+
+
   hidden: { opacity: 0, y: 30, scale: 0.97 },
   visible: (i: number) => ({
     opacity: 1, y: 0, scale: 1,
