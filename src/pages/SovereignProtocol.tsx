@@ -69,6 +69,7 @@ const SovereignProtocol = () => {
         title="The Sovereign Protocol — Owner's Manual | Folio Renaissance"
         description="An Owner's Manual for the Inscribed. Understand your Master Folio, activate your Inscription, and maintain sovereign digital authority."
         canonical="https://folio-renaissance-canvas.lovable.app/sovereign-protocol"
+        jsonLd={[sovereignProtocolPageSchema, sovereignProtocolArticleSchema]}
       />
 
       <div className="min-h-screen bg-[hsl(220,25%,6%)] text-[hsl(43,33%,92%)]">
