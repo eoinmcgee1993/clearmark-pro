@@ -141,6 +141,25 @@ const Scan = () => {
     navigate("/", { replace: true });
   };
 
+  if (verifying) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="text-center animate-fade-in">
+          <div className="relative w-20 h-20 mx-auto mb-6">
+            <svg className="w-full h-full -rotate-90 animate-spin" style={{ animationDuration: "2s" }} viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="54" fill="none" className="stroke-border" strokeWidth="4" />
+              <circle cx="60" cy="60" r="54" fill="none" className="stroke-gold" strokeWidth="4" strokeLinecap="round"
+                strokeDasharray={2 * Math.PI * 54} strokeDashoffset={2 * Math.PI * 54 * 0.7} />
+            </svg>
+          </div>
+          <span className="font-body text-[10px] tracking-[0.4em] uppercase text-muted-foreground">
+            Verifying payment…
+          </span>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-background">
       <Header onSignOut={handleSignOut} showAuth />
