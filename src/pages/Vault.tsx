@@ -437,7 +437,7 @@ const VaultPage = () => {
                 <span className="font-body text-[8px] tracking-[0.3em] text-vault-gold uppercase">Sealed</span>
               </div>
               <h3 className="font-heading text-2xl md:text-3xl font-bold text-vault-foreground mb-1">
-                Certificate of Inscription
+                {niche === "aesthetic" ? "Clinical Inscription for Aesthetic Excellence" : "Certificate of Inscription"}
               </h3>
               <p className="font-body text-[9px] tracking-[0.3em] uppercase text-vault-muted mb-6">
                 Folio Renaissance · Sovereign Vault
