@@ -92,8 +92,8 @@ const HeroSection = ({ onSelectIndustry }: HeroSectionProps) => {
             ) : (
               <p className="font-body text-xs text-muted-foreground lg:text-left text-center">
                 Free instant score · No login required ·{" "}
-                <a href="/sample-report" className="text-primary underline underline-offset-2 hover:text-primary/80 transition-colors">
-                  See a sample report
+                <a href="/sample-report" className="text-gold font-medium underline underline-offset-4 hover:text-gold/80 transition-colors">
+                  Preview a Sample Report →
                 </a>
               </p>
             )}
