@@ -65,6 +65,9 @@ const Footer = () => {
               <button onClick={() => navigate("/json-ld-for-restaurants")} className="font-body text-sm text-foreground hover:text-gold transition-colors text-left">
                 Restaurants
               </button>
+              <button onClick={() => navigate("/json-ld-for-aesthetic-clinics")} className="font-body text-sm text-foreground hover:text-gold transition-colors text-left">
+                Aesthetic Clinics
+              </button>
             </nav>
           </div>
 
