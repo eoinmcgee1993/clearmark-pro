@@ -47,6 +47,7 @@ const Scan = () => {
   const [result, setResult] = useState<ScanResult | null>(null);
   const [subscribed, setSubscribed] = useState(false);
   const [unlocked, setUnlocked] = useState(false);
+  const [verifying, setVerifying] = useState(!!searchParams.get("unlocked"));
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data: { session } }) => {
@@ -65,11 +66,18 @@ const Scan = () => {
     const unlockedId = searchParams.get("unlocked");
     const returnedUrl = searchParams.get("url");
     if (unlockedId) {
+      setVerifying(true);
       supabase.functions.invoke("verify-scan-payment", { body: { scanId: unlockedId } }).then(({ data }) => {
         if (data?.paid) {
           toast.success("Scan results unlocked!");
           navigate(`/diagnostic-report?id=${unlockedId}&url=${encodeURIComponent(returnedUrl || "")}`, { replace: true });
+        } else {
+          setVerifying(false);
+          toast.error("Payment could not be verified. Please try again.");
         }
+      }).catch(() => {
+        setVerifying(false);
+        toast.error("Verification failed. Please try again.");
       });
     }
   }, [searchParams, navigate]);
