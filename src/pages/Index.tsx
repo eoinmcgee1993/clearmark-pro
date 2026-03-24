@@ -30,6 +30,7 @@ const Index = () => {
       <HeroSection onSelectIndustry={handleSelectIndustry} />
       <AuditResults discipline={discipline} />
       <IndustriesSection onSelectDiscipline={setDiscipline} onSelectIndustry={handleSelectIndustry} />
+      <TestimonialsSection />
       <PricingSection />
       <Footer />
     </div>

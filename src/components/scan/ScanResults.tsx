@@ -12,6 +12,56 @@ interface ScanResultsProps {
   onManageBilling: () => void;
 }
 
+const COUNTDOWN_DURATION = 15 * 60; // 15 minutes in seconds
+
+const CountdownTimer = () => {
+  const [timeLeft, setTimeLeft] = useState(() => {
+    const stored = sessionStorage.getItem("fr_unlock_deadline");
+    if (stored) {
+      const remaining = Math.floor((parseInt(stored) - Date.now()) / 1000);
+      return remaining > 0 ? remaining : COUNTDOWN_DURATION;
+    }
+    const deadline = Date.now() + COUNTDOWN_DURATION * 1000;
+    sessionStorage.setItem("fr_unlock_deadline", String(deadline));
+    return COUNTDOWN_DURATION;
+  });
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setTimeLeft((prev) => {
+        if (prev <= 1) {
+          // Reset timer when it expires
+          const deadline = Date.now() + COUNTDOWN_DURATION * 1000;
+          sessionStorage.setItem("fr_unlock_deadline", String(deadline));
+          return COUNTDOWN_DURATION;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+    return () => clearInterval(interval);
+  }, []);
+
+  const minutes = Math.floor(timeLeft / 60);
+  const seconds = timeLeft % 60;
+
+  return (
+    <div className="mb-6">
+      <span className="font-body text-[9px] tracking-[0.3em] uppercase text-destructive block mb-2">
+        Diagnostic pricing expires in
+      </span>
+      <div className="flex items-center justify-center gap-2">
+        <span className="font-heading text-2xl font-bold text-foreground tabular-nums">
+          {String(minutes).padStart(2, "0")}
+        </span>
+        <span className="font-heading text-2xl font-bold text-muted-foreground animate-pulse">:</span>
+        <span className="font-heading text-2xl font-bold text-foreground tabular-nums">
+          {String(seconds).padStart(2, "0")}
+        </span>
+      </div>
+    </div>
+  );
+};
+
 const ScanResults = ({ result, subscribed, unlocked, onSubscribe, onUnlock, onManageBilling }: ScanResultsProps) => {
   const [sealLoading, setSealLoading] = useState(false);
   const circumference = 2 * Math.PI * 54;
