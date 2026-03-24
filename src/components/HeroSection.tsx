@@ -5,11 +5,16 @@ import { toast } from "sonner";
 import ScanLoading from "@/components/scan/ScanLoading";
 import restoredHeart from "@/assets/restored-heart.png";
 
-const HeroSection = () => {
+interface HeroSectionProps {
+  onSelectIndustry?: (industry: string, subtext: string) => void;
+}
+
+const HeroSection = ({ onSelectIndustry }: HeroSectionProps) => {
   const navigate = useNavigate();
   const [url, setUrl] = useState("");
   const [scanning, setScanning] = useState(false);
   const [scoreResult, setScoreResult] = useState<{ score: number; url: string } | null>(null);
+  const [industrySubtext, setIndustrySubtext] = useState<string | null>(null);
 
   const handleScan = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -41,7 +46,7 @@ const HeroSection = () => {
   const circumference = 2 * Math.PI * 54;
 
   return (
-    <section className="min-h-screen flex items-center pt-24 pb-16 px-8">
+    <section id="scanner" className="min-h-screen flex items-center pt-24 pb-16 px-8">
       <div className="container mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-0 items-center">
           {/* Text Side */}
@@ -78,12 +83,56 @@ const HeroSection = () => {
                 {scanning ? "Scanning…" : "Scan Now"}
               </button>
             </form>
-            <p className="font-body text-xs text-muted-foreground lg:text-left text-center">
-              Free instant score · No login required ·{" "}
-              <a href="/sample-report" className="text-primary underline underline-offset-2 hover:text-primary/80 transition-colors">
-                See a sample report
-              </a>
-            </p>
+
+            {/* Dynamic subtext when industry is selected */}
+            {industrySubtext ? (
+              <p className="font-body text-xs text-gold lg:text-left text-center italic animate-fade-in">
+                {industrySubtext}
+              </p>
+            ) : (
+              <p className="font-body text-xs text-muted-foreground lg:text-left text-center">
+                Free instant score · No login required ·{" "}
+                <a href="/sample-report" className="text-primary underline underline-offset-2 hover:text-primary/80 transition-colors">
+                  See a sample report
+                </a>
+              </p>
+            )}
+
+            {/* Pulsing "Analyzing..." initial state */}
+            {!scoreResult && !scanning && (
+              <div className="mt-8 gold-border-subtle p-8 shadow-card animate-fade-in">
+                <div className="flex items-center gap-8">
+                  <div className="relative w-28 h-28 shrink-0">
+                    <svg className="w-full h-full -rotate-90" viewBox="0 0 120 120">
+                      <circle cx="60" cy="60" r="54" fill="none" className="stroke-parchment-dark" strokeWidth="6" />
+                      <circle
+                        cx="60" cy="60" r="54" fill="none"
+                        className="stroke-gold/40"
+                        strokeWidth="6"
+                        strokeLinecap="round"
+                        strokeDasharray={circumference}
+                        strokeDashoffset={circumference * 0.75}
+                        style={{ animation: "spin 3s linear infinite", transformOrigin: "center" }}
+                      />
+                    </svg>
+                    <div className="absolute inset-0 flex flex-col items-center justify-center">
+                      <span className="font-heading text-lg font-bold text-muted-foreground pulse">—</span>
+                    </div>
+                  </div>
+                  <div className="flex-1">
+                    <span className="font-body text-[10px] tracking-[0.3em] uppercase text-muted-foreground block mb-1">
+                      Provenance Index
+                    </span>
+                    <h3 className="font-heading text-xl font-bold text-muted-foreground mb-2 pulse">
+                      Analyzing…
+                    </h3>
+                    <p className="font-body text-xs text-muted-foreground">
+                      Enter a URL to begin your provenance audit
+                    </p>
+                  </div>
+                </div>
+              </div>
+            )}
 
             {/* Inline Score Result */}
             {scanning && (

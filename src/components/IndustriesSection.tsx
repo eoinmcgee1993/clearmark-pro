@@ -1,23 +1,30 @@
 import { useNavigate } from "react-router-dom";
 
 const industries = [
-  { name: "Medical Practices", path: "/json-ld-for-medical-practices", discipline: "Clinical Provenance", desc: "MedicalBusiness, Physician, and clinical credential schema for healthcare providers." },
-  { name: "Real Estate", path: "/json-ld-for-real-estate", discipline: "Property Provenance", desc: "RealEstateAgent schema with areaServed, priceRange, and property expertise signals." },
-  { name: "Dentists", path: "/json-ld-for-dentists", discipline: "Dental Provenance", desc: "Dentist and DentalClinic schema with medicalSpecialty and availableService markup." },
-  { name: "Lawyers", path: "/json-ld-for-lawyers", discipline: "Legal Provenance", desc: "Attorney and LegalService schema with practice areas, bar credentials, and jurisdiction." },
-  { name: "Restaurants", path: "/json-ld-for-restaurants", discipline: "Culinary Provenance", desc: "Restaurant schema with servesCuisine, Menu markup, and reservation signals." },
+  { name: "Medical Practices", path: "/json-ld-for-medical-practices", discipline: "Clinical Provenance", subtext: "Analyzing Clinical Heritage…", desc: "MedicalBusiness, Physician, and clinical credential schema for healthcare providers." },
+  { name: "Real Estate", path: "/json-ld-for-real-estate", discipline: "Property Provenance", subtext: "Analyzing Property Authority…", desc: "RealEstateAgent schema with areaServed, priceRange, and property expertise signals." },
+  { name: "Dentists", path: "/json-ld-for-dentists", discipline: "Dental Provenance", subtext: "Analyzing Dental Practice Heritage…", desc: "Dentist and DentalClinic schema with medicalSpecialty and availableService markup." },
+  { name: "Lawyers", path: "/json-ld-for-lawyers", discipline: "Legal Provenance", subtext: "Analyzing Legal Authority…", desc: "Attorney and LegalService schema with practice areas, bar credentials, and jurisdiction." },
+  { name: "Restaurants", path: "/json-ld-for-restaurants", discipline: "Culinary Provenance", subtext: "Analyzing Culinary Heritage…", desc: "Restaurant schema with servesCuisine, Menu markup, and reservation signals." },
 ];
 
 interface IndustriesSectionProps {
   onSelectDiscipline?: (discipline: string) => void;
+  onSelectIndustry?: (industry: string, subtext: string) => void;
 }
 
-const IndustriesSection = ({ onSelectDiscipline }: IndustriesSectionProps) => {
+const IndustriesSection = ({ onSelectDiscipline, onSelectIndustry }: IndustriesSectionProps) => {
   const navigate = useNavigate();
 
   const handleClick = (ind: typeof industries[0]) => {
     if (onSelectDiscipline) {
       onSelectDiscipline(ind.discipline);
+    }
+    if (onSelectIndustry) {
+      onSelectIndustry(ind.name, ind.subtext);
+      // Scroll to scanner
+      document.getElementById("scanner")?.scrollIntoView({ behavior: "smooth" });
+    } else if (onSelectDiscipline) {
       // Scroll to findings
       document.getElementById("findings")?.scrollIntoView({ behavior: "smooth" });
     } else {

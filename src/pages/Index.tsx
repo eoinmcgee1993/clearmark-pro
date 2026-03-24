@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { useLocation } from "react-router-dom";
 import Header from "@/components/Header";
 import HeroSection from "@/components/HeroSection";
@@ -19,12 +19,16 @@ const Index = () => {
     }
   }, [location]);
 
+  const handleSelectIndustry = useCallback((_industry: string, _subtext: string) => {
+    // Scroll handled inside IndustriesSection
+  }, []);
+
   return (
     <div className="min-h-screen bg-background">
       <Header />
-      <HeroSection />
+      <HeroSection onSelectIndustry={handleSelectIndustry} />
       <AuditResults discipline={discipline} />
-      <IndustriesSection onSelectDiscipline={setDiscipline} />
+      <IndustriesSection onSelectDiscipline={setDiscipline} onSelectIndustry={handleSelectIndustry} />
       <PricingSection />
       <Footer />
     </div>

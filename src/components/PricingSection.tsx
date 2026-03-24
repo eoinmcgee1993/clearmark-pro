@@ -16,6 +16,25 @@ const tiers = [
     ],
     cta: "Begin Audit",
     highlighted: false,
+    featured: false,
+  },
+  {
+    label: "Standard Inscription",
+    tag: "Architect's Choice",
+    price: "$299",
+    period: "one-time",
+    description:
+      "Standard Architectural Inscription. The definitive record for established brands.",
+    features: [
+      "Bespoke JSON-LD schema for your niche",
+      "10-entry Answer Registry (Academic-Elite tone)",
+      "AI-generated Signature Narrative",
+      "Downloadable PDF Certificate of Inscription",
+      "Sovereign Vault access (dark luxury portal)",
+    ],
+    cta: "SECURE THE MASTER FOLIO",
+    highlighted: false,
+    featured: true,
   },
   {
     label: "Monitoring",
@@ -32,22 +51,7 @@ const tiers = [
     ],
     cta: "Subscribe Now",
     highlighted: true,
-  },
-  {
-    label: "Master Folio",
-    price: "$299",
-    period: "one-time",
-    description:
-      "Standard Architectural Inscription. The definitive record for established brands.",
-    features: [
-      "Bespoke JSON-LD schema for your niche",
-      "10-entry Answer Registry (Academic-Elite tone)",
-      "AI-generated Signature Narrative",
-      "Downloadable PDF Certificate of Inscription",
-      "Sovereign Vault access (dark luxury portal)",
-    ],
-    cta: "SEAL THE MASTER FOLIO ($299)",
-    highlighted: false,
+    featured: false,
   },
 ];
 
@@ -76,21 +80,36 @@ const PricingSection = () => {
             <div
               key={tier.label}
               className={`relative flex flex-col p-8 shadow-card animate-fade-in ${
-                tier.highlighted
+                tier.featured
+                  ? "gold-border-subtle ring-2 ring-gold/40 bg-card"
+                  : tier.highlighted
                   ? "gold-border-subtle ring-1 ring-gold/30 bg-card"
                   : "gold-border-subtle"
               }`}
-              style={{ animationDelay: `${0.1 * (i + 1)}s` }}
+              style={{
+                animationDelay: `${0.1 * (i + 1)}s`,
+                ...(tier.featured ? { boxShadow: "0 0 30px -5px hsl(var(--gold) / 0.25)" } : {}),
+              }}
             >
-              {tier.highlighted && (
+              {tier.featured && (
+                <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-gold text-primary-foreground font-body text-[9px] tracking-[0.2em] uppercase px-4 py-1 whitespace-nowrap">
+                  Priority Alignment
+                </span>
+              )}
+              {tier.highlighted && !tier.featured && (
                 <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-primary text-primary-foreground font-body text-[9px] tracking-[0.2em] uppercase px-4 py-1">
                   Most Popular
                 </span>
               )}
 
-              <span className="font-body text-[10px] tracking-[0.3em] uppercase text-muted-foreground mb-3">
+              <span className="font-body text-[10px] tracking-[0.3em] uppercase text-muted-foreground mb-1">
                 {tier.label}
               </span>
+              {tier.tag && (
+                <span className="font-body text-[9px] tracking-[0.2em] uppercase text-gold mb-2">
+                  {tier.tag}
+                </span>
+              )}
 
               <div className="flex items-baseline gap-1 mb-2">
                 <span className="font-heading text-4xl font-bold text-foreground">
@@ -120,7 +139,9 @@ const PricingSection = () => {
               <button
                 onClick={() => navigate("/auth")}
                 className={`w-full py-4 font-body text-xs tracking-[0.2em] uppercase transition-all duration-300 active:scale-[0.98] ${
-                  tier.highlighted
+                  tier.featured
+                    ? "bg-gold text-primary-foreground hover:shadow-elevated"
+                    : tier.highlighted
                     ? "bg-primary text-primary-foreground hover:shadow-elevated"
                     : "gold-border text-foreground hover:bg-parchment-dark"
                 }`}
