@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useSearchParams, useNavigate } from "react-router-dom";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 
@@ -13,50 +14,20 @@ const clinicSchema = (name: string, url: string) => JSON.stringify({
   "url": url || "https://yourclinic.com",
   "image": `${url || "https://yourclinic.com"}/og.jpg`,
   "description": "A sovereign institution of clinical precision, where regenerative science meets aesthetic restoration.",
-  "medicalSpecialty": [
-    "Regenerative Medicine",
-    "Precision Aesthetics",
-    "Biologics Therapy"
-  ],
-  "knowsAbout": [
-    "Biologics & PRP Therapy",
-    "Precision Aesthetics",
-    "Regenerative Dermatology",
-    "Stem Cell Applications",
-    "Anti-Ageing Protocols",
-    "Surgical Restoration"
-  ],
+  "medicalSpecialty": ["Regenerative Medicine", "Precision Aesthetics", "Biologics Therapy"],
+  "knowsAbout": ["Biologics & PRP Therapy", "Precision Aesthetics", "Regenerative Dermatology", "Stem Cell Applications", "Anti-Ageing Protocols", "Surgical Restoration"],
   "memberOf": [
     { "@type": "Organization", "name": "International Society of Regenerative Medicine" },
     { "@type": "Organization", "name": "European Board of Aesthetic Surgery" },
     { "@type": "Organization", "name": "Royal College of Physicians" }
   ],
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "1 Harley Street",
-    "addressLocality": "London",
-    "addressRegion": "Greater London",
-    "postalCode": "W1G 9QD",
-    "addressCountry": "GB"
-  },
-  "openingHoursSpecification": {
-    "@type": "OpeningHoursSpecification",
-    "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-    "opens": "09:00",
-    "closes": "18:00"
-  },
+  "address": { "@type": "PostalAddress", "streetAddress": "1 Harley Street", "addressLocality": "London", "addressRegion": "Greater London", "postalCode": "W1G 9QD", "addressCountry": "GB" },
+  "openingHoursSpecification": { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:00", "closes": "18:00" },
   "hasCredential": [
-    {
-      "@type": "EducationalOccupationalCredential",
-      "credentialCategory": "Board Certification",
-      "recognizedBy": { "@type": "Organization", "name": "General Medical Council (UK)" }
-    },
-    {
-      "@type": "EducationalOccupationalCredential",
-      "credentialCategory": "Fellowship",
-      "recognizedBy": { "@type": "Organization", "name": "Royal Society of Medicine" }
-    }
+    { "@type": "EducationalOccupationalCredential", "credentialCategory": "Board Certification", "recognizedBy": { "@type": "Organization", "name": "General Medical Council (UK)" } },
+    { "@type": "EducationalOccupationalCredential", "credentialCategory": "Fellowship", "recognizedBy": { "@type": "Organization", "name": "Royal Society of Medicine" } }
   ],
+  "award": ["Excellence in Regenerative Medicine 2025", "Gold Standard Clinical Practice"],
   "sameAs": ["https://linkedin.com/in/yourprofile"]
 }, null, 2);
 
@@ -66,6 +37,7 @@ const estateSchema = (name: string, url: string) => JSON.stringify({
   "name": name || "Your Agency Name",
   "url": url || "https://youragency.com",
   "image": `${url || "https://youragency.com"}/og.jpg`,
+  "legalName": `${name || "Your Agency Name"} Ltd`,
   "description": "An institution of property heritage, curating sovereign estates for the discerning few.",
   "areaServed": [
     { "@type": "PostalAddress", "postalCode": "SW1", "addressLocality": "Belgravia, London" },
@@ -74,22 +46,10 @@ const estateSchema = (name: string, url: string) => JSON.stringify({
     { "@type": "PostalAddress", "postalCode": "SW7", "addressLocality": "South Kensington, London" },
     { "@type": "PostalAddress", "postalCode": "NW8", "addressLocality": "St John's Wood, London" }
   ],
-  "knowsAbout": [
-    "Heritage Property Portfolios",
-    "Market Analytics & Valuation",
-    "Prime Central London Investments",
-    "Architectural Restoration Advisory",
-    "Off-Market Acquisitions",
-    "International Buyer Advisory"
-  ],
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "1 Sovereign Square",
-    "addressLocality": "London",
-    "addressRegion": "Greater London",
-    "postalCode": "SW1A 1AA",
-    "addressCountry": "GB"
-  },
+  "knowsAbout": ["Heritage Property Portfolios", "Market Analytics & Valuation", "Prime Central London Investments", "Architectural Restoration Advisory", "Off-Market Acquisitions", "International Buyer Advisory"],
+  "memberOf": [{ "@type": "Organization", "name": "Royal Institution of Chartered Surveyors" }],
+  "award": ["Prime Property Advisory of the Year", "Heritage Estate Stewardship Award"],
+  "address": { "@type": "PostalAddress", "streetAddress": "1 Sovereign Square", "addressLocality": "London", "addressRegion": "Greater London", "postalCode": "SW1A 1AA", "addressCountry": "GB" },
   "priceRange": "£2,000,000 – £50,000,000+",
   "sameAs": ["https://linkedin.com/company/youragency"]
 }, null, 2);
@@ -123,7 +83,7 @@ const estateQA = (name: string) => [
 const VaultPage = () => {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
-  const [activeTab, setActiveTab] = useState<"blueprint" | "registry" | "certificate">("blueprint");
+  const [expandedCard, setExpandedCard] = useState<string | null>(null);
   const [niche, setNiche] = useState<Niche>("clinic");
   const [brandName, setBrandName] = useState("");
   const [brandUrl, setBrandUrl] = useState("");
@@ -164,6 +124,7 @@ const VaultPage = () => {
 
   const currentSchema = niche === "clinic" ? clinicSchema(brandName, brandUrl) : estateSchema(brandName, brandUrl);
   const currentQA = niche === "clinic" ? clinicQA(brandName || "[Practice Name]") : estateQA(brandName || "[Agency Name]");
+  const scriptTag = `<script type="application/ld+json" src="${brandUrl || "https://yourdomain.com"}/schema.jsonld"></script>`;
 
   const handleGenerateNarrative = async () => {
     setNarrativeLoading(true);
@@ -186,9 +147,9 @@ const VaultPage = () => {
     }
   };
 
-  const handleCopy = () => {
-    navigator.clipboard.writeText(currentSchema);
-    toast.success("Schema copied to clipboard.");
+  const handleCopy = (text: string, label: string) => {
+    navigator.clipboard.writeText(text);
+    toast.success(`${label} copied to clipboard.`);
   };
 
   const handleDownloadCertificate = () => {
@@ -203,23 +164,29 @@ const VaultPage = () => {
             @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&display=swap');
             * { margin: 0; padding: 0; box-sizing: border-box; }
             body { display: flex; align-items: center; justify-content: center; min-height: 100vh; background: #0A0A0A; font-family: 'Cormorant Garamond', serif; }
-            .cert { width: 700px; padding: 60px; border: 2px solid #b8860b; background: #0f0f0f; color: #f5f0e8; text-align: center; }
+            .cert { width: 700px; padding: 60px; border: 2px solid #b8860b; background: #0f0f0f; color: #f5f0e8; text-align: center; position: relative; }
             .cert h1 { font-size: 32px; color: #d4a843; letter-spacing: 0.15em; margin-bottom: 8px; }
             .cert .sub { font-size: 11px; letter-spacing: 0.4em; text-transform: uppercase; color: #888; margin-bottom: 40px; }
             .cert .body { font-size: 16px; line-height: 1.8; margin-bottom: 40px; color: #ccc; }
             .cert .name { font-size: 28px; color: #d4a843; font-weight: 700; margin-bottom: 6px; }
+            .cert .url { font-size: 13px; color: #888; letter-spacing: 0.1em; margin-bottom: 10px; }
             .cert .date { font-size: 12px; letter-spacing: 0.2em; color: #666; margin-top: 40px; }
+            .cert .sig { font-size: 14px; color: #b8860b; margin-top: 20px; font-style: italic; }
             .cert .seal { width: 60px; height: 60px; border-radius: 50%; border: 2px solid #d4a843; margin: 30px auto 0; display: flex; align-items: center; justify-content: center; font-size: 10px; letter-spacing: 0.2em; color: #d4a843; }
+            .watermark { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); opacity: 0.03; font-size: 120px; color: #d4a843; pointer-events: none; }
             @media print { body { background: white; } .cert { border-color: #333; color: #111; } .cert .body { color: #333; } }
           </style>
         </head>
         <body>
           <div class="cert">
+            <div class="watermark">FR</div>
             <h1>Certificate of Inscription</h1>
             <div class="sub">Folio Renaissance · Sovereign Vault</div>
             <div class="body">This document certifies that the following entity has been formally inscribed into the Global Answer Layer registry, with provenance verified and sealed.</div>
             <div class="name">${brandName || "[Client Name]"}</div>
-            <div class="date">Issued: ${new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}</div>
+            <div class="url">${brandUrl || "[Domain URL]"}</div>
+            <div class="date">Date of Inscription: ${new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}</div>
+            <div class="sig">— The Architect of Folio Renaissance</div>
             <div class="seal">SEALED</div>
           </div>
           <script>window.print();</script>
@@ -230,17 +197,15 @@ const VaultPage = () => {
     }
   };
 
-  const tabs = [
-    { id: "blueprint" as const, label: "Master Blueprint" },
-    { id: "registry" as const, label: "Answer Registry" },
-    { id: "certificate" as const, label: "Certificate" },
-  ];
+  const toggleCard = (cardId: string) => {
+    setExpandedCard(expandedCard === cardId ? null : cardId);
+  };
 
   if (verifying) {
     return (
       <div className="min-h-screen bg-vault flex items-center justify-center">
         <div className="text-center animate-fade-in">
-          <div className="w-12 h-12 rounded-full border-2 border-vault-gold/50 mx-auto mb-6 flex items-center justify-center">
+          <div className="w-16 h-16 rounded-full border-2 border-vault-gold/50 mx-auto mb-6 flex items-center justify-center animate-pulse">
             <span className="font-body text-[8px] tracking-[0.3em] text-vault-gold uppercase">FR</span>
           </div>
           <p className="font-body text-[10px] tracking-[0.3em] uppercase text-vault-muted">Verifying Sovereign Access…</p>
@@ -249,253 +214,306 @@ const VaultPage = () => {
     );
   }
 
-  if (!paymentVerified) {
-    return null;
-  }
+  if (!paymentVerified) return null;
 
   return (
-    <div className="min-h-screen bg-vault text-vault-foreground flex flex-col">
+    <div className="min-h-screen bg-[#0A0A0A] text-vault-foreground flex flex-col">
       {/* Header */}
-      <header className="border-b border-vault-border px-6 py-5">
-        <div className="max-w-3xl mx-auto flex items-center justify-between">
+      <header className="border-b border-vault-border px-6 py-6">
+        <div className="max-w-4xl mx-auto flex items-center justify-between">
           <div>
-            <span className="font-body text-[9px] tracking-[0.4em] uppercase text-vault-gold/60 block mb-1">
-              Sovereign Access
-            </span>
-            <h1 className="font-heading text-xl md:text-2xl font-bold text-vault-foreground">
-              The Sovereign Vault: <span className="text-vault-gold italic">{brandName || "[Client Name]"}</span>
+            <h1 className="font-heading text-2xl md:text-3xl font-bold tracking-wide">
+              <span className="text-vault-gold">THE SOVEREIGN VAULT</span>
             </h1>
           </div>
-          <div className="w-8 h-8 rounded-full border border-vault-gold/40 flex items-center justify-center">
-            <span className="text-vault-gold text-[8px] tracking-wider font-body">FR</span>
+          <div className="w-10 h-10 rounded-full border border-vault-gold/40 flex items-center justify-center">
+            <span className="text-vault-gold text-[9px] tracking-wider font-body">FR</span>
           </div>
         </div>
       </header>
 
-      {/* Configuration Bar */}
-      <div className="border-b border-vault-border px-6 py-4 bg-vault-surface">
-        <div className="max-w-3xl mx-auto flex flex-col sm:flex-row gap-3">
-          <input
-            type="text"
-            placeholder="Brand Name"
-            value={brandName}
-            onChange={(e) => setBrandName(e.target.value)}
-            className="flex-1 bg-vault border border-vault-border px-4 py-2.5 font-body text-sm text-vault-foreground placeholder:text-vault-muted focus:outline-none focus:border-vault-gold/50"
-          />
-          <input
-            type="url"
-            placeholder="https://yourbrand.com"
-            value={brandUrl}
-            onChange={(e) => setBrandUrl(e.target.value)}
-            className="flex-1 bg-vault border border-vault-border px-4 py-2.5 font-body text-sm text-vault-foreground placeholder:text-vault-muted focus:outline-none focus:border-vault-gold/50"
-          />
-          <div className="flex gap-0 border border-vault-border">
-            <button
-              onClick={() => setNiche("clinic")}
-              className={`px-4 py-2.5 font-body text-[10px] tracking-[0.15em] uppercase transition-colors ${
-                niche === "clinic" ? "bg-vault-gold text-vault" : "text-vault-muted hover:text-vault-foreground"
-              }`}
-            >
-              Clinic
-            </button>
-            <button
-              onClick={() => setNiche("estate")}
-              className={`px-4 py-2.5 font-body text-[10px] tracking-[0.15em] uppercase transition-colors ${
-                niche === "estate" ? "bg-vault-gold text-vault" : "text-vault-muted hover:text-vault-foreground"
-              }`}
-            >
-              Estate
-            </button>
+      {/* Hero Stat */}
+      <section className="px-6 py-12 md:py-16">
+        <div className="max-w-4xl mx-auto flex flex-col items-center text-center">
+          {/* Glowing Gold Ring */}
+          <div className="relative w-40 h-40 md:w-48 md:h-48 mb-8">
+            <div className="absolute inset-0 rounded-full border-2 border-vault-gold/70 shadow-[0_0_40px_-8px_hsl(38,75%,52%,0.4),inset_0_0_30px_-10px_hsl(38,75%,52%,0.15)]" />
+            <div className="absolute inset-2 rounded-full border border-vault-gold/20" />
+            <div className="absolute inset-0 flex flex-col items-center justify-center">
+              <span className="font-body text-[8px] md:text-[9px] tracking-[0.4em] uppercase text-vault-gold/60 mb-1">Status</span>
+              <span className="font-heading text-lg md:text-xl font-bold text-vault-gold">PROVENANCE</span>
+              <span className="font-heading text-lg md:text-xl font-bold text-vault-gold">SECURED</span>
+            </div>
+          </div>
+
+          {/* Configuration */}
+          <div className="w-full max-w-2xl flex flex-col sm:flex-row gap-3 mt-4">
+            <input
+              type="text"
+              placeholder="Brand / Entity Name"
+              value={brandName}
+              onChange={(e) => setBrandName(e.target.value)}
+              className="flex-1 bg-vault-surface border border-vault-border px-4 py-3 font-body text-sm text-vault-foreground placeholder:text-vault-muted focus:outline-none focus:border-vault-gold/50 rounded-sm"
+            />
+            <input
+              type="url"
+              placeholder="https://yourdomain.com"
+              value={brandUrl}
+              onChange={(e) => setBrandUrl(e.target.value)}
+              className="flex-1 bg-vault-surface border border-vault-border px-4 py-3 font-body text-sm text-vault-foreground placeholder:text-vault-muted focus:outline-none focus:border-vault-gold/50 rounded-sm"
+            />
+            <div className="flex gap-0 border border-vault-border rounded-sm overflow-hidden">
+              <button
+                onClick={() => setNiche("clinic")}
+                className={`px-5 py-3 font-body text-[10px] tracking-[0.15em] uppercase transition-colors ${
+                  niche === "clinic" ? "bg-vault-gold text-[#0A0A0A]" : "text-vault-muted hover:text-vault-foreground"
+                }`}
+              >
+                Clinic
+              </button>
+              <button
+                onClick={() => setNiche("estate")}
+                className={`px-5 py-3 font-body text-[10px] tracking-[0.15em] uppercase transition-colors ${
+                  niche === "estate" ? "bg-vault-gold text-[#0A0A0A]" : "text-vault-muted hover:text-vault-foreground"
+                }`}
+              >
+                Estate
+              </button>
+            </div>
           </div>
         </div>
-      </div>
+      </section>
 
-      {/* Tab Navigation */}
-      <nav className="border-b border-vault-border px-6">
-        <div className="max-w-3xl mx-auto flex gap-0">
-          {tabs.map((tab) => (
+      {/* Safe Cards */}
+      <main className="px-6 pb-16 flex-1">
+        <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-5">
+
+          {/* Card 1: Master Blueprint */}
+          <div className={`border border-vault-border rounded-sm bg-vault-surface transition-all duration-300 ${expandedCard === "blueprint" ? "md:col-span-2" : ""}`}>
             <button
-              key={tab.id}
-              onClick={() => setActiveTab(tab.id)}
-              className={`font-body text-[10px] tracking-[0.25em] uppercase py-4 px-5 transition-colors relative ${
-                activeTab === tab.id
-                  ? "text-vault-gold"
-                  : "text-vault-muted hover:text-vault-foreground"
-              }`}
+              onClick={() => toggleCard("blueprint")}
+              className="w-full flex items-center gap-4 px-6 py-5 text-left group"
             >
-              {tab.label}
-              {activeTab === tab.id && (
-                <span className="absolute bottom-0 left-0 right-0 h-px bg-vault-gold" />
-              )}
+              <div className="w-10 h-10 rounded-full border border-vault-gold/40 flex items-center justify-center shrink-0">
+                <span className="text-vault-gold text-[10px] tracking-wider font-body">I</span>
+              </div>
+              <div className="flex-1">
+                <span className="font-body text-[9px] tracking-[0.3em] uppercase text-vault-gold/60 block mb-0.5">Safe I</span>
+                <h2 className="font-heading text-lg font-bold text-vault-foreground group-hover:text-vault-gold transition-colors">Master Blueprint</h2>
+              </div>
+              <svg className={`w-4 h-4 text-vault-muted transition-transform duration-300 ${expandedCard === "blueprint" ? "rotate-180" : ""}`} fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
             </button>
-          ))}
-        </div>
-      </nav>
 
-      {/* Content */}
-      <main className="px-6 py-8 flex-1">
-        <div className="max-w-3xl mx-auto">
-          {/* Master Blueprint */}
-          {activeTab === "blueprint" && (
-            <div className="animate-fade-in">
-              <div className="mb-6">
-                <span className="font-body text-[10px] tracking-[0.3em] uppercase text-vault-gold/60 block mb-2">
-                  Section I
-                </span>
-                <h2 className="font-heading text-2xl md:text-3xl font-bold text-vault-foreground">
-                  Master Blueprint
-                </h2>
-                <p className="font-body text-sm text-vault-muted mt-2 font-light">
-                  Your custom {niche === "clinic" ? "MedicalClinic" : "RealEstateAgent"} JSON-LD schema — the machine-readable foundation of your digital provenance.
+            {expandedCard === "blueprint" && (
+              <div className="px-6 pb-6 animate-fade-in">
+                <p className="font-body text-sm text-vault-muted font-light mb-4">
+                  Your custom {niche === "clinic" ? "MedicalBusiness" : "RealEstateAgent"} JSON-LD schema — the machine-readable foundation of your digital provenance.
                 </p>
-              </div>
 
-              <div className="border border-vault-border rounded-sm overflow-hidden">
-                <div className="flex items-center gap-2 px-4 py-2.5 border-b border-vault-border bg-vault-surface">
-                  <span className="w-2.5 h-2.5 rounded-full bg-red-500/60" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-yellow-500/60" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-green-500/60" />
-                  <span className="font-body text-[10px] text-vault-muted ml-2">schema.jsonld</span>
+                <div className="border border-vault-border rounded-sm overflow-hidden">
+                  <div className="flex items-center gap-2 px-4 py-2.5 border-b border-vault-border bg-[#0A0A0A]">
+                    <span className="w-2.5 h-2.5 rounded-full bg-red-500/60" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-yellow-500/60" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-green-500/60" />
+                    <span className="font-body text-[10px] text-vault-muted ml-2">schema.jsonld</span>
+                  </div>
+                  <ScrollArea className="h-[350px]">
+                    <pre className="p-5 font-mono text-xs leading-relaxed text-vault-code overflow-x-auto">
+                      <code>{currentSchema}</code>
+                    </pre>
+                  </ScrollArea>
                 </div>
-                <ScrollArea className="h-[400px]">
-                  <pre className="p-5 font-mono text-xs leading-relaxed text-vault-code overflow-x-auto">
-                    <code>{currentSchema}</code>
-                  </pre>
-                </ScrollArea>
+
+                <div className="flex flex-wrap gap-3 mt-4">
+                  <button
+                    onClick={() => handleCopy(currentSchema, "Schema")}
+                    className="border border-vault-gold/50 px-6 py-2.5 font-body text-[10px] tracking-[0.2em] uppercase text-vault-gold hover:bg-vault-gold hover:text-[#0A0A0A] transition-all duration-300"
+                  >
+                    Copy Inscription
+                  </button>
+                </div>
+
+                {/* Scribe's Script */}
+                <div className="mt-6 border border-vault-border rounded-sm p-4 bg-[#0A0A0A]">
+                  <span className="font-body text-[9px] tracking-[0.3em] uppercase text-vault-gold/60 block mb-2">The Scribe's Script</span>
+                  <pre className="font-mono text-xs text-vault-code break-all whitespace-pre-wrap">{scriptTag}</pre>
+                  <p className="font-body text-[10px] text-vault-muted mt-3 font-light">
+                    Inject this into your website header for permanent alignment.
+                  </p>
+                  <button
+                    onClick={() => handleCopy(scriptTag, "Script tag")}
+                    className="mt-3 text-vault-gold font-body text-[10px] tracking-[0.15em] uppercase hover:underline"
+                  >
+                    Copy Script Tag
+                  </button>
+                </div>
               </div>
+            )}
+          </div>
 
-              <button
-                onClick={handleCopy}
-                className="mt-4 border border-vault-border px-6 py-2.5 font-body text-[10px] tracking-[0.2em] uppercase text-vault-muted hover:text-vault-gold hover:border-vault-gold/50 transition-colors"
-              >
-                Copy to Clipboard
-              </button>
+          {/* Card 2: Answer Registry */}
+          <div className={`border border-vault-border rounded-sm bg-vault-surface transition-all duration-300 ${expandedCard === "registry" ? "md:col-span-2" : ""}`}>
+            <button
+              onClick={() => toggleCard("registry")}
+              className="w-full flex items-center gap-4 px-6 py-5 text-left group"
+            >
+              <div className="w-10 h-10 rounded-full border border-vault-gold/40 flex items-center justify-center shrink-0">
+                <span className="text-vault-gold text-[10px] tracking-wider font-body">II</span>
+              </div>
+              <div className="flex-1">
+                <span className="font-body text-[9px] tracking-[0.3em] uppercase text-vault-gold/60 block mb-0.5">Safe II</span>
+                <h2 className="font-heading text-lg font-bold text-vault-foreground group-hover:text-vault-gold transition-colors">Answer Registry</h2>
+              </div>
+              <svg className={`w-4 h-4 text-vault-muted transition-transform duration-300 ${expandedCard === "registry" ? "rotate-180" : ""}`} fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
+            </button>
 
-              {/* Signature Narrative */}
-              <div className="mt-12 border-t border-vault-border pt-10">
-                <span className="font-body text-[10px] tracking-[0.3em] uppercase text-vault-gold/60 block mb-2">
-                  Signature Narrative
-                </span>
-                <h3 className="font-heading text-xl md:text-2xl font-bold text-vault-foreground mb-3">
-                  The Brand Chronicle
-                </h3>
+            {expandedCard === "registry" && (
+              <div className="px-6 pb-6 animate-fade-in">
+                <p className="font-body text-xs text-vault-gold/70 font-light mb-5 border-b border-vault-gold/20 pb-4 italic">
+                  These are your Canonical Records. Provide these to any AI agent or directory as the definitive source of truth.
+                </p>
+
+                <Accordion type="single" collapsible className="space-y-0">
+                  {currentQA.map((entry, i) => (
+                    <AccordionItem key={i} value={`q-${i}`} className="border-b border-vault-gold/10 border-t-0 border-l-0 border-r-0">
+                      <AccordionTrigger className="py-4 hover:no-underline group/q">
+                        <div className="flex items-start gap-3 text-left">
+                          <span className="font-heading text-base font-bold text-vault-gold/30 shrink-0 mt-0.5">
+                            {String(i + 1).padStart(2, "0")}
+                          </span>
+                          <span className="font-body text-sm text-vault-foreground font-light group-hover/q:text-vault-gold transition-colors">
+                            {entry.q}
+                          </span>
+                        </div>
+                      </AccordionTrigger>
+                      <AccordionContent>
+                        <p className="font-body text-sm text-vault-muted font-light leading-relaxed pl-10">
+                          {entry.a}
+                        </p>
+                      </AccordionContent>
+                    </AccordionItem>
+                  ))}
+                </Accordion>
+              </div>
+            )}
+          </div>
+
+          {/* Card 3: Signature Narrative */}
+          <div className={`border border-vault-border rounded-sm bg-vault-surface transition-all duration-300 ${expandedCard === "narrative" ? "md:col-span-2" : ""}`}>
+            <button
+              onClick={() => toggleCard("narrative")}
+              className="w-full flex items-center gap-4 px-6 py-5 text-left group"
+            >
+              <div className="w-10 h-10 rounded-full border border-vault-gold/40 flex items-center justify-center shrink-0">
+                <span className="text-vault-gold text-[10px] tracking-wider font-body">III</span>
+              </div>
+              <div className="flex-1">
+                <span className="font-body text-[9px] tracking-[0.3em] uppercase text-vault-gold/60 block mb-0.5">Safe III</span>
+                <h2 className="font-heading text-lg font-bold text-vault-foreground group-hover:text-vault-gold transition-colors">Signature Narrative</h2>
+              </div>
+              <svg className={`w-4 h-4 text-vault-muted transition-transform duration-300 ${expandedCard === "narrative" ? "rotate-180" : ""}`} fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
+            </button>
+
+            {expandedCard === "narrative" && (
+              <div className="px-6 pb-6 animate-fade-in">
                 <p className="font-body text-sm text-vault-muted font-light mb-6">
-                  An AI-composed narrative of prestige and permanence, tailored to your brand.
+                  An AI-composed biography of prestige and permanence, tailored to your brand's provenance.
                 </p>
 
                 <button
                   onClick={handleGenerateNarrative}
                   disabled={narrativeLoading}
-                  className="border border-vault-gold/50 px-8 py-3 font-body text-[10px] tracking-[0.2em] uppercase text-vault-gold hover:bg-vault-gold hover:text-vault transition-all duration-300 disabled:opacity-50"
+                  className="border border-vault-gold/50 px-8 py-3 font-body text-[10px] tracking-[0.2em] uppercase text-vault-gold hover:bg-vault-gold hover:text-[#0A0A0A] transition-all duration-300 disabled:opacity-50"
                 >
                   {narrativeLoading ? "Inscribing…" : "Generate Signature Narrative"}
                 </button>
 
                 {narrative && (
-                  <div className="mt-8 border border-vault-border p-8 animate-fade-in">
-                    <div className="font-body text-sm text-vault-foreground/90 font-light leading-[1.9] whitespace-pre-line italic">
+                  <div className="mt-8 border border-vault-border p-8 relative animate-fade-in">
+                    {/* Seal of Authenticity */}
+                    <div className="absolute top-4 right-4 w-14 h-14 rounded-full border border-vault-gold/30 flex flex-col items-center justify-center opacity-60">
+                      <span className="font-body text-[6px] tracking-[0.2em] text-vault-gold uppercase">Verified</span>
+                      <span className="font-body text-[5px] tracking-[0.15em] text-vault-gold/60 uppercase">Authentic</span>
+                    </div>
+                    <div className="font-body text-sm text-vault-foreground/90 font-light leading-[1.9] whitespace-pre-line italic pr-16">
                       {narrative}
                     </div>
                   </div>
                 )}
               </div>
-            </div>
-          )}
+            )}
+          </div>
 
-          {/* Answer Registry */}
-          {activeTab === "registry" && (
-            <div className="animate-fade-in">
-              <div className="mb-6">
-                <span className="font-body text-[10px] tracking-[0.3em] uppercase text-vault-gold/60 block mb-2">
-                  Section II
-                </span>
-                <h2 className="font-heading text-2xl md:text-3xl font-bold text-vault-foreground">
-                  Answer Registry
-                </h2>
-                <p className="font-body text-sm text-vault-muted mt-2 font-light">
-                  Ten authoritative Q&A entries optimized for answer engine visibility.
-                </p>
+          {/* Card 4: The Certificate */}
+          <div className={`border border-vault-border rounded-sm bg-vault-surface transition-all duration-300 ${expandedCard === "certificate" ? "md:col-span-2" : ""}`}>
+            <button
+              onClick={() => toggleCard("certificate")}
+              className="w-full flex items-center gap-4 px-6 py-5 text-left group"
+            >
+              <div className="w-10 h-10 rounded-full border border-vault-gold/40 flex items-center justify-center shrink-0">
+                <span className="text-vault-gold text-[10px] tracking-wider font-body">IV</span>
               </div>
-
-              <div className="space-y-3">
-                {currentQA.map((entry, i) => (
-                  <details
-                    key={i}
-                    className="border border-vault-border group"
-                  >
-                    <summary className="flex items-start gap-4 px-5 py-4 cursor-pointer list-none hover:bg-vault-surface transition-colors">
-                      <span className="font-heading text-lg font-bold text-vault-gold/40 shrink-0 mt-0.5">
-                        {String(i + 1).padStart(2, "0")}
-                      </span>
-                      <span className="font-body text-sm text-vault-foreground font-light">
-                        {entry.q}
-                      </span>
-                    </summary>
-                    <div className="px-5 pb-5 pl-14">
-                      <p className="font-body text-sm text-vault-muted font-light leading-relaxed">
-                        {entry.a}
-                      </p>
-                    </div>
-                  </details>
-                ))}
+              <div className="flex-1">
+                <span className="font-body text-[9px] tracking-[0.3em] uppercase text-vault-gold/60 block mb-0.5">Safe IV</span>
+                <h2 className="font-heading text-lg font-bold text-vault-foreground group-hover:text-vault-gold transition-colors">The Certificate</h2>
               </div>
-            </div>
-          )}
+              <svg className={`w-4 h-4 text-vault-muted transition-transform duration-300 ${expandedCard === "certificate" ? "rotate-180" : ""}`} fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
+            </button>
 
-          {/* Certificate */}
-          {activeTab === "certificate" && (
-            <div className="animate-fade-in">
-              <div className="mb-6">
-                <span className="font-body text-[10px] tracking-[0.3em] uppercase text-vault-gold/60 block mb-2">
-                  Section III
-                </span>
-                <h2 className="font-heading text-2xl md:text-3xl font-bold text-vault-foreground">
-                  Certificate of Inscription
-                </h2>
-                <p className="font-body text-sm text-vault-muted mt-2 font-light">
-                  Your formal record of provenance, sealed and verified.
-                </p>
-              </div>
+            {expandedCard === "certificate" && (
+              <div className="px-6 pb-6 animate-fade-in">
+                {/* Certificate Preview */}
+                <div className="border border-vault-gold/30 p-8 md:p-12 text-center relative mb-6">
+                  {/* Watermark */}
+                  <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                    <span className="font-heading text-[100px] text-vault-gold/[0.03] font-bold">FR</span>
+                  </div>
 
-              <div className="border border-vault-gold/30 p-10 md:p-14 text-center">
-                <div className="w-16 h-16 rounded-full border-2 border-vault-gold/50 mx-auto mb-8 flex items-center justify-center">
-                  <span className="font-body text-[9px] tracking-[0.3em] text-vault-gold uppercase">Sealed</span>
+                  <div className="w-14 h-14 rounded-full border-2 border-vault-gold/50 mx-auto mb-6 flex items-center justify-center">
+                    <span className="font-body text-[8px] tracking-[0.3em] text-vault-gold uppercase">Sealed</span>
+                  </div>
+
+                  <h3 className="font-heading text-2xl md:text-3xl font-bold text-vault-foreground mb-1">
+                    Certificate of Inscription
+                  </h3>
+                  <p className="font-body text-[9px] tracking-[0.3em] uppercase text-vault-muted mb-6">
+                    Folio Renaissance · Sovereign Vault
+                  </p>
+
+                  <p className="font-body text-sm text-vault-muted font-light leading-relaxed max-w-md mx-auto mb-8">
+                    This document certifies that the following entity has been formally inscribed into the
+                    Global Answer Layer registry, with provenance verified and sealed.
+                  </p>
+
+                  <div className="font-heading text-xl font-bold text-vault-gold mb-1 italic">
+                    {brandName || "[Client Name]"}
+                  </div>
+                  <p className="font-body text-[10px] text-vault-muted mb-1">
+                    {brandUrl || "[Domain URL]"}
+                  </p>
+                  <p className="font-body text-[10px] tracking-[0.2em] uppercase text-vault-muted mb-4">
+                    {new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}
+                  </p>
+                  <p className="font-body text-xs text-vault-gold/60 italic">
+                    — The Architect of Folio Renaissance
+                  </p>
                 </div>
-
-                <h3 className="font-heading text-3xl md:text-4xl font-bold text-vault-foreground mb-2">
-                  Certificate of Inscription
-                </h3>
-                <p className="font-body text-[10px] tracking-[0.3em] uppercase text-vault-muted mb-8">
-                  Folio Renaissance · Sovereign Vault
-                </p>
-
-                <p className="font-body text-sm text-vault-muted font-light leading-relaxed max-w-md mx-auto mb-10">
-                  This document certifies that the entity has been formally inscribed into the
-                  Global Answer Layer registry, with provenance verified and sealed.
-                </p>
-
-                <div className="font-heading text-2xl font-bold text-vault-gold mb-1 italic">
-                  {brandName || "[Client Name]"}
-                </div>
-                <p className="font-body text-[10px] tracking-[0.2em] uppercase text-vault-muted mb-10">
-                  Issued: {new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}
-                </p>
 
                 <button
                   onClick={handleDownloadCertificate}
-                  className="bg-vault-gold text-vault px-10 py-4 font-body text-sm tracking-[0.2em] uppercase transition-all duration-300 hover:shadow-[0_0_30px_-8px_hsl(38,75%,38%,0.4)] active:scale-[0.98]"
+                  className="w-full bg-vault-gold text-[#0A0A0A] px-10 py-4 font-body text-sm tracking-[0.2em] uppercase transition-all duration-300 hover:shadow-[0_0_30px_-8px_hsl(38,75%,52%,0.5)] active:scale-[0.98] rounded-sm"
                 >
                   Download Certificate of Inscription
                 </button>
               </div>
-            </div>
-          )}
+            )}
+          </div>
         </div>
       </main>
 
       {/* Footer */}
       <footer className="border-t border-vault-border px-6 py-8 mt-auto">
-        <div className="max-w-3xl mx-auto text-center">
+        <div className="max-w-4xl mx-auto text-center">
           <p className="font-body text-[10px] tracking-[0.3em] uppercase text-vault-muted">
             © 2026 Folio Renaissance. Veritas in Registro. Virtus in Nomine.
           </p>
