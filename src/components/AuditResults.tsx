@@ -100,7 +100,9 @@ const AuditResults = ({ discipline }: AuditResultsProps) => {
   const circumference = 2 * Math.PI * 54;
   const offset = circumference - (score / 100) * circumference;
 
-  const errors = [
+  const isAesthetic = discipline?.toLowerCase().includes("aesthetic");
+
+  const defaultErrors = [
     {
       id: "01",
       title: "Conflict of Heritage",
@@ -120,6 +122,29 @@ const AuditResults = ({ discipline }: AuditResultsProps) => {
         "The foundational JSON-LD architectural layer is absent or fragmented, preventing Answer Engines from establishing a Sovereign Record.",
     },
   ];
+
+  const aestheticErrors = [
+    {
+      id: "01",
+      title: "Treatment Portfolio Divergence",
+      description:
+        "AI engines are conflating your specialist aesthetic protocols with generic beauty services. Without structured treatment portfolios, your clinical precision is invisible to the discovery layer.",
+    },
+    {
+      id: "02",
+      title: "Secondary Source Overlap",
+      description:
+        "Third-party directories and review aggregators are being indexed as the authoritative source for your practice, overriding your sovereign clinical narrative and diluting specialist credibility.",
+    },
+    {
+      id: "03",
+      title: "Structural Absence",
+      description:
+        "The foundational AestheticClinic and CosmeticBusiness JSON-LD architectural layer is absent, preventing Answer Engines from establishing your Sovereign Record as a clinical atelier.",
+    },
+  ];
+
+  const errors = isAesthetic ? aestheticErrors : defaultErrors;
 
   return (
     <section id="findings" className="py-24 px-8">
