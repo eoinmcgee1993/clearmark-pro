@@ -147,6 +147,18 @@ const DiagnosticReport = () => {
 
   const displayFindings = findings.length > 0 ? findings : fallbackFindings;
 
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="text-center animate-fade-in">
+          <span className="font-body text-[10px] tracking-[0.4em] uppercase text-muted-foreground">
+            Loading Diagnostic Record…
+          </span>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-background relative">
       {/* Blueprint grid overlay */}
