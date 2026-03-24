@@ -22,6 +22,7 @@ import Terms from "./pages/Terms.tsx";
 import NotFound from "./pages/NotFound.tsx";
 import SampleReport from "./pages/SampleReport.tsx";
 import SovereignProtocol from "./pages/SovereignProtocol.tsx";
+import DiagnosticReport from "./pages/DiagnosticReport.tsx";
 
 const queryClient = new QueryClient();
 
