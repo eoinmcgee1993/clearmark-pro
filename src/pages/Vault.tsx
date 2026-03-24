@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useSearchParams, useNavigate } from "react-router-dom";
+import { useSearchParams, useNavigate, Link } from "react-router-dom";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { supabase } from "@/integrations/supabase/client";
@@ -462,6 +462,19 @@ const VaultPage = () => {
               <span className="font-heading text-lg md:text-xl font-bold text-vault-gold">PROVENANCE</span>
               <span className="font-heading text-lg md:text-xl font-bold text-vault-gold">SECURED</span>
             </div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.3, duration: 0.5 }}
+          >
+            <Link
+              to="/sovereign-protocol"
+              className="inline-flex items-center gap-2 mt-2 mb-4 font-body text-[10px] tracking-[0.2em] uppercase text-vault-gold/70 hover:text-vault-gold border-b border-vault-gold/20 hover:border-vault-gold/50 pb-0.5 transition-colors duration-300"
+            >
+              Read the Owner's Manual →
+            </Link>
           </motion.div>
 
           {/* Configuration */}
