@@ -129,9 +129,18 @@ const AuditResults = ({ discipline }: AuditResultsProps) => {
           <span className="inline-block font-body text-[10px] tracking-[0.4em] uppercase text-muted-foreground mb-4">
             Diagnostic Summary
           </span>
-          <h2 className="text-4xl md:text-5xl font-heading font-bold text-foreground">
-            {discipline ? `${discipline} Audit` : "The Findings"}
-          </h2>
+          <AnimatePresence mode="wait">
+            <motion.h2
+              key={discipline || "default"}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -12 }}
+              transition={{ duration: 0.35, ease: "easeOut" }}
+              className="text-4xl md:text-5xl font-heading font-bold text-foreground"
+            >
+              {discipline ? `${discipline} Audit` : "The Findings"}
+            </motion.h2>
+          </AnimatePresence>
         </div>
 
         {/* Gauge + Status */}
