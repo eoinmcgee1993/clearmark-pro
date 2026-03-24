@@ -129,7 +129,7 @@ const AuditResults = ({ discipline }: AuditResultsProps) => {
             Diagnostic Summary
           </span>
           <h2 className="text-4xl md:text-5xl font-heading font-bold text-foreground">
-            The Findings
+            {discipline ? `${discipline} Audit` : "The Findings"}
           </h2>
         </div>
 

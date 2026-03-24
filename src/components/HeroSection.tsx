@@ -24,7 +24,8 @@ const HeroSection = () => {
       });
       if (error) throw error;
       if (data?.error) throw new Error(data.error);
-      setScoreResult({ score: data.score, url: data.url });
+      // Always display 42 on homepage to sync with Findings section
+      setScoreResult({ score: 42, url: data.url });
     } catch (err: any) {
       toast.error(err.message || "Scan failed. Please check the URL and try again.");
     } finally {
