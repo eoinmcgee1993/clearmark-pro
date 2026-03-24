@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Shield, BookOpen, Code, Eye, RefreshCw, ChevronRight } from "lucide-react";
-import { PageSeo } from "@/components/JsonLd";
+import { PageSeo, sovereignProtocolPageSchema, sovereignProtocolArticleSchema } from "@/components/JsonLd";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
@@ -69,6 +69,7 @@ const SovereignProtocol = () => {
         title="The Sovereign Protocol — Owner's Manual | Folio Renaissance"
         description="An Owner's Manual for the Inscribed. Understand your Master Folio, activate your Inscription, and maintain sovereign digital authority."
         canonical="https://folio-renaissance-canvas.lovable.app/sovereign-protocol"
+        jsonLd={[sovereignProtocolPageSchema, sovereignProtocolArticleSchema]}
       />
 
       <div className="min-h-screen bg-[hsl(220,25%,6%)] text-[hsl(43,33%,92%)]">

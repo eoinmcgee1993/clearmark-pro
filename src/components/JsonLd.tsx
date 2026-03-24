@@ -105,3 +105,23 @@ export const restaurantPageSchema = {
   "url": "https://folio-renaissance-canvas.lovable.app/json-ld-for-restaurants",
   "isPartOf": { "@type": "WebSite", "name": "Folio Renaissance" },
 };
+
+export const sovereignProtocolPageSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "The Sovereign Protocol — Owner's Manual",
+  "description": "An Owner's Manual for the Inscribed. Understand your Master Folio, activate your Inscription, and maintain sovereign digital authority across answer engines.",
+  "url": "https://folio-renaissance-canvas.lovable.app/sovereign-protocol",
+  "isPartOf": { "@type": "WebSite", "name": "Folio Renaissance" },
+};
+
+export const sovereignProtocolArticleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "The Sovereign Protocol: An Owner's Manual for the Inscribed",
+  "description": "A strategic framework for transitioning from traditional SEO to Canonical Discovery through JSON-LD schema architecture and answer engine provenance.",
+  "author": { "@type": "Organization", "name": "Folio Renaissance" },
+  "publisher": { "@type": "Organization", "name": "Folio Renaissance" },
+  "url": "https://folio-renaissance-canvas.lovable.app/sovereign-protocol",
+  "mainEntityOfPage": "https://folio-renaissance-canvas.lovable.app/sovereign-protocol",
+};
