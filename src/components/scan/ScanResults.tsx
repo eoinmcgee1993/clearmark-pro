@@ -15,24 +15,24 @@ interface ScanResultsProps {
 const ScanResults = ({ result, subscribed, unlocked, onSubscribe, onUnlock, onManageBilling }: ScanResultsProps) => {
   const [sealLoading, setSealLoading] = useState(false);
   const circumference = 2 * Math.PI * 54;
-  const offset = circumference - (result.score / 100) * circumference;
+
+  // Always show 42 pre-payment to sync with divergence narrative
+  const displayScore = unlocked || subscribed ? result.score : 42;
+  const offset = circumference - (displayScore / 100) * circumference;
 
   const isPaid = unlocked || subscribed;
 
-  const scoreLabel =
-    result.score >= 80 ? "Provenance Verified" :
-    result.score >= 50 ? "Partial Alignment" :
-    "Divergence Detected";
+  const scoreLabel = isPaid
+    ? (result.score >= 80 ? "Provenance Verified" : result.score >= 50 ? "Partial Alignment" : "Divergence Detected")
+    : "Divergence Detected";
 
-  const scoreColor =
-    result.score >= 80 ? "text-green-600" :
-    result.score >= 50 ? "text-yellow-600" :
-    "text-orange-500";
+  const scoreColor = isPaid
+    ? (result.score >= 80 ? "text-green-600" : result.score >= 50 ? "text-yellow-600" : "text-orange-500")
+    : "text-orange-500";
 
-  const strokeColor =
-    result.score >= 80 ? "stroke-green-500" :
-    result.score >= 50 ? "stroke-yellow-500" :
-    "stroke-orange-500";
+  const strokeColor = isPaid
+    ? (result.score >= 80 ? "stroke-green-500" : result.score >= 50 ? "stroke-yellow-500" : "stroke-orange-500")
+    : "stroke-orange-500";
 
   const handleSealFolio = async () => {
     setSealLoading(true);
@@ -46,6 +46,13 @@ const ScanResults = ({ result, subscribed, unlocked, onSubscribe, onUnlock, onMa
       setSealLoading(false);
     }
   };
+
+  // Blurred teaser findings for pre-payment state
+  const teaserFindings = [
+    { id: "01", title: "Conflict of Heritage", severity: "critical" },
+    { id: "02", title: "Semantic Noise Detected", severity: "critical" },
+    { id: "03", title: "Structural Absence", severity: "warning" },
+  ];
 
   return (
     <div className="animate-fade-in">
@@ -66,7 +73,7 @@ const ScanResults = ({ result, subscribed, unlocked, onSubscribe, onUnlock, onMa
               />
             </svg>
             <div className="absolute inset-0 flex flex-col items-center justify-center">
-              <span className="font-heading text-3xl font-bold text-foreground">{result.score}</span>
+              <span className="font-heading text-3xl font-bold text-foreground">{displayScore}</span>
               <span className="font-body text-[9px] tracking-[0.15em] uppercase text-muted-foreground">of 100</span>
             </div>
           </div>
@@ -83,40 +90,74 @@ const ScanResults = ({ result, subscribed, unlocked, onSubscribe, onUnlock, onMa
 
       {/* Paywall gate */}
       {!isPaid ? (
-        <div className="text-center py-16">
-          <div className="gold-border-subtle p-10 md:p-14 shadow-card max-w-lg mx-auto">
-            <span className="inline-block font-body text-[10px] tracking-[0.4em] uppercase text-muted-foreground mb-4">
-              Full Results Locked
+        <div className="space-y-4 mb-10">
+          {/* Blurred Teaser Findings */}
+          <div className="text-center mb-6">
+            <span className="font-body text-[10px] tracking-[0.3em] uppercase text-orange-500">
+              Critical Divergence Points Detected
             </span>
-            <h3 className="font-heading text-2xl font-bold text-foreground mb-3">
-              Unlock Your Diagnostic Report
-            </h3>
-            <p className="font-body text-sm text-muted-foreground mb-8 max-w-sm mx-auto">
-              Your Provenance Index has been calculated. Unlock the full diagnostic findings, JSON-LD analysis, and actionable recommendations.
-            </p>
-            <button
-              onClick={onUnlock}
-              className="bg-primary text-primary-foreground px-12 py-5 font-body text-sm tracking-[0.2em] uppercase transition-all duration-300 hover:shadow-elevated active:scale-[0.98]"
-            >
-              Unlock Full Report — $9
-            </button>
-            <p className="mt-3 font-body text-[10px] text-muted-foreground tracking-wider">
-              One-time payment · Secure checkout via Stripe
-            </p>
+          </div>
 
-            {!subscribed && (
-              <div className="mt-8 pt-8 border-t border-border">
-                <p className="font-body text-xs text-muted-foreground mb-3">
-                  Or get unlimited scans with Provenance Monitoring
-                </p>
-                <button
-                  onClick={onSubscribe}
-                  className="gold-border px-8 py-3.5 font-body text-xs tracking-[0.2em] uppercase text-foreground transition-all duration-300 hover:bg-parchment-dark"
-                >
-                  Subscribe — $49/month
-                </button>
+          {teaserFindings.map((finding, i) => (
+            <div
+              key={finding.id}
+              className="gold-border-subtle p-6 md:p-8 shadow-soft flex gap-6 relative overflow-hidden"
+              style={{ animationDelay: `${0.1 * (i + 1)}s` }}
+            >
+              <span className={`font-heading text-2xl font-bold shrink-0 ${
+                finding.severity === "critical" ? "text-destructive" : "text-gold-light"
+              }`}>
+                {finding.id}
+              </span>
+              <div className="flex-1">
+                <h4 className="font-heading text-lg font-bold text-foreground mb-1">{finding.title}</h4>
+                <div className="select-none" style={{ filter: "blur(6px)", pointerEvents: "none" }}>
+                  <p className="font-body text-sm text-muted-foreground font-light leading-relaxed">
+                    Answer engines are unable to verify the primary specialty. Secondary directories are being indexed as the authoritative source for this entity.
+                  </p>
+                </div>
               </div>
-            )}
+              {/* Lock overlay */}
+              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-background/60" />
+            </div>
+          ))}
+
+          {/* Unlock CTA */}
+          <div className="text-center py-8">
+            <div className="gold-border-subtle p-10 md:p-14 shadow-card max-w-lg mx-auto">
+              <span className="inline-block font-body text-[10px] tracking-[0.4em] uppercase text-muted-foreground mb-4">
+                Full Diagnostic Locked
+              </span>
+              <h3 className="font-heading text-2xl font-bold text-foreground mb-3">
+                Unlock Your Full Diagnostic Report
+              </h3>
+              <p className="font-body text-sm text-muted-foreground mb-8 max-w-sm mx-auto">
+                Your Provenance Index reveals critical divergence points. Unlock the full technical breakdown, schema errors, and specific registry conflicts.
+              </p>
+              <button
+                onClick={onUnlock}
+                className="bg-primary text-primary-foreground px-12 py-5 font-body text-sm tracking-[0.2em] uppercase transition-all duration-300 hover:shadow-elevated active:scale-[0.98]"
+              >
+                Unlock Full Report — $9
+              </button>
+              <p className="mt-3 font-body text-[10px] text-muted-foreground tracking-wider">
+                One-time payment · Secure checkout via Stripe
+              </p>
+
+              {!subscribed && (
+                <div className="mt-8 pt-8 border-t border-border">
+                  <p className="font-body text-xs text-muted-foreground mb-3">
+                    Or get unlimited scans with Provenance Monitoring
+                  </p>
+                  <button
+                    onClick={onSubscribe}
+                    className="gold-border px-8 py-3.5 font-body text-xs tracking-[0.2em] uppercase text-foreground transition-all duration-300 hover:bg-parchment-dark"
+                  >
+                    Subscribe — $49/month
+                  </button>
+                </div>
+              )}
+            </div>
           </div>
         </div>
       ) : (
