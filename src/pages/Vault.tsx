@@ -318,7 +318,7 @@ const VaultPage = () => {
         return (
           <>
             <p className="font-body text-sm text-vault-muted font-light mb-4">
-              Your custom {niche === "clinic" ? "MedicalBusiness" : "RealEstateAgent"} JSON-LD schema — the machine-readable foundation of your digital provenance.
+              Your custom {nicheLabel} JSON-LD schema — the machine-readable foundation of your digital provenance.
             </p>
             <div className="border border-vault-border rounded-sm overflow-hidden">
               <div className="flex items-center gap-2 px-4 py-2.5 border-b border-vault-border bg-[#0A0A0A]">
