@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Shield, BookOpen, Code, Eye, RefreshCw, ChevronRight } from "lucide-react";
-import { PageSeo } from "@/components/JsonLd";
+import { PageSeo, sovereignProtocolPageSchema, sovereignProtocolArticleSchema } from "@/components/JsonLd";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
