@@ -1,18 +1,102 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import Header from "@/components/Header";
 
+const romanNumerals = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
+
+interface Finding {
+  id: string;
+  title: string;
+  description: string;
+  severity: "critical" | "warning" | "pass";
+}
+
+interface DiagnosticFinding {
+  id: string;
+  label: string;
+  finding: string;
+  risk: string;
+}
+
+function mapFindingToRisk(f: Finding): string {
+  const riskMap: Record<string, string> = {
+    "Structural Absence":
+      'Without a hardcoded architectural blueprint, AI crawlers see your site as a collection of "Ranked Links" rather than a Canonical Source of Truth. You are invisible to the next generation of discovery.',
+    "Type Ambiguity":
+      "Answer engines cannot classify your entity, leading to misattribution and loss of authority in AI-driven discovery.",
+    "Identity Void":
+      'Your clinical mastery is being narrated by third-party algorithms rather than your own authoritative voice. This leads to "Hallucinated" credentials and diluted prestige.',
+    "Narrative Absence":
+      "Without a textual summary, answer engines will fabricate one from secondary sources, diluting your professional narrative.",
+    "Social Graph Void":
+      "Your entity has no visual or contextual presence when shared across platforms, reducing referral authority.",
+    "Canonical Drift":
+      "Duplicate content signals fragment your authority across multiple URLs, weakening your Provenance Index.",
+    "Security Breach":
+      "Insecure origins are deprioritised by modern answer engines, making your domain effectively invisible.",
+    "Viewport Absence":
+      "Mobile-first indexing requires responsive configuration. Without it, your entity is penalised in mobile discovery layers.",
+    "Schema Deficiency":
+      "Incomplete schema properties reduce the depth of your entity profile in answer engine knowledge graphs.",
+    "Latency Detected":
+      "Slow server response times cause answer engine crawlers to abandon indexing, resulting in incomplete entity records.",
+  };
+  return riskMap[f.title] || `This issue degrades your Provenance Index and reduces authority across AI discovery layers.`;
+}
+
+function transformFindings(raw: Finding[]): DiagnosticFinding[] {
+  const actionable = raw.filter((f) => f.severity !== "pass");
+  return actionable.slice(0, 5).map((f, i) => ({
+    id: romanNumerals[i] || String(i + 1),
+    label: f.title,
+    finding: f.description,
+    risk: mapFindingToRisk(f),
+  }));
+}
+
 const DiagnosticReport = () => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const [sealLoading, setSealLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [score, setScore] = useState(42);
+  const [findings, setFindings] = useState<DiagnosticFinding[]>([]);
+  const [scannedUrl, setScannedUrl] = useState(searchParams.get("url") || "yourdomain.com");
 
   const scanId = searchParams.get("id") || "FR-0042";
-  const scannedUrl = searchParams.get("url") || "yourdomain.com";
 
-  const score = 42;
+  useEffect(() => {
+    const fetchScan = async () => {
+      if (!searchParams.get("id")) {
+        setLoading(false);
+        return;
+      }
+      try {
+        const { data, error } = await supabase
+          .from("scan_history")
+          .select("score, findings, url")
+          .eq("id", scanId)
+          .single();
+        if (error) throw error;
+        if (data) {
+          setScore(data.score);
+          setScannedUrl(data.url);
+          const rawFindings = (data.findings as unknown as Finding[]) || [];
+          const mapped = transformFindings(rawFindings);
+          setFindings(mapped.length > 0 ? mapped : fallbackFindings);
+        }
+      } catch {
+        console.error("Failed to load scan data, using defaults");
+        setFindings(fallbackFindings);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchScan();
+  }, [scanId]);
+
   const circumference = 2 * Math.PI * 54;
   const offset = circumference - (score / 100) * circumference;
 
@@ -34,7 +118,7 @@ const DiagnosticReport = () => {
     navigate("/", { replace: true });
   };
 
-  const findings = [
+  const fallbackFindings: DiagnosticFinding[] = [
     {
       id: "I",
       label: "Semantic Noise Analysis",
@@ -60,6 +144,10 @@ const DiagnosticReport = () => {
         'Potential high-net-worth patients are receiving "Generalist" answers instead of your specific, high-tier protocols.',
     },
   ];
+
+  if (!findings.length && !loading) {
+    setFindings(fallbackFindings);
+  }
 
   return (
     <div className="min-h-screen bg-background relative">
