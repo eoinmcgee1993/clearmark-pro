@@ -145,38 +145,46 @@ const AuditResults = () => {
                   className="stroke-parchment-dark"
                   strokeWidth="6"
                 />
-                <circle
-                  cx="60"
-                  cy="60"
-                  r="54"
-                  fill="none"
-                  className="stroke-gold"
-                  strokeWidth="6"
-                  strokeLinecap="round"
-                  strokeDasharray={circumference}
-                  strokeDashoffset={offset}
-                  style={{ transition: "stroke-dashoffset 1.5s ease-out" }}
-                />
-              </svg>
-              <div className="absolute inset-0 flex flex-col items-center justify-center">
-                <span className="font-heading text-3xl font-bold text-foreground">
-                  {score}
-                </span>
-                <span className="font-body text-[9px] tracking-[0.15em] uppercase text-muted-foreground">
-                  of 100
-                </span>
-              </div>
-            </div>
+                 <circle
+                   cx="60"
+                   cy="60"
+                   r="54"
+                   fill="none"
+                   className="stroke-orange-500"
+                   strokeWidth="6"
+                   strokeLinecap="round"
+                   strokeDasharray={circumference}
+                   strokeDashoffset={offset}
+                   style={{ transition: "stroke-dashoffset 1.5s ease-out" }}
+                 />
+               </svg>
+               <div className="absolute inset-0 flex flex-col items-center justify-center">
+                 <span className="font-heading text-3xl font-bold text-foreground">
+                   {score}
+                 </span>
+                 <span className="font-body text-[9px] tracking-[0.15em] uppercase text-muted-foreground">
+                   of 100
+                 </span>
+               </div>
+             </div>
 
-            <span className="font-body text-[10px] tracking-[0.3em] uppercase text-gold mb-3">
-              Provenance Index
-            </span>
+             <span className="font-body text-[10px] tracking-[0.3em] uppercase text-orange-500 mb-3">
+               Provenance Index
+             </span>
 
-            <h3 className="font-heading text-2xl md:text-3xl font-bold text-foreground text-center">
-              Identity Divergence Detected
-            </h3>
-          </div>
-        </div>
+             <h3 className="font-heading text-2xl md:text-3xl font-bold text-foreground text-center">
+               Divergence Detected
+             </h3>
+           </div>
+         </div>
+
+         {/* Technical Commentary */}
+         <div className="gold-border-subtle p-6 md:p-8 shadow-soft mb-10 animate-fade-in bg-card">
+           <span className="font-body text-[9px] tracking-[0.3em] uppercase text-gold block mb-3">Technical Analysis</span>
+           <p className="font-body text-sm text-muted-foreground font-light leading-relaxed">
+             While your domain may possess basic metadata, it lacks the Sovereign Inscription required for Answer Engine authority. Current fragments are being indexed as secondary sources, leading to a loss of professional resonance across the Global Discovery Layers.
+           </p>
+         </div>
 
         {/* Technical Errors */}
         <div className="space-y-4 mb-14">
@@ -208,7 +216,7 @@ const AuditResults = () => {
             disabled={loading}
             className="bg-primary text-primary-foreground px-12 py-5 font-body text-sm tracking-[0.2em] uppercase transition-all duration-300 hover:shadow-elevated active:scale-[0.98] disabled:opacity-60"
           >
-            {loading ? "Processing…" : "Seal the Master Folio ($99)"}
+            {loading ? "Processing…" : "SEAL THE MASTER FOLIO ($299)"}
           </button>
           <p className="mt-4 font-body text-xs text-muted-foreground">
             One-time payment · Secure checkout via Stripe

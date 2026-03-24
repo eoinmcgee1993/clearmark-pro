@@ -22,12 +22,17 @@ const ScanResults = ({ result, subscribed, unlocked, onSubscribe, onUnlock, onMa
   const scoreLabel =
     result.score >= 80 ? "Provenance Verified" :
     result.score >= 50 ? "Partial Alignment" :
-    "Identity Divergence Detected";
+    "Divergence Detected";
 
   const scoreColor =
     result.score >= 80 ? "text-green-600" :
     result.score >= 50 ? "text-yellow-600" :
-    "text-gold";
+    "text-orange-500";
+
+  const strokeColor =
+    result.score >= 80 ? "stroke-green-500" :
+    result.score >= 50 ? "stroke-yellow-500" :
+    "stroke-orange-500";
 
   const handleSealFolio = async () => {
     setSealLoading(true);
@@ -52,7 +57,7 @@ const ScanResults = ({ result, subscribed, unlocked, onSubscribe, onUnlock, onMa
               <circle cx="60" cy="60" r="54" fill="none" className="stroke-parchment-dark" strokeWidth="6" />
               <circle
                 cx="60" cy="60" r="54" fill="none"
-                className="stroke-gold"
+                className={strokeColor}
                 strokeWidth="6"
                 strokeLinecap="round"
                 strokeDasharray={circumference}
@@ -185,7 +190,7 @@ const ScanResults = ({ result, subscribed, unlocked, onSubscribe, onUnlock, onMa
                   disabled={sealLoading}
                   className="bg-primary text-primary-foreground px-12 py-5 font-body text-sm tracking-[0.2em] uppercase transition-all duration-300 hover:shadow-elevated active:scale-[0.98] disabled:opacity-60"
                 >
-                  {sealLoading ? "Processing…" : "Seal the Master Folio ($99)"}
+                  {sealLoading ? "Processing…" : "SEAL THE MASTER FOLIO ($299)"}
                 </button>
                 <p className="mt-3 font-body text-xs text-muted-foreground">
                   One-time · Includes JSON-LD Schema + Answer Registry + Certificate

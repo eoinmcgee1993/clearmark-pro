@@ -35,12 +35,17 @@ const HeroSection = () => {
   const scoreLabel =
     scoreResult && scoreResult.score >= 80 ? "Provenance Verified" :
     scoreResult && scoreResult.score >= 50 ? "Partial Alignment" :
-    "Identity Divergence Detected";
+    "Divergence Detected";
 
   const scoreColor =
     scoreResult && scoreResult.score >= 80 ? "text-green-600" :
     scoreResult && scoreResult.score >= 50 ? "text-yellow-600" :
-    "text-gold";
+    "text-orange-500";
+
+  const strokeColor =
+    scoreResult && scoreResult.score >= 80 ? "stroke-green-500" :
+    scoreResult && scoreResult.score >= 50 ? "stroke-yellow-500" :
+    "stroke-orange-500";
 
   const circumference = 2 * Math.PI * 54;
 
@@ -101,7 +106,7 @@ const HeroSection = () => {
                   <div className="relative w-28 h-28 shrink-0">
                     <svg className="w-full h-full -rotate-90" viewBox="0 0 120 120">
                       <circle cx="60" cy="60" r="54" fill="none" className="stroke-parchment-dark" strokeWidth="6" />
-                      <circle cx="60" cy="60" r="54" fill="none" className="stroke-gold" strokeWidth="6" strokeLinecap="round"
+                      <circle cx="60" cy="60" r="54" fill="none" className={strokeColor} strokeWidth="6" strokeLinecap="round"
                         strokeDasharray={circumference}
                         strokeDashoffset={circumference - (scoreResult.score / 100) * circumference}
                         style={{ transition: "stroke-dashoffset 1.5s ease-out" }}
