@@ -267,7 +267,7 @@ const VaultPage = () => {
         <body>
           <div class="cert">
             <div class="watermark">FR</div>
-            <h1>Certificate of Inscription</h1>
+            <h1>${niche === "aesthetic" ? "Clinical Inscription for Aesthetic Excellence" : "Certificate of Inscription"}</h1>
             <div class="sub">Folio Renaissance · Sovereign Vault</div>
             <div class="body">This document certifies that the following entity has been formally inscribed into the Global Answer Layer registry, with provenance verified and sealed.</div>
             <div class="name">${brandName || "[Client Name]"}</div>
