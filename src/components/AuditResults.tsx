@@ -2,7 +2,11 @@ import { useState, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 
-const AuditResults = () => {
+interface AuditResultsProps {
+  discipline?: string | null;
+}
+
+const AuditResults = ({ discipline }: AuditResultsProps) => {
   const [loading, setLoading] = useState(false);
   const [aligning, setAligning] = useState(true);
   const [progress, setProgress] = useState(0);
