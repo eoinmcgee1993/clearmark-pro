@@ -48,6 +48,7 @@ const App = () => (
             <Route path="/json-ld-for-dentists" element={<JsonLdDentists />} />
             <Route path="/json-ld-for-lawyers" element={<JsonLdLawyers />} />
             <Route path="/json-ld-for-restaurants" element={<JsonLdRestaurants />} />
+            <Route path="/json-ld-for-aesthetic-clinics" element={<JsonLdAestheticClinics />} />
             <Route path="/blog" element={<Blog />} />
             <Route path="/blog/:slug" element={<BlogPost />} />
             <Route path="/vault" element={<Vault />} />
