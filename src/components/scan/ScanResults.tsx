@@ -1,7 +1,7 @@
 import type { ScanResult } from "@/pages/Scan";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 
 interface ScanResultsProps {
   result: ScanResult;
