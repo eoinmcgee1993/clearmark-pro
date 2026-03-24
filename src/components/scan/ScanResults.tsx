@@ -122,9 +122,10 @@ const ScanResults = ({ result, subscribed, unlocked, onSubscribe, onUnlock, onMa
             </div>
           ))}
 
-          {/* Unlock CTA */}
+          {/* Unlock CTA with urgency */}
           <div className="text-center py-8">
             <div className="gold-border-subtle p-10 md:p-14 shadow-card max-w-lg mx-auto">
+              <CountdownTimer />
               <span className="inline-block font-body text-[10px] tracking-[0.4em] uppercase text-muted-foreground mb-4">
                 Full Diagnostic Locked
               </span>
