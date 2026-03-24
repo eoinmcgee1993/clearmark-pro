@@ -24,7 +24,7 @@ serve(async (req) => {
     const user = data.user;
     if (!user?.email) throw new Error("User not authenticated");
 
-    const { scanId } = await req.json();
+    const { scanId, scannedUrl } = await req.json();
     if (!scanId) throw new Error("Missing scanId");
 
     const stripe = new Stripe(Deno.env.get("STRIPE_SECRET_KEY") || "", {
