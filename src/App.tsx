@@ -39,6 +39,7 @@ const App = () => (
             <Route path="/scan" element={<Scan />} />
             <Route path="/sample-report" element={<SampleReport />} />
             <Route path="/sovereign-protocol" element={<SovereignProtocol />} />
+            <Route path="/diagnostic-report" element={<DiagnosticReport />} />
             <Route path="/history" element={<History />} />
             <Route path="/account" element={<Account />} />
             <Route path="/json-ld-for-medical-practices" element={<JsonLdMedical />} />
