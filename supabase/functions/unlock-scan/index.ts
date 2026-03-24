@@ -24,7 +24,7 @@ serve(async (req) => {
     const user = data.user;
     if (!user?.email) throw new Error("User not authenticated");
 
-    const { scanId } = await req.json();
+    const { scanId, scannedUrl } = await req.json();
     if (!scanId) throw new Error("Missing scanId");
 
     const stripe = new Stripe(Deno.env.get("STRIPE_SECRET_KEY") || "", {
@@ -43,7 +43,7 @@ serve(async (req) => {
       line_items: [{ price: "price_1TE1ZDF1FdEsYK5ETkTLpPlB", quantity: 1 }],
       mode: "payment",
       metadata: { scan_id: scanId },
-      success_url: `${req.headers.get("origin")}/scan?unlocked=${scanId}`,
+      success_url: `${req.headers.get("origin")}/scan?unlocked=${scanId}&url=${encodeURIComponent(scannedUrl || "")}`,
       cancel_url: `${req.headers.get("origin")}/scan`,
     });
 
