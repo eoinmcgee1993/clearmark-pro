@@ -121,7 +121,7 @@ const AuditResults = ({ discipline }: AuditResultsProps) => {
   ];
 
   return (
-    <section className="py-24 px-8">
+    <section id="findings" className="py-24 px-8">
       <div className="container mx-auto max-w-4xl">
         {/* Section Header */}
         <div className="text-center mb-16 animate-fade-in">
