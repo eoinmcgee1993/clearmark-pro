@@ -113,6 +113,8 @@ const VaultPage = () => {
   const [narrativeLoading, setNarrativeLoading] = useState(false);
   const [paymentVerified, setPaymentVerified] = useState(false);
   const [verifying, setVerifying] = useState(true);
+  const [animatingScore, setAnimatingScore] = useState(true);
+  const [displayScore, setDisplayScore] = useState(42);
 
   useEffect(() => {
     const sessionId = searchParams.get("session_id");
