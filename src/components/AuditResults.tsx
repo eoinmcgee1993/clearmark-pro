@@ -100,18 +100,19 @@ const AuditResults = () => {
       id: "01",
       title: "Conflict of Heritage",
       description:
-        "Answer engines are unable to verify the declared primary specialty.",
+        "Answer engines are unable to verify the primary clinical specialty. Secondary directories are currently being indexed as the authoritative source.",
     },
     {
       id: "02",
       title: "Semantic Noise",
       description:
-        "Data is fragmented and inconsistently represented across multiple global registries.",
+        "Non-canonical records detected across multiple global registries, diluting the professional resonance of the brand.",
     },
     {
       id: "03",
       title: "Structural Absence",
-      description: "A validated JSON-LD schema is not present.",
+      description:
+        "The foundational JSON-LD architectural layer is absent or fragmented, preventing Answer Engines from establishing a Sovereign Record.",
     },
   ];
 
