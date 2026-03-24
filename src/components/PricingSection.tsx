@@ -35,10 +35,10 @@ const tiers = [
   },
   {
     label: "Master Folio",
-    price: "$99",
+    price: "$299",
     period: "one-time",
     description:
-      "We architect, seal, and certify your complete digital provenance — a bespoke schema tailored to your niche.",
+      "Standard Architectural Inscription. The definitive record for established brands.",
     features: [
       "Bespoke JSON-LD schema for your niche",
       "10-entry Answer Registry (Academic-Elite tone)",
