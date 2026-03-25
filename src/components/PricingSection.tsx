@@ -24,7 +24,7 @@ const tiers = [
     price: "$299",
     period: "one-time",
     description:
-      "Standard Architectural Inscription. The definitive record for established brands.",
+      "The definitive architectural record for established professional brands.",
     features: [
       "Bespoke JSON-LD schema for your niche",
       "10-entry Answer Registry (Academic-Elite tone)",
