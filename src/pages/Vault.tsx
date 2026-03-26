@@ -345,12 +345,13 @@ const VaultPage = () => {
             </div>
             <div className="flex flex-wrap gap-3 mt-4">
               <motion.button
-                whileHover={{ scale: 1.03 }}
-                whileTap={{ scale: 0.97 }}
-                onClick={() => handleCopy(currentSchema, "Schema")}
-                className="border border-vault-gold/50 px-6 py-2.5 font-body text-[10px] tracking-[0.2em] uppercase text-vault-gold hover:bg-vault-gold hover:text-[#0A0A0A] transition-colors duration-300"
+                whileHover={isReadOnly ? {} : { scale: 1.03 }}
+                whileTap={isReadOnly ? {} : { scale: 0.97 }}
+                onClick={() => !isReadOnly && handleCopy(currentSchema, "Schema")}
+                disabled={isReadOnly}
+                className={`border border-vault-gold/50 px-6 py-2.5 font-body text-[10px] tracking-[0.2em] uppercase transition-colors duration-300 ${isReadOnly ? "opacity-40 cursor-not-allowed text-vault-muted" : "text-vault-gold hover:bg-vault-gold hover:text-[#0A0A0A]"}`}
               >
-                Copy Inscription
+                {isReadOnly ? "Locked — Reactivate" : "Copy Inscription"}
               </motion.button>
             </div>
             <div className="mt-6 border border-vault-border rounded-sm p-4 bg-[#0A0A0A]">
@@ -470,12 +471,13 @@ const VaultPage = () => {
               </p>
             </div>
             <motion.button
-              whileHover={{ scale: 1.02, boxShadow: "0 0 30px -8px hsl(38,75%,52%,0.5)" }}
-              whileTap={{ scale: 0.98 }}
-              onClick={handleDownloadCertificate}
-              className="w-full bg-vault-gold text-[#0A0A0A] px-10 py-4 font-body text-sm tracking-[0.2em] uppercase transition-colors duration-300 rounded-sm"
+              whileHover={isReadOnly ? {} : { scale: 1.02, boxShadow: "0 0 30px -8px hsl(38,75%,52%,0.5)" }}
+              whileTap={isReadOnly ? {} : { scale: 0.98 }}
+              onClick={() => !isReadOnly && handleDownloadCertificate()}
+              disabled={isReadOnly}
+              className={`w-full px-10 py-4 font-body text-sm tracking-[0.2em] uppercase transition-colors duration-300 rounded-sm ${isReadOnly ? "bg-vault-gold/30 text-vault-muted cursor-not-allowed" : "bg-vault-gold text-[#0A0A0A]"}`}
             >
-              Download Certificate of Inscription
+              {isReadOnly ? "Download Locked — Reactivate Subscription" : "Download Certificate of Inscription"}
             </motion.button>
           </>
         );
