@@ -320,6 +320,8 @@ const VaultPage = () => {
 
   if (!paymentVerified) return null;
 
+  const isReadOnly = graceMode;
+
   const renderCardContent = (cardId: string) => {
     switch (cardId) {
       case "blueprint":
