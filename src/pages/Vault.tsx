@@ -508,6 +508,35 @@ const VaultPage = () => {
         </div>
       </motion.header>
 
+      {/* Grace Mode Banner */}
+      {graceMode && (
+        <motion.div
+          initial={{ opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="mx-6 mt-4 border border-destructive/40 bg-destructive/5 rounded-sm px-6 py-4 max-w-4xl lg:mx-auto"
+        >
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div>
+              <span className="font-body text-[10px] tracking-[0.3em] uppercase text-destructive block mb-1">
+                Read-Only Grace Period
+              </span>
+              <p className="font-body text-xs text-vault-muted">
+                Your subscription has lapsed. Vault data is visible but downloads and editing are locked
+                {graceEnd ? ` until ${new Date(graceEnd).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}` : ""}.
+              </p>
+            </div>
+            <motion.button
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.97 }}
+              onClick={() => navigate("/#pricing")}
+              className="shrink-0 bg-vault-gold text-[#0A0A0A] px-6 py-2.5 font-body text-[10px] tracking-[0.2em] uppercase rounded-sm"
+            >
+              Reactivate Now
+            </motion.button>
+          </div>
+        </motion.div>
+      )}
+
       {/* Hero Stat */}
       <section className="px-6 py-12 md:py-16">
         <div className="max-w-4xl mx-auto flex flex-col items-center text-center">
