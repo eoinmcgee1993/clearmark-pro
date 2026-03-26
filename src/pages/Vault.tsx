@@ -407,11 +407,11 @@ const VaultPage = () => {
               An AI-composed biography of prestige and permanence, tailored to your brand's provenance.
             </p>
             <motion.button
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.97 }}
-              onClick={handleGenerateNarrative}
-              disabled={narrativeLoading}
-              className="border border-vault-gold/50 px-8 py-3 font-body text-[10px] tracking-[0.2em] uppercase text-vault-gold hover:bg-vault-gold hover:text-[#0A0A0A] transition-colors duration-300 disabled:opacity-50"
+              whileHover={isReadOnly ? {} : { scale: 1.03 }}
+              whileTap={isReadOnly ? {} : { scale: 0.97 }}
+              onClick={() => !isReadOnly && handleGenerateNarrative()}
+              disabled={narrativeLoading || isReadOnly}
+              className={`border border-vault-gold/50 px-8 py-3 font-body text-[10px] tracking-[0.2em] uppercase transition-colors duration-300 ${isReadOnly ? "opacity-40 cursor-not-allowed text-vault-muted" : "text-vault-gold hover:bg-vault-gold hover:text-[#0A0A0A]"} disabled:opacity-50`}
             >
               {narrativeLoading ? "Inscribing…" : "Generate Signature Narrative"}
             </motion.button>
