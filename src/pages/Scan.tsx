@@ -92,6 +92,10 @@ const Scan = () => {
       });
       if (error) throw error;
       if (data?.error) throw new Error(data.error);
+      if (data?.cached) {
+        toast.success("Returning your previously unlocked report.");
+        setUnlocked(true);
+      }
       setResult(data as ScanResult);
     } catch (err: any) {
       toast.error(err.message || "Scan failed. Please check the URL and try again.");

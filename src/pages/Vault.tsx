@@ -153,6 +153,8 @@ const VaultPage = () => {
   const [verifying, setVerifying] = useState(true);
   const [animatingScore, setAnimatingScore] = useState(true);
   const [displayScore, setDisplayScore] = useState(42);
+  const [graceMode, setGraceMode] = useState(false);
+  const [graceEnd, setGraceEnd] = useState<string | null>(null);
 
   useEffect(() => {
     const sessionId = searchParams.get("session_id");
@@ -170,6 +172,12 @@ const VaultPage = () => {
         if (error) throw error;
         if (data?.verified) {
           setPaymentVerified(true);
+          // Check grace mode for lapsed subscribers
+          const { data: subData } = await supabase.functions.invoke("check-subscription");
+          if (subData?.grace_mode) {
+            setGraceMode(true);
+            setGraceEnd(subData.grace_end);
+          }
         } else {
           toast.error("Payment not verified. Please complete your purchase.");
           navigate("/", { replace: true });
@@ -312,6 +320,8 @@ const VaultPage = () => {
 
   if (!paymentVerified) return null;
 
+  const isReadOnly = graceMode;
+
   const renderCardContent = (cardId: string) => {
     switch (cardId) {
       case "blueprint":
@@ -335,12 +345,13 @@ const VaultPage = () => {
             </div>
             <div className="flex flex-wrap gap-3 mt-4">
               <motion.button
-                whileHover={{ scale: 1.03 }}
-                whileTap={{ scale: 0.97 }}
-                onClick={() => handleCopy(currentSchema, "Schema")}
-                className="border border-vault-gold/50 px-6 py-2.5 font-body text-[10px] tracking-[0.2em] uppercase text-vault-gold hover:bg-vault-gold hover:text-[#0A0A0A] transition-colors duration-300"
+                whileHover={isReadOnly ? {} : { scale: 1.03 }}
+                whileTap={isReadOnly ? {} : { scale: 0.97 }}
+                onClick={() => !isReadOnly && handleCopy(currentSchema, "Schema")}
+                disabled={isReadOnly}
+                className={`border border-vault-gold/50 px-6 py-2.5 font-body text-[10px] tracking-[0.2em] uppercase transition-colors duration-300 ${isReadOnly ? "opacity-40 cursor-not-allowed text-vault-muted" : "text-vault-gold hover:bg-vault-gold hover:text-[#0A0A0A]"}`}
               >
-                Copy Inscription
+                {isReadOnly ? "Locked — Reactivate" : "Copy Inscription"}
               </motion.button>
             </div>
             <div className="mt-6 border border-vault-border rounded-sm p-4 bg-[#0A0A0A]">
@@ -396,11 +407,11 @@ const VaultPage = () => {
               An AI-composed biography of prestige and permanence, tailored to your brand's provenance.
             </p>
             <motion.button
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.97 }}
-              onClick={handleGenerateNarrative}
-              disabled={narrativeLoading}
-              className="border border-vault-gold/50 px-8 py-3 font-body text-[10px] tracking-[0.2em] uppercase text-vault-gold hover:bg-vault-gold hover:text-[#0A0A0A] transition-colors duration-300 disabled:opacity-50"
+              whileHover={isReadOnly ? {} : { scale: 1.03 }}
+              whileTap={isReadOnly ? {} : { scale: 0.97 }}
+              onClick={() => !isReadOnly && handleGenerateNarrative()}
+              disabled={narrativeLoading || isReadOnly}
+              className={`border border-vault-gold/50 px-8 py-3 font-body text-[10px] tracking-[0.2em] uppercase transition-colors duration-300 ${isReadOnly ? "opacity-40 cursor-not-allowed text-vault-muted" : "text-vault-gold hover:bg-vault-gold hover:text-[#0A0A0A]"} disabled:opacity-50`}
             >
               {narrativeLoading ? "Inscribing…" : "Generate Signature Narrative"}
             </motion.button>
@@ -460,12 +471,13 @@ const VaultPage = () => {
               </p>
             </div>
             <motion.button
-              whileHover={{ scale: 1.02, boxShadow: "0 0 30px -8px hsl(38,75%,52%,0.5)" }}
-              whileTap={{ scale: 0.98 }}
-              onClick={handleDownloadCertificate}
-              className="w-full bg-vault-gold text-[#0A0A0A] px-10 py-4 font-body text-sm tracking-[0.2em] uppercase transition-colors duration-300 rounded-sm"
+              whileHover={isReadOnly ? {} : { scale: 1.02, boxShadow: "0 0 30px -8px hsl(38,75%,52%,0.5)" }}
+              whileTap={isReadOnly ? {} : { scale: 0.98 }}
+              onClick={() => !isReadOnly && handleDownloadCertificate()}
+              disabled={isReadOnly}
+              className={`w-full px-10 py-4 font-body text-sm tracking-[0.2em] uppercase transition-colors duration-300 rounded-sm ${isReadOnly ? "bg-vault-gold/30 text-vault-muted cursor-not-allowed" : "bg-vault-gold text-[#0A0A0A]"}`}
             >
-              Download Certificate of Inscription
+              {isReadOnly ? "Download Locked — Reactivate Subscription" : "Download Certificate of Inscription"}
             </motion.button>
           </>
         );
@@ -495,6 +507,35 @@ const VaultPage = () => {
           </div>
         </div>
       </motion.header>
+
+      {/* Grace Mode Banner */}
+      {graceMode && (
+        <motion.div
+          initial={{ opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="mx-6 mt-4 border border-destructive/40 bg-destructive/5 rounded-sm px-6 py-4 max-w-4xl lg:mx-auto"
+        >
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div>
+              <span className="font-body text-[10px] tracking-[0.3em] uppercase text-destructive block mb-1">
+                Read-Only Grace Period
+              </span>
+              <p className="font-body text-xs text-vault-muted">
+                Your subscription has lapsed. Vault data is visible but downloads and editing are locked
+                {graceEnd ? ` until ${new Date(graceEnd).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}` : ""}.
+              </p>
+            </div>
+            <motion.button
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.97 }}
+              onClick={() => navigate("/#pricing")}
+              className="shrink-0 bg-vault-gold text-[#0A0A0A] px-6 py-2.5 font-body text-[10px] tracking-[0.2em] uppercase rounded-sm"
+            >
+              Reactivate Now
+            </motion.button>
+          </div>
+        </motion.div>
+      )}
 
       {/* Hero Stat */}
       <section className="px-6 py-12 md:py-16">
