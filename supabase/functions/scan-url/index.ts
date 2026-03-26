@@ -286,6 +286,48 @@ serve(async (req) => {
     }
     
     console.log("[SCAN-URL] Scanning:", targetUrl);
+
+    // Check for cached paid result
+    const authHeader = req.headers.get("Authorization");
+    if (authHeader) {
+      try {
+        const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
+        const supabaseKey = Deno.env.get("SUPABASE_ANON_KEY")!;
+        const sbClient = createClient(supabaseUrl, supabaseKey, {
+          global: { headers: { Authorization: authHeader } },
+        });
+        const { data: { user } } = await sbClient.auth.getUser();
+        if (user) {
+          const { data: cached } = await sbClient
+            .from("scan_history")
+            .select("*")
+            .eq("user_id", user.id)
+            .eq("url", targetUrl)
+            .eq("paid", true)
+            .order("created_at", { ascending: false })
+            .limit(1)
+            .single();
+          
+          if (cached) {
+            console.log("[SCAN-URL] Returning cached paid result for:", targetUrl);
+            return new Response(JSON.stringify({
+              score: cached.score,
+              url: cached.url,
+              scanId: cached.id,
+              findings: cached.findings,
+              jsonLd: cached.json_ld,
+              meta: cached.meta,
+              performance: cached.performance,
+              cached: true,
+            }), {
+              headers: { ...corsHeaders, "Content-Type": "application/json" },
+            });
+          }
+        }
+      } catch (cacheErr) {
+        console.error("[SCAN-URL] Cache lookup failed:", cacheErr);
+      }
+    }
     
     const startTime = Date.now();
     const response = await fetch(targetUrl, {

@@ -39,21 +39,47 @@ serve(async (req) => {
       });
     }
 
+    const customerId = customers.data[0].id;
+
+    // Check active subscriptions
     const subscriptions = await stripe.subscriptions.list({
-      customer: customers.data[0].id,
+      customer: customerId,
       status: "active",
       limit: 1,
     });
 
     const hasActive = subscriptions.data.length > 0;
     let subscriptionEnd = null;
+    let graceMode = false;
+
     if (hasActive) {
       subscriptionEnd = new Date(subscriptions.data[0].current_period_end * 1000).toISOString();
+    } else {
+      // Check for recently canceled subscriptions (30-day grace period)
+      const canceledSubs = await stripe.subscriptions.list({
+        customer: customerId,
+        status: "canceled",
+        limit: 1,
+      });
+
+      if (canceledSubs.data.length > 0) {
+        const canceledAt = canceledSubs.data[0].canceled_at || canceledSubs.data[0].ended_at;
+        if (canceledAt) {
+          const cancelDate = new Date(canceledAt * 1000);
+          const gracePeriodEnd = new Date(cancelDate.getTime() + 30 * 24 * 60 * 60 * 1000);
+          if (new Date() < gracePeriodEnd) {
+            graceMode = true;
+            subscriptionEnd = gracePeriodEnd.toISOString();
+          }
+        }
+      }
     }
 
     return new Response(JSON.stringify({
       subscribed: hasActive,
       subscription_end: subscriptionEnd,
+      grace_mode: graceMode,
+      grace_end: graceMode ? subscriptionEnd : null,
     }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
