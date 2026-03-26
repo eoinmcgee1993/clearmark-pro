@@ -172,6 +172,12 @@ const VaultPage = () => {
         if (error) throw error;
         if (data?.verified) {
           setPaymentVerified(true);
+          // Check grace mode for lapsed subscribers
+          const { data: subData } = await supabase.functions.invoke("check-subscription");
+          if (subData?.grace_mode) {
+            setGraceMode(true);
+            setGraceEnd(subData.grace_end);
+          }
         } else {
           toast.error("Payment not verified. Please complete your purchase.");
           navigate("/", { replace: true });
