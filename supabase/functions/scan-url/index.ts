@@ -369,7 +369,7 @@ serve(async (req) => {
     // Save to scan_history if user is authenticated
     let scanId: string | null = null;
     const saveAuthHeader = req.headers.get("Authorization");
-    if (authHeader) {
+    if (saveAuthHeader) {
       try {
         const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
         const supabaseKey = Deno.env.get("SUPABASE_ANON_KEY")!;
