@@ -190,7 +190,7 @@ const DiagnosticReport = () => {
           setScore(data.score);
           setScannedUrl(data.url);
           const rawFindings = (data.findings as unknown as Finding[]) || [];
-          const mapped = transformFindings(rawFindings);
+          const mapped = transformFindings(rawFindings, data.url);
           setFindings(mapped.length > 0 ? mapped : fallbackFindings);
         }
       } catch {
