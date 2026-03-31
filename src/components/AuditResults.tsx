@@ -105,7 +105,7 @@ const AuditResults = ({ discipline }: AuditResultsProps) => {
   const defaultErrors = [
     {
       id: "01",
-      title: "Conflict of Heritage",
+      title: "Authority Conflict",
       description:
         "Answer engines are unable to verify the primary clinical specialty. Secondary directories are currently being indexed as the authoritative source.",
     },

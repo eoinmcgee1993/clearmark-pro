@@ -224,7 +224,7 @@ const DiagnosticReport = () => {
                 Provenance Index
               </span>
               <h1 className="font-heading text-2xl font-bold text-foreground">
-                The Anatomy of Divergence
+                Diagnostic Record
               </h1>
               <p className="font-body text-xs text-muted-foreground mt-2">
                 {scannedUrl}
