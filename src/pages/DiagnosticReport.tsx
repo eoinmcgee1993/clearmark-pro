@@ -18,6 +18,107 @@ interface DiagnosticFinding {
   label: string;
   finding: string;
   risk: string;
+  suggestedFix?: string;
+}
+
+function getSuggestedFix(title: string, url: string): string | undefined {
+  const domain = url || "yourdomain.com";
+  const fixMap: Record<string, string> = {
+    "Structural Absence": `<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Your Practice Name",
+  "url": "https://${domain}",
+  "logo": "https://${domain}/logo.png",
+  "sameAs": []
+}
+</script>
+
+Place this in the <head> of every page. Replace placeholder values with your verified credentials.`,
+
+    "Type Ambiguity": `<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MedicalBusiness",
+  "name": "Your Practice Name",
+  "medicalSpecialty": "Your Specialty",
+  "url": "https://${domain}"
+}
+</script>
+
+Specify the correct @type for your entity (e.g., Dentist, LegalService, RealEstateAgent). This resolves classification conflicts.`,
+
+    "Identity Void": `Add an "author" and "description" property to your primary JSON-LD block:
+
+"description": "Your authoritative 1-2 sentence professional summary.",
+"founder": { "@type": "Person", "name": "Dr. Your Name" }
+
+This ensures AI engines cite your narrative rather than fabricating one.`,
+
+    "Narrative Absence": `Add a meta description and og:description to every page:
+
+<meta name="description" content="Your professional summary here." />
+<meta property="og:description" content="Your professional summary here." />
+
+Then add a "description" field to your JSON-LD schema block.`,
+
+    "Social Graph Void": `Add Open Graph and Twitter Card meta tags:
+
+<meta property="og:image" content="https://${domain}/og-image.jpg" />
+<meta property="og:title" content="Your Practice Name" />
+<meta name="twitter:card" content="summary_large_image" />
+
+Use a 1200×630px image for optimal rendering.`,
+
+    "Canonical Drift": `Add a canonical URL tag to every page:
+
+<link rel="canonical" href="https://${domain}/your-page" />
+
+Ensure only one version of each URL is indexed (www vs non-www, http vs https).`,
+
+    "Security Breach": `Ensure your domain serves over HTTPS. Redirect all HTTP traffic:
+
+All pages must load via https://${domain}. Update any mixed-content references to use HTTPS.`,
+
+    "Viewport Absence": `Add the mobile viewport meta tag to your <head>:
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+This is required for mobile-first indexing by all modern discovery engines.`,
+
+    "Schema Deficiency": `Expand your JSON-LD with additional properties:
+
+"address": { "@type": "PostalAddress", ... },
+"telephone": "+1-XXX-XXX-XXXX",
+"openingHours": "Mo-Fr 09:00-17:00",
+"areaServed": { "@type": "City", "name": "Your City" }
+
+More complete schemas receive higher entity authority scores.`,
+
+    "Treatment Portfolio Divergence": `<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MedicalProcedure",
+  "name": "Your Treatment Name",
+  "procedureType": "https://schema.org/CosmeticProcedure",
+  "bodyLocation": "Face",
+  "howPerformed": "Your clinical protocol description"
+}
+</script>
+
+Create one MedicalProcedure block per treatment to separate your protocols from generic beauty services.`,
+
+    "Authority Conflict": `Ensure your primary JSON-LD block uses a specific @type matching your discipline, and include "sameAs" links to verified directory profiles:
+
+"sameAs": [
+  "https://www.healthgrades.com/your-profile",
+  "https://www.linkedin.com/in/your-profile"
+]
+
+This resolves conflicting authority signals across registries.`,
+  };
+  return fixMap[title];
 }
 
 function mapFindingToRisk(f: Finding): string {
@@ -44,17 +145,20 @@ function mapFindingToRisk(f: Finding): string {
       "Slow server response times cause answer engine crawlers to abandon indexing, resulting in incomplete entity records.",
     "Treatment Portfolio Divergence":
       "AI engines are conflating your specialist aesthetic protocols with generic beauty services. Without structured treatment portfolios, your clinical precision is invisible to the discovery layer.",
+    "Authority Conflict":
+      "Answer engines are unable to verify the primary clinical specialty. Secondary directories are currently being indexed as the authoritative source.",
   };
   return riskMap[f.title] || `This issue degrades your Provenance Index and reduces authority across AI discovery layers.`;
 }
 
-function transformFindings(raw: Finding[]): DiagnosticFinding[] {
+function transformFindings(raw: Finding[], url: string): DiagnosticFinding[] {
   const actionable = raw.filter((f) => f.severity !== "pass");
   return actionable.slice(0, 5).map((f, i) => ({
     id: romanNumerals[i] || String(i + 1),
     label: f.title,
     finding: f.description,
     risk: mapFindingToRisk(f),
+    suggestedFix: getSuggestedFix(f.title, url),
   }));
 }
 
