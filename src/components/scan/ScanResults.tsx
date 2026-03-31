@@ -99,7 +99,7 @@ const ScanResults = ({ result, subscribed, unlocked, onSubscribe, onUnlock, onMa
 
   // Blurred teaser findings for pre-payment state
   const teaserFindings = [
-    { id: "01", title: "Conflict of Heritage", severity: "critical" },
+    { id: "01", title: "Authority Conflict", severity: "critical" },
     { id: "02", title: "Semantic Noise Detected", severity: "critical" },
     { id: "03", title: "Structural Absence", severity: "warning" },
   ];
