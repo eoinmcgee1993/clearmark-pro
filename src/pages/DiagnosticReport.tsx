@@ -369,6 +369,17 @@ const DiagnosticReport = () => {
                           {f.risk}
                         </p>
                       </div>
+
+                      {f.suggestedFix && (
+                        <div className="border-t border-gold/20 pt-4 mt-4">
+                          <span className="font-body text-[9px] tracking-[0.3em] uppercase text-gold block mb-3">
+                            Suggested Correction
+                          </span>
+                          <pre className="font-mono text-xs text-foreground/80 bg-background border border-border p-4 overflow-x-auto whitespace-pre-wrap leading-relaxed">
+                            {f.suggestedFix}
+                          </pre>
+                        </div>
+                      )}
                     </div>
                   </div>
                 </div>
