@@ -232,6 +232,7 @@ const DiagnosticReport = () => {
         "Global Answer Engines (Perplexity, ChatGPT, Gemini) are currently bypassing your primary domain in favor of secondary, unverified directories.",
       risk:
         'Your clinical mastery is being narrated by third-party algorithms rather than your own authoritative voice. This leads to "Hallucinated" credentials and diluted prestige.',
+      suggestedFix: getSuggestedFix("Identity Void", scannedUrl),
     },
     {
       id: "II",
@@ -240,14 +241,16 @@ const DiagnosticReport = () => {
         "Your current website lacks the Sovereign Metadata Layer (JSON-LD).",
       risk:
         'Without a hardcoded architectural blueprint, AI crawlers see your site as a collection of "Ranked Links" rather than a Canonical Source of Truth. You are invisible to the next generation of discovery.',
+      suggestedFix: getSuggestedFix("Structural Absence", scannedUrl),
     },
     {
       id: "III",
-      label: "Answer Engine Conflict",
+      label: "Authority Conflict",
       finding:
         "10 out of 10 primary discovery queries regarding your specialty return fragmented or incomplete results.",
       risk:
         'Potential high-net-worth patients are receiving "Generalist" answers instead of your specific, high-tier protocols.',
+      suggestedFix: getSuggestedFix("Authority Conflict", scannedUrl),
     },
   ];
 
