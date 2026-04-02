@@ -39,7 +39,7 @@ const IndustriesSection = ({ onSelectDiscipline, onSelectIndustry }: IndustriesS
             Industry Standards
           </span>
           <h2 className="text-4xl md:text-5xl font-heading font-bold text-foreground mb-4">
-            Verification by <span className="text-primary italic">Industry</span>
+            Verification by <span className="text-cc-cyan italic">Industry</span>
           </h2>
           <p className="font-body text-sm text-muted-foreground max-w-lg mx-auto">
             Each industry demands its own schema architecture. Explore how structured verification differs across verticals.
@@ -51,16 +51,16 @@ const IndustriesSection = ({ onSelectDiscipline, onSelectIndustry }: IndustriesS
             <button
               key={ind.path}
               onClick={() => handleClick(ind)}
-              className="border border-border rounded-lg p-6 shadow-soft text-left transition-all duration-300 hover:shadow-card hover:border-primary/30 animate-fade-in group"
+              className="glass-card-dark rounded-lg p-6 text-left transition-all duration-300 hover:border-cc-cyan/30 animate-fade-in group"
               style={{ animationDelay: `${0.08 * i}s` }}
             >
-              <h3 className="font-heading text-lg font-bold text-foreground mb-2 group-hover:text-primary transition-colors">
+              <h3 className="font-heading text-lg font-bold text-foreground mb-2 group-hover:text-cc-cyan transition-colors">
                 {ind.name}
               </h3>
               <p className="font-body text-xs text-muted-foreground leading-relaxed">
                 {ind.desc}
               </p>
-              <span className="inline-block mt-4 font-body text-[10px] tracking-[0.15em] uppercase text-primary group-hover:translate-x-1 transition-transform">
+              <span className="inline-block mt-4 font-body text-[10px] tracking-[0.15em] uppercase text-cc-cyan group-hover:translate-x-1 transition-transform">
                 View Guide →
               </span>
             </button>

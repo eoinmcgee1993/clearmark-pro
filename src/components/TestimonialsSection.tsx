@@ -31,7 +31,7 @@ const TestimonialsSection = () => {
             Verified Professionals
           </span>
           <h2 className="text-4xl md:text-5xl font-heading font-bold text-foreground mb-4">
-            Trusted by <span className="text-primary italic">Professionals</span>
+            Trusted by <span className="text-cc-cyan italic">Professionals</span>
           </h2>
           <p className="font-body text-sm text-muted-foreground max-w-md mx-auto">
             From professionals who chose verification over obscurity.
@@ -42,7 +42,7 @@ const TestimonialsSection = () => {
           {testimonials.map((t, i) => (
             <div
               key={t.name}
-              className="border border-border rounded-lg p-8 shadow-soft animate-fade-in flex flex-col"
+              className="glass-card-dark rounded-lg p-8 animate-fade-in flex flex-col"
               style={{ animationDelay: `${0.12 * (i + 1)}s` }}
             >
               <blockquote className="font-body text-sm text-foreground leading-relaxed italic flex-grow mb-6">
@@ -55,7 +55,7 @@ const TestimonialsSection = () => {
                 <span className="font-body text-[10px] tracking-[0.15em] uppercase text-muted-foreground block mt-0.5">
                   {t.title}
                 </span>
-                <span className="font-body text-[10px] tracking-[0.1em] text-primary">
+                <span className="font-body text-[10px] tracking-[0.1em] text-cc-cyan">
                   {t.location}
                 </span>
               </div>

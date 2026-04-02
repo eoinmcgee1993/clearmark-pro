@@ -52,11 +52,11 @@ const AuditResults = ({ discipline }: AuditResultsProps) => {
           </span>
 
           <div className="relative w-32 h-32 mx-auto mb-8">
-            <svg className="w-full h-full -rotate-90" viewBox="0 0 120 120">
-              <circle cx="60" cy="60" r="54" fill="none" className="stroke-secondary" strokeWidth="4" />
+            <svg className="w-full h-full -rotate-90" viewBox="0 0 120 120" style={{ filter: "drop-shadow(0 0 12px hsl(185 100% 55% / 0.4))" }}>
+              <circle cx="60" cy="60" r="54" fill="none" className="stroke-border" strokeWidth="4" />
               <circle
                 cx="60" cy="60" r="54" fill="none"
-                className="stroke-primary"
+                className="stroke-cc-cyan"
                 strokeWidth="4"
                 strokeLinecap="round"
                 strokeDasharray={2 * Math.PI * 54}
@@ -65,7 +65,7 @@ const AuditResults = ({ discipline }: AuditResultsProps) => {
               />
             </svg>
             <div className="absolute inset-0 flex items-center justify-center">
-              <span className="font-heading text-2xl font-bold text-foreground">
+              <span className="font-heading text-2xl font-bold text-cc-cyan">
                 {Math.round(progress)}%
               </span>
             </div>
@@ -165,9 +165,9 @@ const AuditResults = ({ discipline }: AuditResultsProps) => {
         </div>
 
         {/* Gauge + Status */}
-        <div className="glass-card rounded-lg p-10 md:p-14 shadow-card mb-10 animate-fade-in">
+        <div className="glass-card-dark rounded-lg p-10 md:p-14 mb-10 animate-fade-in">
           <div className="flex flex-col items-center">
-            <AEPGauge score={score} size={144} />
+            <AEPGauge score={score} size={144} dark />
             <h3 className="font-heading text-2xl md:text-3xl font-bold text-foreground text-center mt-4">
               Verification Gap Detected
             </h3>
@@ -175,8 +175,8 @@ const AuditResults = ({ discipline }: AuditResultsProps) => {
         </div>
 
         {/* Technical Commentary */}
-        <div className="glass-card rounded-lg p-6 md:p-8 shadow-soft mb-10 animate-fade-in">
-          <span className="font-body text-[9px] tracking-[0.3em] uppercase text-primary block mb-3">Technical Analysis</span>
+        <div className="glass-card-dark rounded-lg p-6 md:p-8 mb-10 animate-fade-in">
+          <span className="font-body text-[9px] tracking-[0.3em] uppercase text-cc-cyan block mb-3">Technical Analysis</span>
           <p className="font-body text-sm text-muted-foreground leading-relaxed">
             While your domain may possess basic metadata, it lacks the verified schema required for Answer Engine authority. Current fragments are being indexed as secondary sources, resulting in reduced visibility across generative discovery layers.
           </p>
@@ -187,12 +187,12 @@ const AuditResults = ({ discipline }: AuditResultsProps) => {
           {errors.map((error, i) => (
             <div
               key={error.id}
-              className={`glass-card rounded-lg p-6 md:p-8 shadow-soft animate-fade-in flex gap-6 ${
+              className={`glass-card-dark rounded-lg p-6 md:p-8 animate-fade-in flex gap-6 ${
                 i === 0 ? "border-l-2 border-l-destructive" : "border-l-2 border-l-primary/40"
               }`}
               style={{ animationDelay: `${0.15 * (i + 1)}s` }}
             >
-              <span className="font-heading text-2xl font-bold text-primary/40 shrink-0">
+              <span className="font-heading text-2xl font-bold text-cc-cyan/40 shrink-0">
                 {error.id}
               </span>
               <div>
