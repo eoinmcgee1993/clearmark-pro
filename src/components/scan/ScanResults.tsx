@@ -239,7 +239,11 @@ const ScanResults = ({ result, subscribed, unlocked, onSubscribe, onUnlock, onMa
             {result.findings.map((finding, i) => (
               <div
                 key={finding.id}
-                className={`${cardBorder} ${cardBg} p-6 md:p-8 shadow-soft animate-fade-in flex gap-6 rounded-lg`}
+                className={`${cardBorder} ${cardClass} p-6 md:p-8 shadow-soft animate-fade-in flex gap-6 rounded-lg ${
+                  finding.severity === "critical" ? "border-l-2 border-l-destructive" :
+                  finding.severity === "warning" ? "border-l-2 border-l-primary/40" :
+                  "border-l-2 border-l-success"
+                }`}
                 style={{ animationDelay: `${0.1 * (i + 1)}s` }}
               >
                 <div className="shrink-0">
