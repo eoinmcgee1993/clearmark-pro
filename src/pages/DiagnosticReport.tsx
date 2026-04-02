@@ -354,7 +354,7 @@ const DiagnosticReport = () => {
                   </span>
                 </div>
               </div>
-              <span className="font-body text-[10px] tracking-[0.3em] uppercase text-primary mb-1">
+              <span className="font-body text-[10px] tracking-[0.3em] uppercase text-cc-cyan mb-1">
                 AEP Score
               </span>
               <h1 className="font-heading text-2xl font-bold text-cc-foreground">
