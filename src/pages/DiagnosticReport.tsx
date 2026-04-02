@@ -3,6 +3,7 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import Header from "@/components/Header";
+import C2PACertificateModal from "@/components/C2PACertificateModal";
 
 const romanNumerals = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
 
@@ -170,6 +171,8 @@ const DiagnosticReport = () => {
   const [score, setScore] = useState(42);
   const [findings, setFindings] = useState<DiagnosticFinding[]>([]);
   const [scannedUrl, setScannedUrl] = useState(searchParams.get("url") || "yourdomain.com");
+  const [c2paOpen, setC2paOpen] = useState(false);
+  const [c2paFinding, setC2paFinding] = useState("");
 
   const scanId = searchParams.get("id") || "CM-0042";
 
@@ -383,6 +386,15 @@ const DiagnosticReport = () => {
                           </pre>
                         </div>
                       )}
+
+                      <div className="border-t border-cc-border pt-3 mt-4">
+                        <button
+                          onClick={() => { setC2paFinding(f.label); setC2paOpen(true); }}
+                          className="font-mono text-[10px] text-primary/70 hover:text-primary transition-colors tracking-wider"
+                        >
+                          ↳ View C2PA Provenance Certificate
+                        </button>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -464,6 +476,12 @@ const DiagnosticReport = () => {
           </div>
         </section>
       </div>
+      <C2PACertificateModal
+        open={c2paOpen}
+        onClose={() => setC2paOpen(false)}
+        findingLabel={c2paFinding}
+        url={scannedUrl}
+      />
     </div>
   );
 };
