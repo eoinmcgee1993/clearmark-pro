@@ -187,7 +187,9 @@ const AuditResults = ({ discipline }: AuditResultsProps) => {
           {errors.map((error, i) => (
             <div
               key={error.id}
-              className="border border-border rounded-lg p-6 md:p-8 shadow-soft animate-fade-in flex gap-6"
+              className={`glass-card rounded-lg p-6 md:p-8 shadow-soft animate-fade-in flex gap-6 ${
+                i === 0 ? "border-l-2 border-l-destructive" : "border-l-2 border-l-primary/40"
+              }`}
               style={{ animationDelay: `${0.15 * (i + 1)}s` }}
             >
               <span className="font-heading text-2xl font-bold text-primary/40 shrink-0">

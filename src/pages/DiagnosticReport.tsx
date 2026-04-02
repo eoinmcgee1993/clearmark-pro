@@ -456,7 +456,7 @@ const DiagnosticReport = () => {
                 </p>
               </div>
 
-              <div className="border border-cc-border bg-cc-surface p-10 md:p-14 shadow-card rounded-lg">
+              <div className="glass-card-dark p-10 md:p-14 shadow-card rounded-lg">
                 <div className="text-center mb-8">
                   <span className="font-body text-[9px] tracking-[0.4em] uppercase text-primary block mb-2">
                     The Solution
