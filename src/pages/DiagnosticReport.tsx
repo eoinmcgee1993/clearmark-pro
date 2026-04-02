@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
-import { Share2, Check, Copy } from "lucide-react";
+import { Share2, Check, Copy, Lock } from "lucide-react";
 import Header from "@/components/Header";
 import C2PACertificateModal from "@/components/C2PACertificateModal";
 
