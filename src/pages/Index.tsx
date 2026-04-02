@@ -7,6 +7,7 @@ import IndustriesSection from "@/components/IndustriesSection";
 import PricingSection from "@/components/PricingSection";
 import TestimonialsSection from "@/components/TestimonialsSection";
 import Footer from "@/components/Footer";
+import FloatingBadge from "@/components/FloatingBadge";
 
 const Index = () => {
   const location = useLocation();
