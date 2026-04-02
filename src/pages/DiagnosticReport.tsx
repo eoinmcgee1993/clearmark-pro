@@ -476,6 +476,12 @@ const DiagnosticReport = () => {
           </div>
         </section>
       </div>
+      <C2PACertificateModal
+        open={c2paOpen}
+        onClose={() => setC2paOpen(false)}
+        findingLabel={c2paFinding}
+        url={scannedUrl}
+      />
     </div>
   );
 };
