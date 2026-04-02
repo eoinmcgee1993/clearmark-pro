@@ -1,8 +1,29 @@
 import { useState } from "react";
-import { CheckCircle, X } from "lucide-react";
+import { CheckCircle, X, Copy, Check } from "lucide-react";
 
 const FloatingBadge = () => {
   const [dismissed, setDismissed] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  const embedCode = '<script src="clearmark.js"></script>';
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(embedCode);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // fallback
+      const ta = document.createElement("textarea");
+      ta.value = embedCode;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    }
+  };
 
   if (dismissed) return null;
 
@@ -31,18 +52,31 @@ const FloatingBadge = () => {
           </div>
         </div>
 
-        <div className="bg-foreground rounded-md p-2.5">
-          <pre className="font-mono text-[9px] text-muted-foreground/60 leading-relaxed whitespace-pre-wrap">
-            <span className="text-blue-400">&lt;script </span>
-            <span className="text-green-400">src</span>
-            <span className="text-white">=</span>
-            <span className="text-orange-300">"clearmark.js"</span>
-            <span className="text-blue-400">&gt;&lt;/script&gt;</span>
-          </pre>
+        <div className="relative group">
+          <div className="bg-foreground rounded-md p-2.5 pr-8">
+            <pre className="font-mono text-[9px] text-muted-foreground/60 leading-relaxed whitespace-pre-wrap">
+              <span className="text-blue-400">&lt;script </span>
+              <span className="text-green-400">src</span>
+              <span className="text-white">=</span>
+              <span className="text-orange-300">"clearmark.js"</span>
+              <span className="text-blue-400">&gt;&lt;/script&gt;</span>
+            </pre>
+          </div>
+          <button
+            onClick={handleCopy}
+            className="absolute top-1.5 right-1.5 p-1.5 rounded bg-white/10 hover:bg-white/20 transition-colors"
+            aria-label="Copy embed code"
+          >
+            {copied ? (
+              <Check className="w-3 h-3 text-success" />
+            ) : (
+              <Copy className="w-3 h-3 text-white/60" />
+            )}
+          </button>
         </div>
 
         <p className="font-body text-[9px] text-muted-foreground mt-2.5 text-center">
-          Embed this badge on your verified site
+          {copied ? "Copied to clipboard!" : "Embed this badge on your verified site"}
         </p>
       </div>
     </div>
