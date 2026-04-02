@@ -171,13 +171,13 @@ const Scan = () => {
         <div className="container mx-auto max-w-4xl">
           <div className="text-center mb-12 animate-fade-in">
             <span className="inline-block font-body text-[10px] tracking-[0.4em] uppercase text-muted-foreground mb-4">
-              Provenance Scanner
+              Clearmark Scanner
             </span>
             <h1 className="text-4xl md:text-5xl font-heading font-bold text-foreground mb-4">
-              Audit Your <span className="text-gold italic">Identity</span>
+              Verify Your <span className="text-primary italic">Presence</span>
             </h1>
             <p className="font-body text-sm text-muted-foreground max-w-lg mx-auto">
-              Enter any URL to scan for JSON-LD schema, structured data integrity, and answer engine visibility.
+              Enter any URL to scan for JSON-LD schema, structured data integrity, and Answer Engine Presence.
             </p>
           </div>
 
