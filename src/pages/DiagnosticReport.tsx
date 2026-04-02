@@ -386,6 +386,15 @@ const DiagnosticReport = () => {
                           </pre>
                         </div>
                       )}
+
+                      <div className="border-t border-cc-border pt-3 mt-4">
+                        <button
+                          onClick={() => { setC2paFinding(f.label); setC2paOpen(true); }}
+                          className="font-mono text-[10px] text-primary/70 hover:text-primary transition-colors tracking-wider"
+                        >
+                          ↳ View C2PA Provenance Certificate
+                        </button>
+                      </div>
                     </div>
                   </div>
                 </div>
