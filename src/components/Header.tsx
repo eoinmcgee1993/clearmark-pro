@@ -79,7 +79,7 @@ const Header = ({ onSignOut, showAuth, dark }: HeaderProps) => {
         {/* Mobile hamburger */}
         <button
           onClick={() => setMobileOpen(!mobileOpen)}
-          className="md:hidden text-foreground p-2"
+          className={`md:hidden ${dark ? "text-cc-foreground" : "text-foreground"} p-2`}
           aria-label="Toggle menu"
         >
           {mobileOpen ? <X size={22} /> : <Menu size={22} />}
