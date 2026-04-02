@@ -175,7 +175,7 @@ const AuditResults = ({ discipline }: AuditResultsProps) => {
         </div>
 
         {/* Technical Commentary */}
-        <div className="border border-border rounded-lg p-6 md:p-8 shadow-soft mb-10 animate-fade-in bg-card">
+        <div className="glass-card rounded-lg p-6 md:p-8 shadow-soft mb-10 animate-fade-in">
           <span className="font-body text-[9px] tracking-[0.3em] uppercase text-primary block mb-3">Technical Analysis</span>
           <p className="font-body text-sm text-muted-foreground leading-relaxed">
             While your domain may possess basic metadata, it lacks the verified schema required for Answer Engine authority. Current fragments are being indexed as secondary sources, resulting in reduced visibility across generative discovery layers.
