@@ -12,17 +12,17 @@ interface ScanResultsProps {
   onManageBilling: () => void;
 }
 
-const COUNTDOWN_DURATION = 15 * 60; // 15 minutes in seconds
+const COUNTDOWN_DURATION = 15 * 60;
 
 const CountdownTimer = () => {
   const [timeLeft, setTimeLeft] = useState(() => {
-    const stored = sessionStorage.getItem("fr_unlock_deadline");
+    const stored = sessionStorage.getItem("cm_unlock_deadline");
     if (stored) {
       const remaining = Math.floor((parseInt(stored) - Date.now()) / 1000);
       return remaining > 0 ? remaining : COUNTDOWN_DURATION;
     }
     const deadline = Date.now() + COUNTDOWN_DURATION * 1000;
-    sessionStorage.setItem("fr_unlock_deadline", String(deadline));
+    sessionStorage.setItem("cm_unlock_deadline", String(deadline));
     return COUNTDOWN_DURATION;
   });
 
@@ -30,9 +30,8 @@ const CountdownTimer = () => {
     const interval = setInterval(() => {
       setTimeLeft((prev) => {
         if (prev <= 1) {
-          // Reset timer when it expires
           const deadline = Date.now() + COUNTDOWN_DURATION * 1000;
-          sessionStorage.setItem("fr_unlock_deadline", String(deadline));
+          sessionStorage.setItem("cm_unlock_deadline", String(deadline));
           return COUNTDOWN_DURATION;
         }
         return prev - 1;
@@ -66,23 +65,22 @@ const ScanResults = ({ result, subscribed, unlocked, onSubscribe, onUnlock, onMa
   const [sealLoading, setSealLoading] = useState(false);
   const circumference = 2 * Math.PI * 54;
 
-  // Always show 42 pre-payment to sync with divergence narrative
   const displayScore = unlocked || subscribed ? result.score : 42;
   const offset = circumference - (displayScore / 100) * circumference;
 
   const isPaid = unlocked || subscribed;
 
   const scoreLabel = isPaid
-    ? (result.score >= 80 ? "Provenance Verified" : result.score >= 50 ? "Partial Alignment" : "Divergence Detected")
-    : "Divergence Detected";
+    ? (result.score >= 80 ? "Verification Confirmed" : result.score >= 50 ? "Partial Verification" : "Verification Gap Detected")
+    : "Verification Gap Detected";
 
   const scoreColor = isPaid
-    ? (result.score >= 80 ? "text-green-600" : result.score >= 50 ? "text-yellow-600" : "text-orange-500")
-    : "text-orange-500";
+    ? (result.score >= 80 ? "text-verified-green" : result.score >= 50 ? "text-yellow-600" : "text-primary")
+    : "text-primary";
 
   const strokeColor = isPaid
-    ? (result.score >= 80 ? "stroke-green-500" : result.score >= 50 ? "stroke-yellow-500" : "stroke-orange-500")
-    : "stroke-orange-500";
+    ? (result.score >= 80 ? "stroke-verified-green" : result.score >= 50 ? "stroke-yellow-500" : "stroke-primary")
+    : "stroke-primary";
 
   const handleSealFolio = async () => {
     setSealLoading(true);
@@ -97,7 +95,6 @@ const ScanResults = ({ result, subscribed, unlocked, onSubscribe, onUnlock, onMa
     }
   };
 
-  // Blurred teaser findings for pre-payment state
   const teaserFindings = [
     { id: "01", title: "Authority Conflict", severity: "critical" },
     { id: "02", title: "Semantic Noise Detected", severity: "critical" },
@@ -106,12 +103,12 @@ const ScanResults = ({ result, subscribed, unlocked, onSubscribe, onUnlock, onMa
 
   return (
     <div className="animate-fade-in">
-      {/* Score Gauge — always visible */}
-      <div className="gold-border-subtle p-10 md:p-14 shadow-card mb-10">
+      {/* Score Gauge */}
+      <div className="cm-border p-10 md:p-14 shadow-card mb-10">
         <div className="flex flex-col items-center">
           <div className="relative w-36 h-36 mb-8">
             <svg className="w-full h-full -rotate-90" viewBox="0 0 120 120">
-              <circle cx="60" cy="60" r="54" fill="none" className="stroke-parchment-dark" strokeWidth="6" />
+              <circle cx="60" cy="60" r="54" fill="none" className="stroke-muted" strokeWidth="6" />
               <circle
                 cx="60" cy="60" r="54" fill="none"
                 className={strokeColor}
@@ -129,7 +126,7 @@ const ScanResults = ({ result, subscribed, unlocked, onSubscribe, onUnlock, onMa
           </div>
 
           <span className={`font-body text-[10px] tracking-[0.3em] uppercase ${scoreColor} mb-3`}>
-            Provenance Index
+            AEP Score
           </span>
           <h3 className="font-heading text-2xl md:text-3xl font-bold text-foreground text-center">
             {scoreLabel}
@@ -141,21 +138,20 @@ const ScanResults = ({ result, subscribed, unlocked, onSubscribe, onUnlock, onMa
       {/* Paywall gate */}
       {!isPaid ? (
         <div className="space-y-4 mb-10">
-          {/* Blurred Teaser Findings */}
           <div className="text-center mb-6">
-            <span className="font-body text-[10px] tracking-[0.3em] uppercase text-orange-500">
-              Critical Divergence Points Detected
+            <span className="font-body text-[10px] tracking-[0.3em] uppercase text-primary">
+              Critical Verification Gaps Detected
             </span>
           </div>
 
           {teaserFindings.map((finding, i) => (
             <div
               key={finding.id}
-              className="gold-border-subtle p-6 md:p-8 shadow-soft flex gap-6 relative overflow-hidden"
+              className="cm-border p-6 md:p-8 shadow-soft flex gap-6 relative overflow-hidden"
               style={{ animationDelay: `${0.1 * (i + 1)}s` }}
             >
               <span className={`font-heading text-2xl font-bold shrink-0 ${
-                finding.severity === "critical" ? "text-destructive" : "text-gold-light"
+                finding.severity === "critical" ? "text-destructive" : "text-primary/50"
               }`}>
                 {finding.id}
               </span>
@@ -167,23 +163,22 @@ const ScanResults = ({ result, subscribed, unlocked, onSubscribe, onUnlock, onMa
                   </p>
                 </div>
               </div>
-              {/* Lock overlay */}
               <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-background/60" />
             </div>
           ))}
 
-          {/* Unlock CTA with urgency */}
+          {/* Unlock CTA */}
           <div className="text-center py-8">
-            <div className="gold-border-subtle p-10 md:p-14 shadow-card max-w-lg mx-auto">
+            <div className="cm-border p-10 md:p-14 shadow-card max-w-lg mx-auto">
               <CountdownTimer />
               <span className="inline-block font-body text-[10px] tracking-[0.4em] uppercase text-muted-foreground mb-4">
-                Full Diagnostic Locked
+                Full Report Locked
               </span>
               <h3 className="font-heading text-2xl font-bold text-foreground mb-3">
-                Unlock Your Full Diagnostic Report
+                Unlock Your Full Verification Report
               </h3>
               <p className="font-body text-sm text-muted-foreground mb-8 max-w-sm mx-auto">
-                Your Provenance Index reveals critical divergence points. Unlock the full technical breakdown, schema errors, and specific registry conflicts.
+                Your AEP Score reveals critical verification gaps. Unlock the full technical breakdown, schema errors, and specific authority conflicts.
               </p>
               <button
                 onClick={onUnlock}
@@ -198,11 +193,11 @@ const ScanResults = ({ result, subscribed, unlocked, onSubscribe, onUnlock, onMa
               {!subscribed && (
                 <div className="mt-8 pt-8 border-t border-border">
                   <p className="font-body text-xs text-muted-foreground mb-3">
-                    Or get unlimited scans with Provenance Monitoring
+                    Or get unlimited scans with Verification Monitoring
                   </p>
                   <button
                     onClick={onSubscribe}
-                    className="gold-border px-8 py-3.5 font-body text-xs tracking-[0.2em] uppercase text-foreground transition-all duration-300 hover:bg-parchment-dark"
+                    className="border border-border px-8 py-3.5 font-body text-xs tracking-[0.2em] uppercase text-foreground transition-all duration-300 hover:bg-muted"
                   >
                     Subscribe — $49/month
                   </button>
@@ -214,7 +209,7 @@ const ScanResults = ({ result, subscribed, unlocked, onSubscribe, onUnlock, onMa
       ) : (
         <>
           {/* Meta Summary */}
-          <div className="gold-border-subtle p-6 md:p-8 shadow-soft mb-6">
+          <div className="cm-border p-6 md:p-8 shadow-soft mb-6">
             <h4 className="font-heading text-lg font-bold text-foreground mb-4">Page Identity</h4>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 font-body text-sm">
               <div>
@@ -238,18 +233,18 @@ const ScanResults = ({ result, subscribed, unlocked, onSubscribe, onUnlock, onMa
 
           {/* Findings */}
           <div className="space-y-4 mb-14">
-            <h4 className="font-heading text-lg font-bold text-foreground mb-2">Diagnostic Findings</h4>
+            <h4 className="font-heading text-lg font-bold text-foreground mb-2">AEP Analysis</h4>
             {result.findings.map((finding, i) => (
               <div
                 key={finding.id}
-                className="gold-border-subtle p-6 md:p-8 shadow-soft animate-fade-in flex gap-6"
+                className="cm-border p-6 md:p-8 shadow-soft animate-fade-in flex gap-6"
                 style={{ animationDelay: `${0.1 * (i + 1)}s` }}
               >
                 <div className="shrink-0">
                   <span className={`font-heading text-2xl font-bold ${
                     finding.severity === "critical" ? "text-destructive" :
-                    finding.severity === "warning" ? "text-gold-light" :
-                    "text-green-500"
+                    finding.severity === "warning" ? "text-primary/50" :
+                    "text-verified-green"
                   }`}>
                     {finding.id}
                   </span>
@@ -259,8 +254,8 @@ const ScanResults = ({ result, subscribed, unlocked, onSubscribe, onUnlock, onMa
                     <h4 className="font-heading text-lg font-bold text-foreground">{finding.title}</h4>
                     <span className={`font-body text-[9px] tracking-[0.15em] uppercase px-2 py-0.5 ${
                       finding.severity === "critical" ? "bg-destructive/10 text-destructive" :
-                      finding.severity === "warning" ? "bg-gold/10 text-gold" :
-                      "bg-green-500/10 text-green-600"
+                      finding.severity === "warning" ? "bg-primary/10 text-primary" :
+                      "bg-verified-green/10 text-verified-green"
                     }`}>
                       {finding.severity}
                     </span>
@@ -282,7 +277,7 @@ const ScanResults = ({ result, subscribed, unlocked, onSubscribe, onUnlock, onMa
                   disabled={sealLoading}
                   className="bg-primary text-primary-foreground px-12 py-5 font-body text-sm tracking-[0.2em] uppercase transition-all duration-300 hover:shadow-elevated active:scale-[0.98] disabled:opacity-60"
                 >
-                  {sealLoading ? "Processing…" : "SEAL THE MASTER FOLIO ($299)"}
+                  {sealLoading ? "Processing…" : "GET FULL VERIFICATION ($299)"}
                 </button>
                 <p className="mt-3 font-body text-xs text-muted-foreground">
                   One-time · Includes JSON-LD Schema + Answer Registry + Certificate
@@ -291,14 +286,14 @@ const ScanResults = ({ result, subscribed, unlocked, onSubscribe, onUnlock, onMa
             )}
 
             {!subscribed && (
-              <div className="gold-border-subtle p-8 shadow-card max-w-lg mx-auto">
-                <h4 className="font-heading text-xl font-bold text-foreground mb-2">Provenance Monitoring</h4>
+              <div className="cm-border p-8 shadow-card max-w-lg mx-auto">
+                <h4 className="font-heading text-xl font-bold text-foreground mb-2">Verification Monitoring</h4>
                 <p className="font-body text-sm text-muted-foreground mb-4">
-                  Continuous schema validity tracking and AI search visibility monitoring. Get alerted when your provenance changes.
+                  Continuous schema validity tracking and AI search visibility monitoring. Get alerted when your verification status changes.
                 </p>
                 <button
                   onClick={onSubscribe}
-                  className="gold-border px-8 py-3.5 font-body text-xs tracking-[0.2em] uppercase text-foreground transition-all duration-300 hover:bg-parchment-dark"
+                  className="border border-border px-8 py-3.5 font-body text-xs tracking-[0.2em] uppercase text-foreground transition-all duration-300 hover:bg-muted"
                 >
                   Subscribe — $49/month
                 </button>
@@ -306,14 +301,14 @@ const ScanResults = ({ result, subscribed, unlocked, onSubscribe, onUnlock, onMa
             )}
 
             {subscribed && (
-              <div className="gold-border-subtle p-8 shadow-card max-w-lg mx-auto">
+              <div className="cm-border p-8 shadow-card max-w-lg mx-auto">
                 <h4 className="font-heading text-xl font-bold text-foreground mb-2">Subscription Active</h4>
                 <p className="font-body text-sm text-muted-foreground mb-4">
-                  You have unlimited access to all scan results and provenance monitoring.
+                  You have unlimited access to all scan results and verification monitoring.
                 </p>
                 <button
                   onClick={onManageBilling}
-                  className="gold-border px-8 py-3.5 font-body text-xs tracking-[0.2em] uppercase text-foreground transition-all duration-300 hover:bg-parchment-dark"
+                  className="border border-border px-8 py-3.5 font-body text-xs tracking-[0.2em] uppercase text-foreground transition-all duration-300 hover:bg-muted"
                 >
                   Manage Subscription
                 </button>

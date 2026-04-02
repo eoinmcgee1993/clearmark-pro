@@ -99,12 +99,12 @@ const Account = () => {
               Account Settings
             </span>
             <h1 className="text-4xl md:text-5xl font-heading font-bold text-foreground">
-              Your <span className="text-gold italic">Account</span>
+              Your <span className="text-primary italic">Account</span>
             </h1>
           </div>
 
           {/* Profile Card */}
-          <div className="gold-border-subtle p-8 shadow-card mb-6 animate-fade-in">
+          <div className="cm-border p-8 shadow-card mb-6 animate-fade-in">
             <h2 className="font-heading text-xl font-bold text-foreground mb-6">Profile</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 font-body text-sm">
               <div>
@@ -127,16 +127,16 @@ const Account = () => {
           </div>
 
           {/* Subscription Card */}
-          <div className="gold-border-subtle p-8 shadow-card mb-6 animate-fade-in" style={{ animationDelay: "0.1s" }}>
+          <div className="cm-border p-8 shadow-card mb-6 animate-fade-in" style={{ animationDelay: "0.1s" }}>
             <h2 className="font-heading text-xl font-bold text-foreground mb-6">Subscription</h2>
             {subscription?.subscribed ? (
               <div className="space-y-6">
                 <div className="flex items-center gap-3">
-                  <span className="inline-block bg-green-500/10 text-green-600 font-body text-[9px] tracking-[0.15em] uppercase px-3 py-1">
+                  <span className="inline-block bg-verified-green/10 text-verified-green font-body text-[9px] tracking-[0.15em] uppercase px-3 py-1">
                     Active
                   </span>
                   <span className="font-body text-sm text-foreground font-medium">
-                    Provenance Monitoring — $49/month
+                    Verification Monitoring — $49/month
                   </span>
                 </div>
                 {subscription.subscription_end && (
@@ -153,7 +153,7 @@ const Account = () => {
                 )}
                 <button
                   onClick={handleManageBilling}
-                  className="gold-border px-8 py-3.5 font-body text-xs tracking-[0.2em] uppercase text-foreground transition-all duration-300 hover:bg-parchment-dark"
+                  className="border border-border px-8 py-3.5 font-body text-xs tracking-[0.2em] uppercase text-foreground transition-all duration-300 hover:bg-muted"
                 >
                   Manage Subscription
                 </button>
@@ -166,7 +166,7 @@ const Account = () => {
                   </span>
                 </div>
                 <p className="font-body text-sm text-muted-foreground">
-                  Subscribe to Provenance Monitoring for unlimited scans and continuous schema tracking.
+                  Subscribe to Verification Monitoring for unlimited scans and continuous schema tracking.
                 </p>
                 <button
                   onClick={async () => {
@@ -187,7 +187,7 @@ const Account = () => {
           </div>
 
           {/* Usage Stats Card */}
-          <div className="gold-border-subtle p-8 shadow-card mb-6 animate-fade-in" style={{ animationDelay: "0.2s" }}>
+          <div className="cm-border p-8 shadow-card mb-6 animate-fade-in" style={{ animationDelay: "0.2s" }}>
             <h2 className="font-heading text-xl font-bold text-foreground mb-6">Usage</h2>
             <div className="grid grid-cols-2 gap-6">
               <div className="text-center">
@@ -207,7 +207,7 @@ const Account = () => {
 
           {/* Recent Scans */}
           {scans.length > 0 && (
-            <div className="gold-border-subtle p-8 shadow-card animate-fade-in" style={{ animationDelay: "0.3s" }}>
+            <div className="cm-border p-8 shadow-card animate-fade-in" style={{ animationDelay: "0.3s" }}>
               <h2 className="font-heading text-xl font-bold text-foreground mb-6">Recent Scans</h2>
               <div className="space-y-3">
                 {scans.map((scan) => (
@@ -222,15 +222,15 @@ const Account = () => {
                     </div>
                     <div className="flex items-center gap-4 ml-4">
                       <span className={`font-heading text-lg font-bold ${
-                        scan.score >= 80 ? "text-green-600" :
+                        scan.score >= 80 ? "text-verified-green" :
                         scan.score >= 50 ? "text-yellow-600" :
-                        "text-gold"
+                        "text-primary"
                       }`}>
                         {scan.score}
                       </span>
                       <span className={`font-body text-[9px] tracking-[0.1em] uppercase px-2 py-0.5 ${
                         scan.paid
-                          ? "bg-green-500/10 text-green-600"
+                          ? "bg-verified-green/10 text-verified-green"
                           : "bg-muted text-muted-foreground"
                       }`}>
                         {scan.paid ? "Unlocked" : "Locked"}
@@ -241,7 +241,7 @@ const Account = () => {
               </div>
               <button
                 onClick={() => navigate("/history")}
-                className="mt-6 font-body text-xs tracking-[0.2em] uppercase text-gold hover:text-foreground transition-colors"
+                className="mt-6 font-body text-xs tracking-[0.2em] uppercase text-primary hover:text-foreground transition-colors"
               >
                 View All History →
               </button>

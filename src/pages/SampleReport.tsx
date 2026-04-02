@@ -13,15 +13,15 @@ const sampleFindings = [
     finding:
       "Global Answer Engines (Perplexity, ChatGPT, Gemini) are currently bypassing this domain in favor of secondary, unverified directories.",
     risk:
-      'Clinical mastery is being narrated by third-party algorithms rather than an authoritative voice. This leads to "Hallucinated" credentials and diluted prestige.',
+      'Expertise is being narrated by third-party algorithms rather than an authoritative voice. This leads to hallucinated credentials and diluted authority.',
   },
   {
     id: "II",
     label: "Structural Fragmentation",
     finding:
-      "The website lacks a Sovereign Metadata Layer (JSON-LD). MedicalBusiness detected but missing medicalSpecialty and hasCredential properties.",
+      "The website lacks a Verified Metadata Layer (JSON-LD). MedicalBusiness detected but missing medicalSpecialty and hasCredential properties.",
     risk:
-      'Without a hardcoded architectural blueprint, AI crawlers see the site as a collection of "Ranked Links" rather than a Canonical Source of Truth.',
+      'Without a structured schema layer, AI crawlers see the site as a collection of links rather than a verified source of truth.',
   },
   {
     id: "III",
@@ -45,7 +45,7 @@ const sampleFindings = [
     finding:
       "No canonical URL declared. Duplicate content signals may fragment authority across multiple URLs.",
     risk:
-      "Search and answer engines split ranking signals across variants, weakening the Provenance Index by up to 40%.",
+      "Search and answer engines split ranking signals across variants, weakening the AEP Score by up to 40%.",
   },
 ];
 
@@ -58,20 +58,20 @@ const SampleReport = () => {
   return (
     <>
       <Helmet>
-        <title>Sample Diagnostic Report — Folio Renaissance</title>
+        <title>Sample Verification Report — Clearmark</title>
         <meta
           name="description"
-          content="Preview a full Provenance Diagnostic Report. See the exact findings, risk analysis, and restoration protocol included in every $9 audit."
+          content="Preview a full Verification Report. See the exact findings, risk analysis, and resolution protocol included in every $9 audit."
         />
         <link rel="canonical" href="https://folio-renaissance-canvas.lovable.app/sample-report" />
         <script type="application/ld+json">
           {JSON.stringify({
             "@context": "https://schema.org",
             "@type": "WebPage",
-            name: "Sample Diagnostic Report",
+            name: "Sample Verification Report",
             description:
-              "Example Provenance Index diagnostic report showing AI visibility findings and risk analysis.",
-            isPartOf: { "@type": "WebSite", name: "Folio Renaissance" },
+              "Example AEP Score verification report showing AI visibility findings and risk analysis.",
+            isPartOf: { "@type": "WebSite", name: "Clearmark" },
           })}
         </script>
       </Helmet>
@@ -108,17 +108,17 @@ const SampleReport = () => {
               {/* Report Header */}
               <div className="text-center mb-4 animate-fade-in">
                 <span className="inline-block font-body text-[9px] tracking-[0.5em] uppercase text-muted-foreground mb-6 border border-border px-4 py-2">
-                  Provenance Diagnostic Record #FR-SAMPLE
+                  Verification Report #CM-SAMPLE
                 </span>
               </div>
 
-              <div className="gold-border-subtle p-4 mb-12 animate-fade-in">
+              <div className="cm-border p-4 mb-12 animate-fade-in">
                 <div className="flex items-center justify-between font-body text-[10px] tracking-[0.2em] uppercase">
                   <span className="text-destructive font-semibold">
-                    ● Critical Identity Divergence Detected
+                    ● Verification Gap Detected
                   </span>
                   <span className="text-muted-foreground">
-                    Current Index: {sampleScore}/100
+                    Current AEP Score: {sampleScore}/100
                   </span>
                 </div>
               </div>
@@ -130,7 +130,7 @@ const SampleReport = () => {
                     <circle cx="60" cy="60" r="54" fill="none" className="stroke-border" strokeWidth="3" />
                     <circle
                       cx="60" cy="60" r="54" fill="none"
-                      className="stroke-orange-500" strokeWidth="4"
+                      className="stroke-primary" strokeWidth="4"
                       strokeLinecap="round"
                       strokeDasharray={circumference}
                       strokeDashoffset={offset}
@@ -142,11 +142,11 @@ const SampleReport = () => {
                     <span className="font-body text-[9px] tracking-[0.2em] uppercase text-muted-foreground">of 100</span>
                   </div>
                 </div>
-                <span className="font-body text-[10px] tracking-[0.3em] uppercase text-orange-500 mb-1">
-                  Provenance Index
+                <span className="font-body text-[10px] tracking-[0.3em] uppercase text-primary mb-1">
+                  AEP Score
                 </span>
                 <h1 className="font-heading text-2xl font-bold text-foreground">
-                  The Anatomy of Divergence
+                  Verification Report
                 </h1>
                 <p className="font-body text-xs text-muted-foreground mt-2">{sampleUrl}</p>
               </div>
@@ -156,11 +156,11 @@ const SampleReport = () => {
                 {sampleFindings.map((f, i) => (
                   <div
                     key={f.id}
-                    className="gold-border-subtle p-8 md:p-10 shadow-soft animate-fade-in"
+                    className="cm-border p-8 md:p-10 shadow-soft animate-fade-in"
                     style={{ animationDelay: `${0.15 * (i + 1)}s` }}
                   >
                     <div className="flex items-start gap-6">
-                      <span className="font-heading text-3xl font-bold text-gold/60 shrink-0 leading-none mt-1">
+                      <span className="font-heading text-3xl font-bold text-primary/40 shrink-0 leading-none mt-1">
                         {f.id}
                       </span>
                       <div className="flex-1">
@@ -191,44 +191,44 @@ const SampleReport = () => {
                 ))}
               </div>
 
-              {/* Restoration Protocol — CTA */}
+              {/* CTA */}
               <div className="animate-fade-in" style={{ animationDelay: "0.6s" }}>
                 <div className="text-center mb-10">
-                  <span className="inline-block font-body text-[10px] tracking-[0.5em] uppercase text-gold mb-4">
-                    Restoration Protocol
+                  <span className="inline-block font-body text-[10px] tracking-[0.5em] uppercase text-primary mb-4">
+                    Resolution Protocol
                   </span>
                   <h2 className="font-heading text-3xl md:text-4xl font-bold text-foreground mb-6">
-                    The Path to <span className="text-gold italic">Permanence</span>
+                    The Path to <span className="text-primary italic">Full Verification</span>
                   </h2>
                   <p className="font-body text-sm text-muted-foreground max-w-lg mx-auto leading-relaxed mb-2">
                     This sample shows what a real diagnostic reveals about any domain.
                   </p>
                   <p className="font-body text-sm text-muted-foreground max-w-lg mx-auto leading-relaxed">
-                    Ready to see <span className="text-foreground font-medium">your own</span> Anatomy of Divergence?
+                    Ready to see <span className="text-foreground font-medium">your own</span> Verification Report?
                   </p>
                 </div>
 
-                <div className="gold-border-subtle p-10 md:p-14 shadow-card bg-card">
+                <div className="cm-border p-10 md:p-14 shadow-card bg-card">
                   <div className="text-center mb-8">
-                    <span className="font-body text-[9px] tracking-[0.4em] uppercase text-gold block mb-2">
+                    <span className="font-body text-[9px] tracking-[0.4em] uppercase text-primary block mb-2">
                       Start Here
                     </span>
                     <h3 className="font-heading text-2xl font-bold text-foreground mb-1">
                       Scan Your Domain
                     </h3>
                     <p className="font-body text-xs text-muted-foreground mt-2 max-w-sm mx-auto">
-                      Get your free Provenance Index score instantly. Unlock the full diagnostic for $9.
+                      Get your free AEP Score instantly. Unlock the full verification report for $9.
                     </p>
                   </div>
 
                   <div className="space-y-5 mb-10 max-w-md mx-auto">
                     {[
-                      { title: "Free Score", desc: "See your Provenance Index in seconds — no login required." },
-                      { title: "$9 Diagnostic", desc: "Unlock the full Anatomy of Divergence with personalized risk analysis." },
-                      { title: "$299 Master Folio", desc: "Seal your credentials permanently into the AI discovery layer." },
+                      { title: "Free Score", desc: "See your AEP Score in seconds — no login required." },
+                      { title: "$9 Diagnostic", desc: "Unlock the full Verification Report with personalized risk analysis." },
+                      { title: "$299 Full Verification", desc: "Verify your credentials permanently into the AI discovery layer." },
                     ].map((item) => (
                       <div key={item.title} className="flex items-start gap-3">
-                        <span className="text-gold mt-1 shrink-0 text-lg">✓</span>
+                        <span className="text-verified-green mt-1 shrink-0 text-lg">✓</span>
                         <div>
                           <span className="font-heading text-sm font-bold text-foreground block">{item.title}</span>
                           <span className="font-body text-xs text-muted-foreground font-light">{item.desc}</span>

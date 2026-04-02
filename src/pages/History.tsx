@@ -44,14 +44,14 @@ const History = () => {
   };
 
   const scoreColor = (score: number) =>
-    score >= 80 ? "text-green-600" :
+    score >= 80 ? "text-verified-green" :
     score >= 50 ? "text-yellow-600" :
     "text-destructive";
 
   const scoreLabel = (score: number) =>
     score >= 80 ? "Verified" :
     score >= 50 ? "Partial" :
-    "Divergent";
+    "Gap Detected";
 
   return (
     <div className="min-h-screen bg-background">
@@ -60,13 +60,13 @@ const History = () => {
         <div className="container mx-auto max-w-4xl">
           <div className="text-center mb-12 animate-fade-in">
             <span className="inline-block font-body text-[10px] tracking-[0.4em] uppercase text-muted-foreground mb-4">
-              Provenance Archive
+              Verification Archive
             </span>
             <h1 className="text-4xl md:text-5xl font-heading font-bold text-foreground mb-4">
-              Scan <span className="text-gold italic">History</span>
+              Scan <span className="text-primary italic">History</span>
             </h1>
             <p className="font-body text-sm text-muted-foreground max-w-lg mx-auto">
-              Review your past provenance audits and track identity alignment over time.
+              Review your past verification audits and track AEP Score alignment over time.
             </p>
           </div>
 
@@ -77,10 +77,10 @@ const History = () => {
               </span>
             </div>
           ) : scans.length === 0 ? (
-            <div className="gold-border-subtle p-12 shadow-card text-center">
+            <div className="cm-border p-12 shadow-card text-center">
               <h3 className="font-heading text-xl font-bold text-foreground mb-3">No Scans Yet</h3>
               <p className="font-body text-sm text-muted-foreground mb-6">
-                Run your first provenance audit to begin building your archive.
+                Run your first verification audit to begin building your archive.
               </p>
               <button
                 onClick={() => navigate("/scan")}
@@ -100,16 +100,16 @@ const History = () => {
                   <button
                     key={scan.id}
                     onClick={() => navigate(`/scan?url=${encodeURIComponent(scan.url)}`)}
-                    className="w-full gold-border-subtle p-6 md:p-8 shadow-soft animate-fade-in flex items-center gap-6 text-left transition-all duration-300 hover:shadow-card hover:border-gold/40"
+                    className="w-full cm-border p-6 md:p-8 shadow-soft animate-fade-in flex items-center gap-6 text-left transition-all duration-300 hover:shadow-card hover:border-primary/40"
                     style={{ animationDelay: `${0.05 * i}s` }}
                   >
                     {/* Score circle */}
                     <div className="relative w-16 h-16 shrink-0">
                       <svg className="w-full h-full -rotate-90" viewBox="0 0 120 120">
-                        <circle cx="60" cy="60" r="54" fill="none" className="stroke-parchment-dark" strokeWidth="6" />
+                        <circle cx="60" cy="60" r="54" fill="none" className="stroke-muted" strokeWidth="6" />
                         <circle
                           cx="60" cy="60" r="54" fill="none"
-                          className="stroke-gold"
+                          className="stroke-primary"
                           strokeWidth="6"
                           strokeLinecap="round"
                           strokeDasharray={2 * Math.PI * 54}
@@ -137,7 +137,7 @@ const History = () => {
                           </span>
                         )}
                         {warningCount > 0 && (
-                          <span className="font-body text-[9px] tracking-[0.1em] uppercase text-gold">
+                          <span className="font-body text-[9px] tracking-[0.1em] uppercase text-primary">
                             {warningCount} warning{warningCount !== 1 ? "s" : ""}
                           </span>
                         )}
