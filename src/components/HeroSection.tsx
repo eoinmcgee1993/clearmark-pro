@@ -56,6 +56,8 @@ const HeroSection = ({ onSelectIndustry }: HeroSectionProps) => {
           <p className="font-body text-base md:text-lg text-muted-foreground leading-relaxed max-w-lg mx-auto mb-12">
             Verify your Answer Engine Presence. See how AI cites your brand — and where it doesn't.
           </p>
+          {/* Editorial separator */}
+          <div className="border-t border-border max-w-xs mx-auto mb-10" />
 
           {/* URL Input — Radar Scan Style */}
           <form onSubmit={handleScan} className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-6">
