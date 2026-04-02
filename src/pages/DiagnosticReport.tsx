@@ -333,14 +333,14 @@ const DiagnosticReport = () => {
             {/* Score Gauge */}
             <div className="flex flex-col items-center mb-16 animate-fade-in">
               <div className="relative w-44 h-44 mb-6">
-                <svg className="w-full h-full -rotate-90" viewBox="0 0 120 120">
+                <svg className="w-full h-full -rotate-90" viewBox="0 0 120 120" style={{ filter: "drop-shadow(0 0 12px hsl(185 100% 55% / 0.4))" }}>
                   <circle
                     cx="60" cy="60" r="54" fill="none"
                     className="stroke-cc-border" strokeWidth="3"
                   />
                   <circle
                     cx="60" cy="60" r="54" fill="none"
-                    className="stroke-primary" strokeWidth="4"
+                    className="stroke-cc-cyan" strokeWidth="4"
                     strokeLinecap="round"
                     strokeDasharray={circumference}
                     strokeDashoffset={offset}
