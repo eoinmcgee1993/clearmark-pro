@@ -63,7 +63,7 @@ const SampleReport = () => {
           name="description"
           content="Preview a full Verification Report. See the exact findings, risk analysis, and resolution protocol included in every $9 audit."
         />
-        <link rel="canonical" href="https://folio-renaissance-canvas.lovable.app/sample-report" />
+        <link rel="canonical" href="https://clearmarkio.lovable.app/sample-report" />
         <script type="application/ld+json">
           {JSON.stringify({
             "@context": "https://schema.org",
@@ -77,12 +77,12 @@ const SampleReport = () => {
       </Helmet>
 
       <div className="min-h-screen bg-background relative">
-        {/* Blueprint grid overlay */}
+        {/* Grid overlay */}
         <div
           className="pointer-events-none fixed inset-0 z-0"
           style={{
             backgroundImage:
-              "linear-gradient(hsl(var(--border) / 0.25) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--border) / 0.25) 1px, transparent 1px)",
+              "linear-gradient(hsl(var(--cc-border) / 0.12) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--cc-border) / 0.12) 1px, transparent 1px)",
             backgroundSize: "60px 60px",
           }}
         />
@@ -93,12 +93,12 @@ const SampleReport = () => {
           <section className="pt-32 pb-24 px-8">
             <div className="container mx-auto max-w-3xl">
               {/* Sample Banner */}
-              <div className="bg-primary/5 border border-primary/20 px-6 py-3 mb-10 text-center animate-fade-in">
+              <div className="glass-card-dark border-cc-cyan/20 px-6 py-3 mb-10 text-center animate-fade-in rounded-lg">
                 <p className="font-body text-sm text-foreground">
                   This is a <strong>sample report</strong> using demo data.{" "}
                   <button
                     onClick={() => navigate("/")}
-                    className="text-primary underline underline-offset-2 hover:text-primary/80 transition-colors"
+                    className="text-cc-cyan underline underline-offset-2 hover:text-cc-cyan/80 transition-colors"
                   >
                     Scan your own site →
                   </button>
@@ -107,12 +107,12 @@ const SampleReport = () => {
 
               {/* Report Header */}
               <div className="text-center mb-4 animate-fade-in">
-                <span className="inline-block font-body text-[9px] tracking-[0.5em] uppercase text-muted-foreground mb-6 border border-border px-4 py-2">
+                <span className="inline-block font-body text-[9px] tracking-[0.5em] uppercase text-muted-foreground mb-6 border border-border px-4 py-2 rounded">
                   Verification Report #CM-SAMPLE
                 </span>
               </div>
 
-              <div className="cm-border p-4 mb-12 animate-fade-in">
+              <div className="glass-card-dark p-4 mb-12 animate-fade-in rounded-lg">
                 <div className="flex items-center justify-between font-body text-[10px] tracking-[0.2em] uppercase">
                   <span className="text-destructive font-semibold">
                     ● Verification Gap Detected
@@ -126,11 +126,11 @@ const SampleReport = () => {
               {/* Score Gauge */}
               <div className="flex flex-col items-center mb-16 animate-fade-in">
                 <div className="relative w-44 h-44 mb-6">
-                  <svg className="w-full h-full -rotate-90" viewBox="0 0 120 120">
+                  <svg className="w-full h-full -rotate-90" viewBox="0 0 120 120" style={{ filter: "drop-shadow(0 0 12px hsl(185 100% 55% / 0.4))" }}>
                     <circle cx="60" cy="60" r="54" fill="none" className="stroke-border" strokeWidth="3" />
                     <circle
                       cx="60" cy="60" r="54" fill="none"
-                      className="stroke-primary" strokeWidth="4"
+                      className="stroke-cc-cyan" strokeWidth="4"
                       strokeLinecap="round"
                       strokeDasharray={circumference}
                       strokeDashoffset={offset}
@@ -138,11 +138,11 @@ const SampleReport = () => {
                     />
                   </svg>
                   <div className="absolute inset-0 flex flex-col items-center justify-center">
-                    <span className="font-heading text-4xl font-bold text-foreground">{sampleScore}</span>
+                    <span className="font-heading text-4xl font-bold text-cc-cyan">{sampleScore}</span>
                     <span className="font-body text-[9px] tracking-[0.2em] uppercase text-muted-foreground">of 100</span>
                   </div>
                 </div>
-                <span className="font-body text-[10px] tracking-[0.3em] uppercase text-primary mb-1">
+                <span className="font-body text-[10px] tracking-[0.3em] uppercase text-cc-cyan mb-1">
                   AEP Score
                 </span>
                 <h1 className="font-heading text-2xl font-bold text-foreground">
@@ -156,11 +156,13 @@ const SampleReport = () => {
                 {sampleFindings.map((f, i) => (
                   <div
                     key={f.id}
-                    className="cm-border p-8 md:p-10 shadow-soft animate-fade-in"
+                    className={`glass-card-dark p-8 md:p-10 animate-fade-in rounded-lg ${
+                      i === 0 ? "border-l-2 border-l-destructive" : "border-l-2 border-l-primary/40"
+                    }`}
                     style={{ animationDelay: `${0.15 * (i + 1)}s` }}
                   >
                     <div className="flex items-start gap-6">
-                      <span className="font-heading text-3xl font-bold text-primary/40 shrink-0 leading-none mt-1">
+                      <span className="font-heading text-3xl font-bold text-cc-cyan/40 shrink-0 leading-none mt-1">
                         {f.id}
                       </span>
                       <div className="flex-1">
@@ -194,11 +196,11 @@ const SampleReport = () => {
               {/* CTA */}
               <div className="animate-fade-in" style={{ animationDelay: "0.6s" }}>
                 <div className="text-center mb-10">
-                  <span className="inline-block font-body text-[10px] tracking-[0.5em] uppercase text-primary mb-4">
+                  <span className="inline-block font-body text-[10px] tracking-[0.5em] uppercase text-cc-cyan mb-4">
                     Resolution Protocol
                   </span>
                   <h2 className="font-heading text-3xl md:text-4xl font-bold text-foreground mb-6">
-                    The Path to <span className="text-primary italic">Full Verification</span>
+                    The Path to <span className="text-cc-cyan italic">Full Verification</span>
                   </h2>
                   <p className="font-body text-sm text-muted-foreground max-w-lg mx-auto leading-relaxed mb-2">
                     This sample shows what a real diagnostic reveals about any domain.
@@ -208,9 +210,9 @@ const SampleReport = () => {
                   </p>
                 </div>
 
-                <div className="cm-border p-10 md:p-14 shadow-card bg-card">
+                <div className="glass-card-dark p-10 md:p-14 rounded-lg" style={{ boxShadow: "0 0 40px -10px hsl(185 100% 55% / 0.1)" }}>
                   <div className="text-center mb-8">
-                    <span className="font-body text-[9px] tracking-[0.4em] uppercase text-primary block mb-2">
+                    <span className="font-body text-[9px] tracking-[0.4em] uppercase text-cc-cyan block mb-2">
                       Start Here
                     </span>
                     <h3 className="font-heading text-2xl font-bold text-foreground mb-1">
@@ -228,7 +230,7 @@ const SampleReport = () => {
                       { title: "$299 Full Verification", desc: "Verify your credentials permanently into the AI discovery layer." },
                     ].map((item) => (
                       <div key={item.title} className="flex items-start gap-3">
-                        <span className="text-verified-green mt-1 shrink-0 text-lg">✓</span>
+                        <span className="text-success mt-1 shrink-0 text-lg">✓</span>
                         <div>
                           <span className="font-heading text-sm font-bold text-foreground block">{item.title}</span>
                           <span className="font-body text-xs text-muted-foreground font-light">{item.desc}</span>
@@ -240,7 +242,7 @@ const SampleReport = () => {
                   <div className="text-center">
                     <button
                       onClick={() => navigate("/")}
-                      className="bg-primary text-primary-foreground px-16 py-6 font-body text-sm tracking-[0.25em] uppercase transition-all duration-300 hover:shadow-elevated active:scale-[0.98]"
+                      className="bg-primary text-primary-foreground px-16 py-6 font-body text-sm tracking-[0.25em] uppercase transition-all duration-300 hover:shadow-elevated active:scale-[0.98] rounded-md"
                     >
                       SCAN YOUR SITE FREE
                     </button>
