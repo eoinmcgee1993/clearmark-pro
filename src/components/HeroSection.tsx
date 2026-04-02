@@ -133,13 +133,13 @@ const HeroSection = ({ onSelectIndustry }: HeroSectionProps) => {
         </div>
 
         {/* Bottom Row: Code Terminal + Badge */}
-        <div className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-8 max-w-3xl mx-auto animate-fade-in" style={{ animationDelay: "0.3s" }}>
+        <div className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto animate-fade-in" style={{ animationDelay: "0.3s" }}>
           <CodeTerminal />
           <ClearmarkBadge />
         </div>
 
         {/* Stats Bar */}
-        <div className="mt-16 border border-border rounded-lg p-10 shadow-card animate-fade-in max-w-3xl mx-auto" style={{ animationDelay: "0.4s" }}>
+        <div className="mt-16 border border-border rounded-lg p-10 shadow-card animate-fade-in max-w-4xl mx-auto glass-card" style={{ animationDelay: "0.4s" }}>
           <div className="grid grid-cols-3 gap-8">
             {[
               { value: "6", label: "Industry Verticals" },

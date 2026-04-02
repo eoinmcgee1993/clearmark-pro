@@ -35,8 +35,13 @@ const ScanLoading = ({ dark }: ScanLoadingProps) => {
   const phaseIndex = Math.min(Math.floor(progress / 20), phases.length - 1);
 
   const trackStroke = dark ? "stroke-cc-border" : "stroke-secondary";
-  const textColor = dark ? "text-cc-foreground" : "text-foreground";
+  const arcStroke = dark ? "stroke-cc-cyan" : "stroke-primary";
+  const textColor = dark ? "text-cc-cyan" : "text-foreground";
   const mutedColor = dark ? "text-cc-muted" : "text-muted-foreground";
+
+  const glowStyle = dark
+    ? { filter: "drop-shadow(0 0 12px hsl(185 100% 55% / 0.4))" }
+    : {};
 
   return (
     <div className="text-center animate-fade-in py-12">
@@ -45,11 +50,11 @@ const ScanLoading = ({ dark }: ScanLoadingProps) => {
       </span>
 
       <div className="relative w-32 h-32 mx-auto mb-8">
-        <svg className="w-full h-full -rotate-90" viewBox="0 0 120 120">
+        <svg className="w-full h-full -rotate-90" viewBox="0 0 120 120" style={glowStyle}>
           <circle cx="60" cy="60" r="54" fill="none" className={trackStroke} strokeWidth="4" />
           <circle
             cx="60" cy="60" r="54" fill="none"
-            className="stroke-primary"
+            className={arcStroke}
             strokeWidth="4"
             strokeLinecap="round"
             strokeDasharray={2 * Math.PI * 54}
