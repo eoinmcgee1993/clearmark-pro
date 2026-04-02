@@ -147,7 +147,9 @@ const ScanResults = ({ result, subscribed, unlocked, onSubscribe, onUnlock, onMa
           {teaserFindings.map((finding, i) => (
             <div
               key={finding.id}
-              className={`${cardBorder} ${cardBg} p-6 md:p-8 shadow-soft flex gap-6 relative overflow-hidden rounded-lg`}
+              className={`${cardBorder} ${cardClass} p-6 md:p-8 shadow-soft flex gap-6 relative overflow-hidden rounded-lg ${
+                finding.severity === "critical" ? "border-l-2 border-l-destructive" : "border-l-2 border-l-primary/40"
+              }`}
               style={{ animationDelay: `${0.1 * (i + 1)}s` }}
             >
               <span className={`font-heading text-2xl font-bold shrink-0 ${
