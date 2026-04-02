@@ -55,10 +55,10 @@ const Auth = () => {
       <div className="w-full max-w-md animate-fade-in">
         <div className="text-center mb-10">
           <span className="font-body text-[10px] tracking-[0.4em] uppercase text-muted-foreground block mb-4">
-            Sovereign Access
+            Verification Access
           </span>
           <h1 className="text-4xl font-heading font-bold text-foreground">
-            Folio <span className="text-gold italic">Renaissance</span>
+            Clear<span className="text-primary italic">mark</span>
           </h1>
         </div>
 
