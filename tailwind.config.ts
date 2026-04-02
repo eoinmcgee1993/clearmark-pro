@@ -136,6 +136,8 @@ export default {
         "accordion-up": "accordion-up 0.2s ease-out",
         "fade-in": "fade-in 0.8s ease-out forwards",
         "radar-pulse": "radar-pulse 2s ease-in-out infinite",
+        "radar-sweep": "radar-sweep 1.5s ease-out infinite",
+        "scan-line": "scan-line 2s ease-in-out infinite",
       },
     },
   },
