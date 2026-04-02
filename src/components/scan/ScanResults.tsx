@@ -211,7 +211,7 @@ const ScanResults = ({ result, subscribed, unlocked, onSubscribe, onUnlock, onMa
       ) : (
         <>
           {/* Meta Summary */}
-          <div className={`${cardBorder} ${cardBg} p-6 md:p-8 shadow-soft mb-6 rounded-lg`}>
+          <div className={`${cardBorder} ${cardClass} p-6 md:p-8 shadow-soft mb-6 rounded-lg`}>
             <h4 className={`font-heading text-lg font-bold ${fg} mb-4`}>Page Identity</h4>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 font-body text-sm">
               <div>
