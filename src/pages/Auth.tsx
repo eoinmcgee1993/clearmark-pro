@@ -62,7 +62,7 @@ const Auth = () => {
           </h1>
         </div>
 
-        <div className="gold-border-subtle p-8 shadow-card">
+        <div className="border border-border rounded-lg p-8 shadow-card">
           <form onSubmit={handleSubmit} className="space-y-5">
             <div>
               <label className="font-body text-[10px] tracking-[0.2em] uppercase text-muted-foreground block mb-2">
