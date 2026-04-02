@@ -27,18 +27,18 @@ const Header = ({ onSignOut, showAuth }: HeaderProps) => {
   };
 
   const linkClass =
-    "font-body text-xs tracking-[0.2em] uppercase text-muted-foreground hover:text-foreground transition-colors";
+    "font-body text-xs tracking-[0.15em] uppercase text-muted-foreground hover:text-foreground transition-colors";
   const mobileLinkClass =
-    "font-body text-sm tracking-[0.2em] uppercase text-muted-foreground hover:text-foreground transition-colors py-3 border-b border-border/30";
+    "font-body text-sm tracking-[0.15em] uppercase text-muted-foreground hover:text-foreground transition-colors py-3 border-b border-border/30";
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b gold-border-subtle">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
       <div className="container mx-auto flex items-center justify-between px-4 sm:px-8 py-4 sm:py-5">
         <button
           onClick={() => navTo("/")}
-          className="font-heading text-lg sm:text-xl tracking-[0.25em] font-bold text-foreground hover:text-gold transition-colors"
+          className="font-heading text-lg sm:text-xl tracking-[0.15em] font-bold text-foreground hover:text-primary transition-colors"
         >
-          FOLIO RENAISSANCE
+          CLEARMARK
         </button>
 
         {/* Desktop nav */}
@@ -50,7 +50,7 @@ const Header = ({ onSignOut, showAuth }: HeaderProps) => {
               <button onClick={() => navTo("/account")} className={linkClass}>Account</button>
               <button
                 onClick={() => { setMobileOpen(false); onSignOut(); }}
-                className="gold-border px-6 py-2.5 font-body text-xs tracking-[0.2em] uppercase text-gold transition-all duration-300 hover:bg-primary hover:text-primary-foreground hover:shadow-soft"
+                className="border border-primary px-6 py-2.5 font-body text-xs tracking-[0.15em] uppercase text-primary transition-all duration-300 hover:bg-primary hover:text-primary-foreground hover:shadow-soft rounded-md"
               >
                 Sign Out
               </button>
@@ -62,9 +62,9 @@ const Header = ({ onSignOut, showAuth }: HeaderProps) => {
               <button onClick={scrollToPricing} className={linkClass}>Pricing</button>
               <button
                 onClick={() => navTo("/auth")}
-                className="gold-border px-6 py-2.5 font-body text-xs tracking-[0.2em] uppercase text-gold transition-all duration-300 hover:bg-primary hover:text-primary-foreground hover:shadow-soft"
+                className="bg-primary text-primary-foreground px-6 py-2.5 font-body text-xs tracking-[0.15em] uppercase transition-all duration-300 hover:shadow-elevated rounded-md"
               >
-                Begin Audit
+                Verify Now
               </button>
             </>
           )}
@@ -90,7 +90,7 @@ const Header = ({ onSignOut, showAuth }: HeaderProps) => {
               <button onClick={() => navTo("/account")} className={mobileLinkClass}>Account</button>
               <button
                 onClick={() => { setMobileOpen(false); onSignOut(); }}
-                className="mt-4 gold-border px-6 py-3 font-body text-xs tracking-[0.2em] uppercase text-gold transition-all duration-300 hover:bg-primary hover:text-primary-foreground"
+                className="mt-4 border border-primary px-6 py-3 font-body text-xs tracking-[0.15em] uppercase text-primary transition-all duration-300 hover:bg-primary hover:text-primary-foreground rounded-md"
               >
                 Sign Out
               </button>
@@ -102,9 +102,9 @@ const Header = ({ onSignOut, showAuth }: HeaderProps) => {
               <button onClick={scrollToPricing} className={mobileLinkClass}>Pricing</button>
               <button
                 onClick={() => navTo("/auth")}
-                className="mt-4 gold-border px-6 py-3 font-body text-xs tracking-[0.2em] uppercase text-gold transition-all duration-300 hover:bg-primary hover:text-primary-foreground"
+                className="mt-4 bg-primary text-primary-foreground px-6 py-3 font-body text-xs tracking-[0.15em] uppercase transition-all duration-300 hover:shadow-elevated rounded-md"
               >
-                Begin Audit
+                Verify Now
               </button>
             </>
           )}
