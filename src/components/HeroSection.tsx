@@ -42,7 +42,7 @@ const HeroSection = ({ onSelectIndustry }: HeroSectionProps) => {
     <section id="scanner" className="min-h-screen flex items-center pt-24 pb-16 px-8">
       <div className="container mx-auto">
         {/* Centered Hero */}
-        <div className="max-w-3xl mx-auto text-center animate-fade-in">
+        <div className="max-w-4xl mx-auto text-center animate-fade-in">
           <span className="inline-block font-body text-[10px] tracking-[0.4em] uppercase text-muted-foreground mb-6">
             Generative Engine Verification Standard
           </span>
