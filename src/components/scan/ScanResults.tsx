@@ -171,7 +171,7 @@ const ScanResults = ({ result, subscribed, unlocked, onSubscribe, onUnlock, onMa
 
           {/* Unlock CTA */}
           <div className="text-center py-8">
-            <div className={`${cardBorder} ${cardBg} p-10 md:p-14 shadow-card max-w-lg mx-auto rounded-lg`}>
+            <div className={`${cardBorder} ${cardClass} p-10 md:p-14 shadow-card max-w-lg mx-auto rounded-lg`}>
               <CountdownTimer dark={dark} />
               <span className={`inline-block font-body text-[10px] tracking-[0.4em] uppercase ${muted} mb-4`}>
                 Full Report Locked
