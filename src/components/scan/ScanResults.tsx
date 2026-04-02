@@ -79,8 +79,8 @@ const ScanResults = ({ result, subscribed, unlocked, onSubscribe, onUnlock, onMa
 
   const fg = dark ? "text-cc-foreground" : "text-foreground";
   const muted = dark ? "text-cc-muted" : "text-muted-foreground";
-  const cardBorder = dark ? "border border-cc-border" : "cm-border";
-  const cardBg = dark ? "bg-cc-surface" : "";
+  const cardBorder = dark ? "" : "cm-border";
+  const cardClass = dark ? "glass-card-dark" : "";
   const surfaceBg = dark ? "bg-cc-surface/50" : "";
 
   const handleSealFolio = async () => {
