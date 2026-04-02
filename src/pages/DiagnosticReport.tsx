@@ -319,7 +319,7 @@ const DiagnosticReport = () => {
               </div>
             </div>
 
-            <div className="border border-cc-border bg-cc-surface p-4 mb-12 animate-fade-in rounded-lg">
+            <div className="glass-card-dark p-4 mb-12 animate-fade-in rounded-lg">
               <div className="flex items-center justify-between font-body text-[10px] tracking-[0.2em] uppercase">
                 <span className="text-destructive font-semibold">
                   ● Verification Gap Detected
