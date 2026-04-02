@@ -370,7 +370,7 @@ const DiagnosticReport = () => {
               {displayFindings.map((f, i) => (
                 <div
                   key={f.id}
-                  className="border border-cc-border bg-cc-surface p-8 md:p-10 shadow-soft animate-fade-in rounded-lg"
+                  className="glass-card-dark p-8 md:p-10 shadow-soft animate-fade-in rounded-lg border-l-2 border-l-destructive"
                   style={{ animationDelay: `${0.15 * (i + 1)}s` }}
                 >
                   <div className="flex items-start gap-6">
