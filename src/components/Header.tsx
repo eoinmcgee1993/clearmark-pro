@@ -1,10 +1,12 @@
 import { useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
+import ClearmarkLogo from "./ClearmarkLogo";
 
 interface HeaderProps {
   onSignOut?: () => void;
   showAuth?: boolean;
+  dark?: boolean;
 }
 
 const Header = ({ onSignOut, showAuth }: HeaderProps) => {
