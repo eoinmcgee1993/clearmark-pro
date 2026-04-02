@@ -113,7 +113,7 @@ const Auth = () => {
 
           <button
             onClick={handleGoogleLogin}
-            className="w-full gold-border px-6 py-3.5 font-body text-xs tracking-[0.15em] uppercase text-foreground transition-all duration-300 hover:bg-parchment-dark flex items-center justify-center gap-3"
+            className="w-full border border-border px-6 py-3.5 font-body text-xs tracking-[0.15em] uppercase text-foreground transition-all duration-300 hover:bg-secondary flex items-center justify-center gap-3 rounded-md"
           >
             <svg className="w-4 h-4" viewBox="0 0 24 24">
               <path fill="currentColor" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/>
