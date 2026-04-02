@@ -16,6 +16,7 @@ export default {
       fontFamily: {
         heading: ['Fraunces', 'Georgia', 'serif'],
         body: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+        mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
       },
       colors: {
         border: "hsl(var(--border))",
