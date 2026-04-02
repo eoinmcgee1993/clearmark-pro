@@ -16,6 +16,7 @@ export default {
       fontFamily: {
         heading: ['Fraunces', 'Georgia', 'serif'],
         body: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+        mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -46,6 +47,13 @@ export default {
           border: "hsl(var(--vault-border))",
           surface: "hsl(var(--vault-surface))",
           code: "hsl(var(--vault-code))",
+        },
+        cc: {
+          DEFAULT: "hsl(var(--cc-bg))",
+          surface: "hsl(var(--cc-surface))",
+          border: "hsl(var(--cc-border))",
+          foreground: "hsl(var(--cc-foreground))",
+          muted: "hsl(var(--cc-muted))",
         },
         primary: {
           DEFAULT: "hsl(var(--primary))",

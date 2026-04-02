@@ -1,13 +1,15 @@
 import { useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
+import ClearmarkLogo from "./ClearmarkLogo";
 
 interface HeaderProps {
   onSignOut?: () => void;
   showAuth?: boolean;
+  dark?: boolean;
 }
 
-const Header = ({ onSignOut, showAuth }: HeaderProps) => {
+const Header = ({ onSignOut, showAuth, dark }: HeaderProps) => {
   const navigate = useNavigate();
   const location = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -26,18 +28,22 @@ const Header = ({ onSignOut, showAuth }: HeaderProps) => {
     navigate(path);
   };
 
-  const linkClass =
-    "font-body text-xs tracking-[0.15em] uppercase text-muted-foreground hover:text-foreground transition-colors";
-  const mobileLinkClass =
-    "font-body text-sm tracking-[0.15em] uppercase text-muted-foreground hover:text-foreground transition-colors py-3 border-b border-border/30";
+  const baseLinkColor = dark ? "text-cc-muted hover:text-cc-foreground" : "text-muted-foreground hover:text-foreground";
+  const linkClass = `font-body text-xs tracking-[0.15em] uppercase ${baseLinkColor} transition-colors`;
+  const mobileLinkClass = `font-body text-sm tracking-[0.15em] uppercase ${baseLinkColor} transition-colors py-3 border-b ${dark ? "border-cc-border/30" : "border-border/30"}`;
+
+  const headerBg = dark ? "bg-cc/90 backdrop-blur-md border-b border-cc-border" : "bg-background/80 backdrop-blur-md border-b border-border";
+  const mobileBg = dark ? "bg-cc/95 backdrop-blur-md border-t border-cc-border/30" : "bg-background/95 backdrop-blur-md border-t border-border/30";
+  const logoColor = dark ? "text-cc-foreground hover:text-primary" : "text-foreground hover:text-primary";
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
+    <header className={`fixed top-0 left-0 right-0 z-50 ${headerBg}`}>
       <div className="container mx-auto flex items-center justify-between px-4 sm:px-8 py-4 sm:py-5">
         <button
           onClick={() => navTo("/")}
-          className="font-heading text-lg sm:text-xl tracking-[0.15em] font-bold text-foreground hover:text-primary transition-colors"
+          className={`flex items-center gap-2.5 font-heading text-lg sm:text-xl tracking-[0.15em] font-bold ${logoColor} transition-colors`}
         >
+          <ClearmarkLogo className="w-7 h-7 sm:w-8 sm:h-8" />
           CLEARMARK
         </button>
 
@@ -73,7 +79,7 @@ const Header = ({ onSignOut, showAuth }: HeaderProps) => {
         {/* Mobile hamburger */}
         <button
           onClick={() => setMobileOpen(!mobileOpen)}
-          className="md:hidden text-foreground p-2"
+          className={`md:hidden ${dark ? "text-cc-foreground" : "text-foreground"} p-2`}
           aria-label="Toggle menu"
         >
           {mobileOpen ? <X size={22} /> : <Menu size={22} />}
@@ -82,7 +88,7 @@ const Header = ({ onSignOut, showAuth }: HeaderProps) => {
 
       {/* Mobile dropdown */}
       {mobileOpen && (
-        <div className="md:hidden bg-background/95 backdrop-blur-md border-t border-border/30 px-6 pb-6 pt-2 flex flex-col">
+        <div className={`md:hidden ${mobileBg} px-6 pb-6 pt-2 flex flex-col`}>
           {showAuth && onSignOut ? (
             <>
               <button onClick={() => navTo("/scan")} className={mobileLinkClass}>Scanner</button>

@@ -258,9 +258,9 @@ const DiagnosticReport = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-background flex items-center justify-center">
+      <div className="min-h-screen bg-cc flex items-center justify-center">
         <div className="text-center animate-fade-in">
-          <span className="font-body text-[10px] tracking-[0.4em] uppercase text-muted-foreground">
+          <span className="font-body text-[10px] tracking-[0.4em] uppercase text-cc-muted">
             Loading Verification Report…
           </span>
         </div>
@@ -269,35 +269,35 @@ const DiagnosticReport = () => {
   }
 
   return (
-    <div className="min-h-screen bg-background relative">
-      {/* Blueprint grid overlay */}
+    <div className="min-h-screen bg-cc relative">
+      {/* Grid overlay */}
       <div
         className="pointer-events-none fixed inset-0 z-0"
         style={{
           backgroundImage:
-            "linear-gradient(hsl(var(--border) / 0.25) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--border) / 0.25) 1px, transparent 1px)",
+            "linear-gradient(hsl(var(--cc-border) / 0.12) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--cc-border) / 0.12) 1px, transparent 1px)",
           backgroundSize: "60px 60px",
         }}
       />
 
       <div className="relative z-10">
-        <Header onSignOut={handleSignOut} showAuth />
+        <Header onSignOut={handleSignOut} showAuth dark />
 
         <section className="pt-32 pb-24 px-8">
           <div className="container mx-auto max-w-3xl">
             {/* Report Header */}
             <div className="text-center mb-4 animate-fade-in">
-              <span className="inline-block font-body text-[9px] tracking-[0.5em] uppercase text-muted-foreground mb-6 border border-border px-4 py-2">
+              <span className="inline-block font-body text-[9px] tracking-[0.5em] uppercase text-cc-muted mb-6 border border-cc-border px-4 py-2 rounded">
                 Verification Report #{scanId}
               </span>
             </div>
 
-            <div className="cm-border p-4 mb-12 animate-fade-in">
+            <div className="border border-cc-border bg-cc-surface p-4 mb-12 animate-fade-in rounded-lg">
               <div className="flex items-center justify-between font-body text-[10px] tracking-[0.2em] uppercase">
                 <span className="text-destructive font-semibold">
                   ● Verification Gap Detected
                 </span>
-                <span className="text-muted-foreground">
+                <span className="text-cc-muted">
                   Current AEP Score: {score}/100
                 </span>
               </div>
@@ -309,7 +309,7 @@ const DiagnosticReport = () => {
                 <svg className="w-full h-full -rotate-90" viewBox="0 0 120 120">
                   <circle
                     cx="60" cy="60" r="54" fill="none"
-                    className="stroke-border" strokeWidth="3"
+                    className="stroke-cc-border" strokeWidth="3"
                   />
                   <circle
                     cx="60" cy="60" r="54" fill="none"
@@ -321,8 +321,8 @@ const DiagnosticReport = () => {
                   />
                 </svg>
                 <div className="absolute inset-0 flex flex-col items-center justify-center">
-                  <span className="font-heading text-4xl font-bold text-foreground">{score}</span>
-                  <span className="font-body text-[9px] tracking-[0.2em] uppercase text-muted-foreground">
+                  <span className="font-heading text-4xl font-bold text-cc-foreground">{score}</span>
+                  <span className="font-body text-[9px] tracking-[0.2em] uppercase text-cc-muted">
                     of 100
                   </span>
                 </div>
@@ -330,10 +330,10 @@ const DiagnosticReport = () => {
               <span className="font-body text-[10px] tracking-[0.3em] uppercase text-primary mb-1">
                 AEP Score
               </span>
-              <h1 className="font-heading text-2xl font-bold text-foreground">
+              <h1 className="font-heading text-2xl font-bold text-cc-foreground">
                 Verification Report
               </h1>
-              <p className="font-body text-xs text-muted-foreground mt-2">
+              <p className="font-body text-xs text-cc-muted mt-2">
                 {scannedUrl}
               </p>
             </div>
@@ -343,7 +343,7 @@ const DiagnosticReport = () => {
               {displayFindings.map((f, i) => (
                 <div
                   key={f.id}
-                  className="cm-border p-8 md:p-10 shadow-soft animate-fade-in"
+                  className="border border-cc-border bg-cc-surface p-8 md:p-10 shadow-soft animate-fade-in rounded-lg"
                   style={{ animationDelay: `${0.15 * (i + 1)}s` }}
                 >
                   <div className="flex items-start gap-6">
@@ -351,24 +351,24 @@ const DiagnosticReport = () => {
                       {f.id}
                     </span>
                     <div className="flex-1">
-                      <h3 className="font-heading text-lg font-bold text-foreground mb-4">
+                      <h3 className="font-heading text-lg font-bold text-cc-foreground mb-4">
                         {f.label}
                       </h3>
 
                       <div className="mb-4">
-                        <span className="font-body text-[9px] tracking-[0.3em] uppercase text-muted-foreground block mb-2">
+                        <span className="font-body text-[9px] tracking-[0.3em] uppercase text-cc-muted block mb-2">
                           Finding
                         </span>
-                        <p className="font-body text-sm text-foreground leading-relaxed font-light">
+                        <p className="font-body text-sm text-cc-foreground leading-relaxed font-light">
                           {f.finding}
                         </p>
                       </div>
 
-                      <div className="border-t border-border pt-4">
+                      <div className="border-t border-cc-border pt-4">
                         <span className="font-body text-[9px] tracking-[0.3em] uppercase text-destructive block mb-2">
                           The Risk
                         </span>
-                        <p className="font-body text-sm text-muted-foreground leading-relaxed font-light italic">
+                        <p className="font-body text-sm text-cc-muted leading-relaxed font-light italic">
                           {f.risk}
                         </p>
                       </div>
@@ -378,7 +378,7 @@ const DiagnosticReport = () => {
                           <span className="font-body text-[9px] tracking-[0.3em] uppercase text-primary block mb-3">
                             Resolution Action
                           </span>
-                          <pre className="font-mono text-xs text-foreground/80 bg-[#121217] text-[#e5e7eb] border border-border p-4 overflow-x-auto whitespace-pre-wrap leading-relaxed rounded-sm">
+                          <pre className="font-mono text-xs bg-[#0a0d12] text-cc-foreground/80 border border-cc-border p-4 overflow-x-auto whitespace-pre-wrap leading-relaxed rounded-md">
                             {f.suggestedFix}
                           </pre>
                         </div>
@@ -395,24 +395,24 @@ const DiagnosticReport = () => {
                 <span className="inline-block font-body text-[10px] tracking-[0.5em] uppercase text-primary mb-4">
                   Resolution Protocol
                 </span>
-                <h2 className="font-heading text-3xl md:text-4xl font-bold text-foreground mb-6">
+                <h2 className="font-heading text-3xl md:text-4xl font-bold text-cc-foreground mb-6">
                   The Path to <span className="text-primary italic">Full Verification</span>
                 </h2>
-                <p className="font-body text-sm text-muted-foreground max-w-lg mx-auto leading-relaxed mb-2">
+                <p className="font-body text-sm text-cc-muted max-w-lg mx-auto leading-relaxed mb-2">
                   A diagnostic is the first step toward full verification.
                 </p>
-                <p className="font-body text-sm text-muted-foreground max-w-lg mx-auto leading-relaxed">
+                <p className="font-body text-sm text-cc-muted max-w-lg mx-auto leading-relaxed">
                   You can continue with unverified presence,
-                  or you can <span className="text-foreground font-medium">verify your authority</span> in the discovery layer.
+                  or you can <span className="text-cc-foreground font-medium">verify your authority</span> in the discovery layer.
                 </p>
               </div>
 
-              <div className="cm-border p-10 md:p-14 shadow-card bg-card">
+              <div className="border border-cc-border bg-cc-surface p-10 md:p-14 shadow-card rounded-lg">
                 <div className="text-center mb-8">
                   <span className="font-body text-[9px] tracking-[0.4em] uppercase text-primary block mb-2">
                     The Solution
                   </span>
-                  <h3 className="font-heading text-2xl font-bold text-foreground mb-1">
+                  <h3 className="font-heading text-2xl font-bold text-cc-foreground mb-1">
                     Full Verification Report
                   </h3>
                   <span className="font-heading text-4xl font-bold text-primary">$299</span>
@@ -434,12 +434,12 @@ const DiagnosticReport = () => {
                     },
                   ].map((item) => (
                     <div key={item.title} className="flex items-start gap-3">
-                      <span className="text-verified-green mt-1 shrink-0 text-lg">✓</span>
+                      <span className="text-success mt-1 shrink-0 text-lg">✓</span>
                       <div>
-                        <span className="font-heading text-sm font-bold text-foreground block">
+                        <span className="font-heading text-sm font-bold text-cc-foreground block">
                           {item.title}
                         </span>
-                        <span className="font-body text-xs text-muted-foreground font-light">
+                        <span className="font-body text-xs text-cc-muted font-light">
                           {item.desc}
                         </span>
                       </div>
@@ -451,11 +451,11 @@ const DiagnosticReport = () => {
                   <button
                     onClick={handleSealFolio}
                     disabled={sealLoading}
-                    className="bg-primary text-primary-foreground px-16 py-6 font-body text-sm tracking-[0.25em] uppercase transition-all duration-300 hover:shadow-elevated active:scale-[0.98] disabled:opacity-60"
+                    className="bg-primary text-primary-foreground px-16 py-6 font-body text-sm tracking-[0.25em] uppercase transition-all duration-300 hover:shadow-elevated active:scale-[0.98] disabled:opacity-60 rounded-md"
                   >
                     {sealLoading ? "Processing…" : "GET FULL VERIFICATION — $299"}
                   </button>
-                  <p className="mt-4 font-body text-[10px] text-muted-foreground tracking-wider">
+                  <p className="mt-4 font-body text-[10px] text-cc-muted tracking-wider">
                     One-time investment · No recurring retainers · Secure checkout via Stripe
                   </p>
                 </div>
