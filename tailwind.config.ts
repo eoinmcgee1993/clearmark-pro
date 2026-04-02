@@ -48,6 +48,13 @@ export default {
           surface: "hsl(var(--vault-surface))",
           code: "hsl(var(--vault-code))",
         },
+        cc: {
+          DEFAULT: "hsl(var(--cc-bg))",
+          surface: "hsl(var(--cc-surface))",
+          border: "hsl(var(--cc-border))",
+          foreground: "hsl(var(--cc-foreground))",
+          muted: "hsl(var(--cc-muted))",
+        },
         primary: {
           DEFAULT: "hsl(var(--primary))",
           foreground: "hsl(var(--primary-foreground))",

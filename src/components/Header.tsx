@@ -88,7 +88,7 @@ const Header = ({ onSignOut, showAuth, dark }: HeaderProps) => {
 
       {/* Mobile dropdown */}
       {mobileOpen && (
-        <div className="md:hidden bg-background/95 backdrop-blur-md border-t border-border/30 px-6 pb-6 pt-2 flex flex-col">
+        <div className={`md:hidden ${mobileBg} px-6 pb-6 pt-2 flex flex-col`}>
           {showAuth && onSignOut ? (
             <>
               <button onClick={() => navTo("/scan")} className={mobileLinkClass}>Scanner</button>
