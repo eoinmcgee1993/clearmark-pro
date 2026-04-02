@@ -152,7 +152,7 @@ const Scan = () => {
           <div className="relative w-20 h-20 mx-auto mb-6">
             <svg className="w-full h-full -rotate-90 animate-spin" style={{ animationDuration: "2s" }} viewBox="0 0 120 120">
               <circle cx="60" cy="60" r="54" fill="none" className="stroke-border" strokeWidth="4" />
-              <circle cx="60" cy="60" r="54" fill="none" className="stroke-gold" strokeWidth="4" strokeLinecap="round"
+              <circle cx="60" cy="60" r="54" fill="none" className="stroke-primary" strokeWidth="4" strokeLinecap="round"
                 strokeDasharray={2 * Math.PI * 54} strokeDashoffset={2 * Math.PI * 54 * 0.7} />
             </svg>
           </div>
