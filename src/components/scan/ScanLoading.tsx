@@ -8,7 +8,11 @@ const phases = [
   "Compiling verification summary…",
 ];
 
-const ScanLoading = () => {
+interface ScanLoadingProps {
+  dark?: boolean;
+}
+
+const ScanLoading = ({ dark }: ScanLoadingProps) => {
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
@@ -30,15 +34,19 @@ const ScanLoading = () => {
 
   const phaseIndex = Math.min(Math.floor(progress / 20), phases.length - 1);
 
+  const trackStroke = dark ? "stroke-cc-border" : "stroke-secondary";
+  const textColor = dark ? "text-cc-foreground" : "text-foreground";
+  const mutedColor = dark ? "text-cc-muted" : "text-muted-foreground";
+
   return (
     <div className="text-center animate-fade-in py-12">
-      <span className="inline-block font-body text-[10px] tracking-[0.4em] uppercase text-muted-foreground mb-8">
+      <span className={`inline-block font-body text-[10px] tracking-[0.4em] uppercase ${mutedColor} mb-8`}>
         Verifying Presence
       </span>
 
       <div className="relative w-32 h-32 mx-auto mb-8">
         <svg className="w-full h-full -rotate-90" viewBox="0 0 120 120">
-          <circle cx="60" cy="60" r="54" fill="none" className="stroke-secondary" strokeWidth="4" />
+          <circle cx="60" cy="60" r="54" fill="none" className={trackStroke} strokeWidth="4" />
           <circle
             cx="60" cy="60" r="54" fill="none"
             className="stroke-primary"
@@ -50,13 +58,13 @@ const ScanLoading = () => {
           />
         </svg>
         <div className="absolute inset-0 flex items-center justify-center">
-          <span className="font-heading text-2xl font-bold text-foreground">
+          <span className={`font-heading text-2xl font-bold ${textColor}`}>
             {Math.round(progress)}%
           </span>
         </div>
       </div>
 
-      <p className="font-body text-xs tracking-[0.15em] text-muted-foreground h-5 transition-opacity duration-300">
+      <p className={`font-body text-xs tracking-[0.15em] ${mutedColor} h-5 transition-opacity duration-300`}>
         {phases[phaseIndex]}
       </p>
     </div>

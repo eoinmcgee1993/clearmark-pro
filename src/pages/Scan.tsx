@@ -147,16 +147,16 @@ const Scan = () => {
 
   if (verifying) {
     return (
-      <div className="min-h-screen bg-background flex items-center justify-center">
+      <div className="min-h-screen bg-cc flex items-center justify-center">
         <div className="text-center animate-fade-in">
           <div className="relative w-20 h-20 mx-auto mb-6">
             <svg className="w-full h-full -rotate-90 animate-spin" style={{ animationDuration: "2s" }} viewBox="0 0 120 120">
-              <circle cx="60" cy="60" r="54" fill="none" className="stroke-border" strokeWidth="4" />
+              <circle cx="60" cy="60" r="54" fill="none" className="stroke-cc-border" strokeWidth="4" />
               <circle cx="60" cy="60" r="54" fill="none" className="stroke-primary" strokeWidth="4" strokeLinecap="round"
                 strokeDasharray={2 * Math.PI * 54} strokeDashoffset={2 * Math.PI * 54 * 0.7} />
             </svg>
           </div>
-          <span className="font-body text-[10px] tracking-[0.4em] uppercase text-muted-foreground">
+          <span className="font-body text-[10px] tracking-[0.4em] uppercase text-cc-muted">
             Verifying payment…
           </span>
         </div>
@@ -165,25 +165,36 @@ const Scan = () => {
   }
 
   return (
-    <div className="min-h-screen bg-background">
-      <Header onSignOut={handleSignOut} showAuth />
-      <section className="pt-32 pb-16 px-8">
+    <div className="min-h-screen bg-cc">
+      <Header onSignOut={handleSignOut} showAuth dark />
+
+      {/* Subtle grid overlay */}
+      <div
+        className="pointer-events-none fixed inset-0 z-0"
+        style={{
+          backgroundImage:
+            "linear-gradient(hsl(var(--cc-border) / 0.15) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--cc-border) / 0.15) 1px, transparent 1px)",
+          backgroundSize: "60px 60px",
+        }}
+      />
+
+      <section className="relative z-10 pt-32 pb-16 px-8">
         <div className="container mx-auto max-w-4xl">
           <div className="text-center mb-12 animate-fade-in">
-            <span className="inline-block font-body text-[10px] tracking-[0.4em] uppercase text-muted-foreground mb-4">
+            <span className="inline-block font-body text-[10px] tracking-[0.4em] uppercase text-cc-muted mb-4">
               Clearmark Scanner
             </span>
-            <h1 className="text-4xl md:text-5xl font-heading font-bold text-foreground mb-4">
+            <h1 className="text-4xl md:text-5xl font-heading font-bold text-cc-foreground mb-4">
               Verify Your <span className="text-primary italic">Presence</span>
             </h1>
-            <p className="font-body text-sm text-muted-foreground max-w-lg mx-auto">
+            <p className="font-body text-sm text-cc-muted max-w-lg mx-auto">
               Enter any URL to scan for JSON-LD schema, structured data integrity, and Answer Engine Presence.
             </p>
           </div>
 
-          <ScanInput onScan={handleScan} loading={scanning} />
+          <ScanInput onScan={handleScan} loading={scanning} dark />
 
-          {scanning && <ScanLoading />}
+          {scanning && <ScanLoading dark />}
           {result && !scanning && (
             <ScanResults
               result={result}
@@ -192,6 +203,7 @@ const Scan = () => {
               onSubscribe={handleSubscribe}
               onUnlock={handleUnlock}
               onManageBilling={handleManageBilling}
+              dark
             />
           )}
         </div>
