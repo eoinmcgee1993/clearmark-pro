@@ -34,6 +34,7 @@ const Index = () => {
       <TestimonialsSection />
       <PricingSection />
       <Footer />
+      <FloatingBadge />
     </div>
   );
 };
