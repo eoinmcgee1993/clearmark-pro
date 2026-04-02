@@ -54,6 +54,7 @@ export default {
           border: "hsl(var(--cc-border))",
           foreground: "hsl(var(--cc-foreground))",
           muted: "hsl(var(--cc-muted))",
+          cyan: "hsl(var(--cc-cyan))",
         },
         primary: {
           DEFAULT: "hsl(var(--primary))",
