@@ -1,193 +1,71 @@
 
 
-# Clearmark v.4 — Total Institutional Transformation
+# Clearmark v.4 — Visual Authority & Tactile Depth Upgrade
 
-A complete rebrand and UI overhaul from "Folio Renaissance" (gold/parchment/serif) to "Clearmark" (Trust Blue/white/modern institutional minimalism).
-
----
-
-## Scope: ~25 files, 7 implementation batches
+Addressing the identified "soul gap": Neon Cyan scoring in Command Center, tactile glassmorphism depth on all cards, enhanced radar sweep animation, and layout refinement to harmonize Fraunces with the institutional grid.
 
 ---
 
-## Batch 1: Foundation — Typography + Color System
+## Changes
 
-**Files:** `src/index.css`, `tailwind.config.ts`
+### 1. Neon Cyan AEP Score in Command Center
 
-- Replace Google Fonts import: `Cormorant Garamond` + `Inter` → `Fraunces` (600/700 weight) + `Plus Jakarta Sans` (400/500)
-- Redefine all CSS custom properties:
-  - `--background` → `#FFFFFF`, `--foreground` → `#121217`
-  - `--primary` → `#0066FF` (Trust Blue), add `--success: #22C55E` (Verified Green)
-  - Remove `--gold*`, `--parchment*` vars; replace with `--trust-blue`, `--clearmark-green`
-  - Update `--border` to `#E5E7EB`, `--card` to white with subtle gray
-  - Vault theme: swap gold accents → Trust Blue
-- Update Tailwind config: replace `gold`, `parchment` color tokens; add `trust-blue`, `verified-green`
-- Replace utility classes: `.gold-border` → `.cm-border`, `.text-gold` → `.text-trust-blue`, etc.
-- Add glassmorphism utility: `backdrop-blur-xl bg-white/70 border border-gray-200`
+**Files:** `src/index.css`, `tailwind.config.ts`, `src/components/AEPGauge.tsx`
 
----
+- Add CSS variable `--cc-cyan: 185 100% 55%` (Neon Cyan `#00E5FF`) to `:root`
+- Add `cc-cyan` to Tailwind color map
+- In `AEPGauge`, when rendered in dark context (new `dark` prop), use `stroke-[hsl(185,100%,55%)]` for the score arc and cyan text color for the score number — giving it a high-tech glow
+- Apply matching cyan glow `drop-shadow` to the score circle in dark mode
 
-## Batch 2: Global Brand Name + SEO
+### 2. Tactile Glassmorphism on All Cards
 
-**Files:** `index.html`, `src/components/Header.tsx`, `src/components/Footer.tsx`, `src/components/JsonLd.tsx`, `vite.config.ts`
+**Files:** `src/index.css`, `src/components/AuditResults.tsx`, `src/components/scan/ScanResults.tsx`, `src/pages/DiagnosticReport.tsx`
 
-- `index.html`: Title → "Clearmark — Generative Engine Verification Standard", update all meta tags, JSON-LD Organization/WebSite name → "Clearmark"
-- Header: `FOLIO RENAISSANCE` → `CLEARMARK`, "Begin Audit" → "Verify Now", swap gold border styles → Trust Blue
-- Footer: Brand name, tagline → "Every answer deserves a source.", remove "Veritas in Registro" Latin
-- JsonLd schemas: All `"name": "Folio Renaissance"` → `"Clearmark"`
-- PWA manifest in vite.config.ts: update name/short_name
+- Add utility class `.glass-card-dark` with `backdrop-blur-xl bg-[hsl(var(--cc-surface))]/80 border border-[hsl(var(--cc-border))]` and subtle inner shadow
+- Replace all Command Center card classes (`border-cc-border bg-cc-surface`) with the new `glass-card-dark` class
+- On light-mode cards (AuditResults on homepage), ensure `glass-card` class is applied with `backdrop-blur-xl bg-white/70`
+- Add `shadow-[0_0_30px_hsl(var(--cc-cyan)/0.05)]` subtle glow to dark cards
 
----
+### 3. Enhanced Radar Pulse on Hero Scanner
 
-## Batch 3: Homepage — Hero + Sections Overhaul
+**Files:** `src/index.css`, `tailwind.config.ts`, `src/components/HeroSection.tsx`
 
-**Files:** `src/components/HeroSection.tsx`, `src/components/AuditResults.tsx`, `src/components/IndustriesSection.tsx`, `src/components/TestimonialsSection.tsx`, `src/components/PricingSection.tsx`
+- Replace the simple `animate-radar-pulse` with a multi-ring radar sweep:
+  - Add keyframes `radar-sweep` that scales outward while fading, with a cyan-tinted border
+  - Render 2-3 concentric pulse rings with staggered delays around the input field when scanning
+- Add a subtle horizontal scan-line animation inside the input during active scan
 
-**HeroSection:**
-- Centered layout (remove 2-column grid + Renaissance heart image)
-- H1: "Every Answer Deserves a Source" (Fraunces serif)
-- Subhead: "Verify your Answer Engine Presence. See how AI cites your brand — and where it doesn't."
-- Scan input with "Radar Scanning" pulse animation (blue scan-line effect replacing gold spinner)
-- Primary metric rename: "Provenance Index" → "AEP Score" (Answer Engine Presence)
-- Score label: "Divergence Detected" → "Verification Gap Detected"
-- Stats bar: update values to GEO-focused metrics
-- Remove `restored-heart.png` import, replace with code terminal preview:
-  ```
-  clearmark.verify({ url: "site.com", standard: "c2pa" })
-  ```
+### 4. Layout Harmony — Editorial Grid
 
-**AuditResults:**
-- "Diagnostic Summary" → "Verification Report"
-- "The Findings" → "AEP Analysis"
-- Animated radial gauge: builds from 0 to score on page load (not static)
-- "Provenance Index" → "AEP Score"
-- Error cards: glassmorphism styling, Trust Blue accents
-- CTA: "SEAL THE MASTER FOLIO ($299)" → "GET FULL VERIFICATION ($299)"
+**Files:** `src/components/HeroSection.tsx`, `src/components/AuditResults.tsx`
 
-**IndustriesSection:**
-- "Inscriptions by Discipline" → "Verification by Industry"
-- "Schema Architectures" → "Industry Standards"
-- Remove "Provenance" from discipline labels → "Medical Verification", "Legal Verification", etc.
+- Increase hero `max-w-3xl` to `max-w-4xl` with wider breathing room
+- Add a thin horizontal rule (`border-t border-border`) between hero text and the scan input to create editorial separation
+- On finding cards, add left border accent: `border-l-2 border-l-primary` on critical findings, `border-l-primary/40` on warnings — this creates visual hierarchy without clashing with the serif headings
+- Increase card internal padding and add `backdrop-blur-xl` to every card
 
-**TestimonialsSection:**
-- "The Record Speaks" → "Trusted by Professionals"
-- Update testimonial copy: remove "inscription", "folio" language; replace with "verification", "Clearmark"
+### 5. Command Center Score Glow Effect
 
-**PricingSection:**
-- "Choose Your Path" → "Choose Your Plan"
-- Tier names: "Per Scan" stays, "Standard Inscription" → "Professional Verification", "Monitoring" stays
-- CTAs: "SECURE THE MASTER FOLIO" → "GET VERIFIED", "Begin Audit" → "Start Free Scan"
-- Remove "Priority Alignment" tag → "Recommended"
-- Glassmorphism card styling with 1px gray borders
+**Files:** `src/pages/DiagnosticReport.tsx`, `src/components/scan/ScanResults.tsx`, `src/components/scan/ScanLoading.tsx`
 
----
+- Add CSS glow filter to the AEP score SVG circle in dark mode: `filter: drop-shadow(0 0 12px hsl(185 100% 55% / 0.4))`
+- Score number text uses Neon Cyan color in Command Center screens
+- Loading spinner also uses Neon Cyan stroke in dark mode
 
-## Batch 4: Authenticated Pages
+### 6. Auto-Apply Teaser (UI only)
 
-**Files:** `src/pages/Scan.tsx`, `src/components/scan/ScanInput.tsx`, `src/components/scan/ScanResults.tsx`, `src/components/scan/ScanLoading.tsx`, `src/pages/Auth.tsx`
+**Files:** `src/pages/DiagnosticReport.tsx`
 
-- Scan page: "Provenance Scanner" → "Clearmark Scanner", "Audit Your Identity" → "Verify Your Presence"
-- ScanResults: rename findings terminology, swap gold → Trust Blue accents
-- ScanLoading: blue pulse animation instead of gold
-- Auth page: update brand references, "Begin Audit" → "Get Verified"
-
----
-
-## Batch 5: Premium Pages — Vault + Protocol + Report
-
-**Files:** `src/pages/Vault.tsx`, `src/pages/SovereignProtocol.tsx`, `src/pages/DiagnosticReport.tsx`, `src/pages/SampleReport.tsx`
-
-**Vault:**
-- "Sovereign Vault" → "Clearmark Vault"
-- "FR" monogram → "CM"
-- Gold accents → Trust Blue throughout
-- "Certificate of Inscription" → "Certificate of Verification" / "Certificate of Provenance"
-- "Architect of Folio Renaissance" → "Verified by Clearmark"
-- "Scribe's Script" → "Implementation Code"
-- "Master Blueprint" → "Verification Blueprint"
-- Add "Verified by Clearmark" seal UI with C2PA metadata note (Software Attestation disclaimer)
-- Certificate generates with Clearmark branding + cryptographic hash display
-
-**SovereignProtocol:**
-- Rename to "Clearmark Protocol" (keep route `/sovereign-protocol`)
-- Strip all "Sovereign", "Inscription" language → "Verification", "Implementation"
-- Update section content to AIM Framework (Anchor, Instructions, Monitoring)
-
-**DiagnosticReport:**
-- "Anatomy of Divergence" → "Verification Report"
-- Suggested fixes remain (Resolution Engine); rename header to "Resolution Actions"
-- Add "Generate Fix" button styling per finding card
-
-**SampleReport:**
-- Update all brand references
-
----
-
-## Batch 6: Industry Vertical Pages
-
-**Files:** All 6 JsonLd industry pages
-
-- Replace "Folio Renaissance" → "Clearmark" in SEO tags
-- "Provenance" → "Verification" / "Presence" throughout copy
-- "Sovereign" → remove or replace with "Verified"
-- "Inscription" → "Verification"
-- Keep AEO as secondary keyword in meta descriptions (per strategic note)
-
----
-
-## Batch 7: New Components + Polish
-
-**New files:**
-- `src/components/ClearmarkBadge.tsx` — "Verified by Clearmark" floating badge preview on homepage
-  - Verified Green border, checkmark icon, embed script preview
-  - Sticky/floating position visible while scrolling
-- `src/components/AEPGauge.tsx` — Reusable animated radial gauge component
-  - Animates from 0 to target score on mount
-  - Trust Blue stroke, clean typography
-- `src/components/ResolutionCard.tsx` — Actionable fix card for Resolution Engine
-  - Glassmorphism styling, "Generate Fix" CTA button
-- `src/components/CodeTerminal.tsx` — Dark terminal preview showing API usage
-
-**Updated files:**
-- `src/pages/Privacy.tsx`, `src/pages/Terms.tsx` — Brand name swap
-- `src/data/blogPosts.ts` — Update any brand references
-- `src/pages/History.tsx`, `src/pages/Account.tsx` — Brand reference updates
-
----
-
-## Terminology Map (Complete)
-
-| Old | New |
-|-----|-----|
-| Folio Renaissance | Clearmark |
-| Sovereign Metadata | Verified Metadata |
-| Inscription | Verification |
-| Master Folio | Full Verification Report |
-| Sovereign Vault | Clearmark Vault |
-| Scribe's Script | Implementation Code |
-| Provenance Index | AEP Score |
-| Seal (verb) | Verify |
-| Veritas in Registro | (remove) |
-| Divergence Detected | Verification Gap |
-| Answer Engine Optimisation | Generative Engine Optimization (GEO) |
-| AEO | Keep as secondary SEO keyword only |
-| FR monogram | CM |
-
----
-
-## Route Preservation
-
-All existing routes remain unchanged — no "GEO Authority Reset":
-- `/scan`, `/vault`, `/sovereign-protocol`, `/diagnostic-report`, `/auth`, `/sample-report`, `/blog`, `/history`, `/account`, all `/json-ld-for-*` routes
+- Below each Resolution Action code snippet, add a disabled "Auto-Apply" button with a "Coming Soon" badge
+- Style: `border border-cc-cyan/30 text-cc-cyan/50 cursor-not-allowed` with a small lock icon
+- This signals the feature pipeline without requiring backend work
 
 ---
 
 ## Technical Notes
 
-- Hero image `restored-heart.png` will be removed; replaced by CodeTerminal component
-- Edge functions are NOT renamed (internal only) — no backend changes needed
-- Fraunces + Plus Jakarta Sans loaded via Google Fonts in `index.css`
-- Glassmorphism: `backdrop-blur-xl bg-white/70 border border-[#E5E7EB]` utility class
-- C2PA Certificate modal includes "Software Attestation" disclaimer per strategic guidance
-- AEO kept in meta tags for search capture, GEO used as primary brand term
+- Neon Cyan (`#00E5FF` / `hsl(185 100% 55%)`) is used exclusively in dark Command Center contexts — light pages retain Trust Blue
+- No backend/edge function changes required
+- `AEPGauge` receives a new optional `dark` prop to switch between Trust Blue (light) and Neon Cyan (dark) rendering
+- All glassmorphism cards use `backdrop-blur-xl` for frosted depth
 
