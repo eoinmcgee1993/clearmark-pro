@@ -124,17 +124,17 @@ This resolves conflicting authority signals across registries.`,
 function mapFindingToRisk(f: Finding): string {
   const riskMap: Record<string, string> = {
     "Structural Absence":
-      'Without a hardcoded architectural blueprint, AI crawlers see your site as a collection of "Ranked Links" rather than a Canonical Source of Truth. You are invisible to the next generation of discovery.',
+      'Without a structured schema layer, AI crawlers see your site as a collection of links rather than a verified source of truth. You are invisible to the next generation of discovery.',
     "Type Ambiguity":
       "Answer engines cannot classify your entity, leading to misattribution and loss of authority in AI-driven discovery.",
     "Identity Void":
-      'Your clinical mastery is being narrated by third-party algorithms rather than your own authoritative voice. This leads to "Hallucinated" credentials and diluted prestige.',
+      'Your expertise is being narrated by third-party algorithms rather than your own authoritative voice. This leads to hallucinated credentials and diluted authority.',
     "Narrative Absence":
       "Without a textual summary, answer engines will fabricate one from secondary sources, diluting your professional narrative.",
     "Social Graph Void":
       "Your entity has no visual or contextual presence when shared across platforms, reducing referral authority.",
     "Canonical Drift":
-      "Duplicate content signals fragment your authority across multiple URLs, weakening your Provenance Index.",
+      "Duplicate content signals fragment your authority across multiple URLs, weakening your AEP Score.",
     "Security Breach":
       "Insecure origins are deprioritised by modern answer engines, making your domain effectively invisible.",
     "Viewport Absence":
@@ -148,7 +148,7 @@ function mapFindingToRisk(f: Finding): string {
     "Authority Conflict":
       "Answer engines are unable to verify the primary clinical specialty. Secondary directories are currently being indexed as the authoritative source.",
   };
-  return riskMap[f.title] || `This issue degrades your Provenance Index and reduces authority across AI discovery layers.`;
+  return riskMap[f.title] || `This issue degrades your AEP Score and reduces authority across AI discovery layers.`;
 }
 
 function transformFindings(raw: Finding[], url: string): DiagnosticFinding[] {
@@ -171,7 +171,7 @@ const DiagnosticReport = () => {
   const [findings, setFindings] = useState<DiagnosticFinding[]>([]);
   const [scannedUrl, setScannedUrl] = useState(searchParams.get("url") || "yourdomain.com");
 
-  const scanId = searchParams.get("id") || "FR-0042";
+  const scanId = searchParams.get("id") || "CM-0042";
 
   useEffect(() => {
     const fetchScan = async () => {
@@ -231,16 +231,16 @@ const DiagnosticReport = () => {
       finding:
         "Global Answer Engines (Perplexity, ChatGPT, Gemini) are currently bypassing your primary domain in favor of secondary, unverified directories.",
       risk:
-        'Your clinical mastery is being narrated by third-party algorithms rather than your own authoritative voice. This leads to "Hallucinated" credentials and diluted prestige.',
+        'Your expertise is being narrated by third-party algorithms rather than your own authoritative voice. This leads to hallucinated credentials and diluted authority.',
       suggestedFix: getSuggestedFix("Identity Void", scannedUrl),
     },
     {
       id: "II",
       label: "Structural Fragmentation",
       finding:
-        "Your current website lacks the Sovereign Metadata Layer (JSON-LD).",
+        "Your current website lacks a Verified Metadata Layer (JSON-LD).",
       risk:
-        'Without a hardcoded architectural blueprint, AI crawlers see your site as a collection of "Ranked Links" rather than a Canonical Source of Truth. You are invisible to the next generation of discovery.',
+        'Without a structured schema layer, AI crawlers see your site as a collection of links rather than a verified source of truth. You are invisible to the next generation of discovery.',
       suggestedFix: getSuggestedFix("Structural Absence", scannedUrl),
     },
     {
@@ -249,7 +249,7 @@ const DiagnosticReport = () => {
       finding:
         "10 out of 10 primary discovery queries regarding your specialty return fragmented or incomplete results.",
       risk:
-        'Potential high-net-worth patients are receiving "Generalist" answers instead of your specific, high-tier protocols.',
+        'Potential high-value clients are receiving generic answers instead of your specific, verified protocols.',
       suggestedFix: getSuggestedFix("Authority Conflict", scannedUrl),
     },
   ];
@@ -261,7 +261,7 @@ const DiagnosticReport = () => {
       <div className="min-h-screen bg-background flex items-center justify-center">
         <div className="text-center animate-fade-in">
           <span className="font-body text-[10px] tracking-[0.4em] uppercase text-muted-foreground">
-            Loading Diagnostic Record…
+            Loading Verification Report…
           </span>
         </div>
       </div>
@@ -288,17 +288,17 @@ const DiagnosticReport = () => {
             {/* Report Header */}
             <div className="text-center mb-4 animate-fade-in">
               <span className="inline-block font-body text-[9px] tracking-[0.5em] uppercase text-muted-foreground mb-6 border border-border px-4 py-2">
-                Provenance Diagnostic Record #{scanId}
+                Verification Report #{scanId}
               </span>
             </div>
 
-            <div className="gold-border-subtle p-4 mb-12 animate-fade-in">
+            <div className="cm-border p-4 mb-12 animate-fade-in">
               <div className="flex items-center justify-between font-body text-[10px] tracking-[0.2em] uppercase">
                 <span className="text-destructive font-semibold">
-                  ● Critical Identity Divergence Detected
+                  ● Verification Gap Detected
                 </span>
                 <span className="text-muted-foreground">
-                  Current Index: {score}/100
+                  Current AEP Score: {score}/100
                 </span>
               </div>
             </div>
@@ -313,7 +313,7 @@ const DiagnosticReport = () => {
                   />
                   <circle
                     cx="60" cy="60" r="54" fill="none"
-                    className="stroke-orange-500" strokeWidth="4"
+                    className="stroke-primary" strokeWidth="4"
                     strokeLinecap="round"
                     strokeDasharray={circumference}
                     strokeDashoffset={offset}
@@ -327,11 +327,11 @@ const DiagnosticReport = () => {
                   </span>
                 </div>
               </div>
-              <span className="font-body text-[10px] tracking-[0.3em] uppercase text-orange-500 mb-1">
-                Provenance Index
+              <span className="font-body text-[10px] tracking-[0.3em] uppercase text-primary mb-1">
+                AEP Score
               </span>
               <h1 className="font-heading text-2xl font-bold text-foreground">
-                Diagnostic Record
+                Verification Report
               </h1>
               <p className="font-body text-xs text-muted-foreground mt-2">
                 {scannedUrl}
@@ -343,11 +343,11 @@ const DiagnosticReport = () => {
               {displayFindings.map((f, i) => (
                 <div
                   key={f.id}
-                  className="gold-border-subtle p-8 md:p-10 shadow-soft animate-fade-in"
+                  className="cm-border p-8 md:p-10 shadow-soft animate-fade-in"
                   style={{ animationDelay: `${0.15 * (i + 1)}s` }}
                 >
                   <div className="flex items-start gap-6">
-                    <span className="font-heading text-3xl font-bold text-gold/60 shrink-0 leading-none mt-1">
+                    <span className="font-heading text-3xl font-bold text-primary/40 shrink-0 leading-none mt-1">
                       {f.id}
                     </span>
                     <div className="flex-1">
@@ -374,11 +374,11 @@ const DiagnosticReport = () => {
                       </div>
 
                       {f.suggestedFix && (
-                        <div className="border-t border-gold/20 pt-4 mt-4">
-                          <span className="font-body text-[9px] tracking-[0.3em] uppercase text-gold block mb-3">
-                            Suggested Correction
+                        <div className="border-t border-primary/20 pt-4 mt-4">
+                          <span className="font-body text-[9px] tracking-[0.3em] uppercase text-primary block mb-3">
+                            Resolution Action
                           </span>
-                          <pre className="font-mono text-xs text-foreground/80 bg-background border border-border p-4 overflow-x-auto whitespace-pre-wrap leading-relaxed">
+                          <pre className="font-mono text-xs text-foreground/80 bg-[#121217] text-[#e5e7eb] border border-border p-4 overflow-x-auto whitespace-pre-wrap leading-relaxed rounded-sm">
                             {f.suggestedFix}
                           </pre>
                         </div>
@@ -389,52 +389,52 @@ const DiagnosticReport = () => {
               ))}
             </div>
 
-            {/* Restoration Protocol — Upsell */}
+            {/* Verification Protocol — Upsell */}
             <div className="animate-fade-in" style={{ animationDelay: "0.6s" }}>
               <div className="text-center mb-10">
-                <span className="inline-block font-body text-[10px] tracking-[0.5em] uppercase text-gold mb-4">
-                  Restoration Protocol
+                <span className="inline-block font-body text-[10px] tracking-[0.5em] uppercase text-primary mb-4">
+                  Resolution Protocol
                 </span>
                 <h2 className="font-heading text-3xl md:text-4xl font-bold text-foreground mb-6">
-                  The Path to <span className="text-gold italic">Permanence</span>
+                  The Path to <span className="text-primary italic">Full Verification</span>
                 </h2>
                 <p className="font-body text-sm text-muted-foreground max-w-lg mx-auto leading-relaxed mb-2">
-                  A diagnostic is the first step toward permanence.
+                  A diagnostic is the first step toward full verification.
                 </p>
                 <p className="font-body text-sm text-muted-foreground max-w-lg mx-auto leading-relaxed">
-                  You have two paths. You can continue to exist as a "Rented Link" in the legacy search era,
-                  or you can <span className="text-foreground font-medium">Inscribe your Legacy</span> in the new discovery layer.
+                  You can continue with unverified presence,
+                  or you can <span className="text-foreground font-medium">verify your authority</span> in the discovery layer.
                 </p>
               </div>
 
-              <div className="gold-border-subtle p-10 md:p-14 shadow-card bg-card">
+              <div className="cm-border p-10 md:p-14 shadow-card bg-card">
                 <div className="text-center mb-8">
-                  <span className="font-body text-[9px] tracking-[0.4em] uppercase text-gold block mb-2">
+                  <span className="font-body text-[9px] tracking-[0.4em] uppercase text-primary block mb-2">
                     The Solution
                   </span>
                   <h3 className="font-heading text-2xl font-bold text-foreground mb-1">
-                    The Master Folio
+                    Full Verification Report
                   </h3>
-                  <span className="font-heading text-4xl font-bold text-gold">$299</span>
+                  <span className="font-heading text-4xl font-bold text-primary">$299</span>
                 </div>
 
                 <div className="space-y-5 mb-10 max-w-md mx-auto">
                   {[
                     {
-                      title: "Seal the Blueprint",
-                      desc: "Hardcode your professional credentials into a permanent JSON-LD architectural layer.",
+                      title: "Deploy the Blueprint",
+                      desc: "Hardcode your professional credentials into a permanent JSON-LD schema layer.",
                     },
                     {
-                      title: "Align the Registry",
+                      title: "Build the Registry",
                       desc: "Author 10 Canonical Answer Blocks to dominate AI discovery.",
                     },
                     {
-                      title: "Restore the Index",
-                      desc: `Jump your Provenance Score from ${score} to 97+.`,
+                      title: "Restore the Score",
+                      desc: `Raise your AEP Score from ${score} to 97+.`,
                     },
                   ].map((item) => (
                     <div key={item.title} className="flex items-start gap-3">
-                      <span className="text-gold mt-1 shrink-0 text-lg">✓</span>
+                      <span className="text-verified-green mt-1 shrink-0 text-lg">✓</span>
                       <div>
                         <span className="font-heading text-sm font-bold text-foreground block">
                           {item.title}
@@ -451,10 +451,9 @@ const DiagnosticReport = () => {
                   <button
                     onClick={handleSealFolio}
                     disabled={sealLoading}
-                    className="bg-gold text-primary-foreground px-16 py-6 font-body text-sm tracking-[0.25em] uppercase transition-all duration-300 hover:shadow-elevated active:scale-[0.98] disabled:opacity-60"
-                    style={{ boxShadow: "0 0 40px -8px hsl(var(--gold) / 0.4)" }}
+                    className="bg-primary text-primary-foreground px-16 py-6 font-body text-sm tracking-[0.25em] uppercase transition-all duration-300 hover:shadow-elevated active:scale-[0.98] disabled:opacity-60"
                   >
-                    {sealLoading ? "Processing…" : "SEAL THE MASTER FOLIO — $299"}
+                    {sealLoading ? "Processing…" : "GET FULL VERIFICATION — $299"}
                   </button>
                   <p className="mt-4 font-body text-[10px] text-muted-foreground tracking-wider">
                     One-time investment · No recurring retainers · Secure checkout via Stripe

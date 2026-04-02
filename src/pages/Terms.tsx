@@ -7,16 +7,16 @@ const BASE_URL = "https://folio-renaissance-canvas.lovable.app";
 const Terms = () => (
   <>
     <PageSeo
-      title="Terms of Service | Folio Renaissance"
-      description="Review the terms governing your use of Folio Renaissance provenance scanning, schema certification, and subscription services."
+      title="Terms of Service | Clearmark"
+      description="Review the terms governing your use of Clearmark verification scanning, schema certification, and subscription services."
       canonical={`${BASE_URL}/terms`}
       jsonLd={{
         "@context": "https://schema.org",
         "@type": "WebPage",
         "name": "Terms of Service",
-        "description": "Folio Renaissance terms of service covering usage, payments, intellectual property, and liability.",
+        "description": "Clearmark terms of service covering usage, payments, intellectual property, and liability.",
         "url": `${BASE_URL}/terms`,
-        "isPartOf": { "@type": "WebSite", "name": "Folio Renaissance" },
+        "isPartOf": { "@type": "WebSite", "name": "Clearmark" },
       }}
     />
   <div className="min-h-screen bg-background">
@@ -27,18 +27,18 @@ const Terms = () => (
           Legal
         </span>
         <h1 className="font-heading text-4xl md:text-5xl font-bold text-foreground mb-8">
-          Terms of <span className="text-gold italic">Service</span>
+          Terms of <span className="text-primary italic">Service</span>
         </h1>
 
         <div className="space-y-8 font-body text-sm text-muted-foreground leading-relaxed">
           <div>
             <h2 className="font-heading text-lg font-bold text-foreground mb-2">1. Acceptance of Terms</h2>
-            <p>By accessing or using Folio Renaissance, you agree to be bound by these Terms of Service. If you do not agree, you may not use our services.</p>
+            <p>By accessing or using Clearmark, you agree to be bound by these Terms of Service. If you do not agree, you may not use our services.</p>
           </div>
 
           <div>
             <h2 className="font-heading text-lg font-bold text-foreground mb-2">2. Services</h2>
-            <p>Folio Renaissance provides digital provenance scanning, JSON-LD schema analysis, and related certification services. Results are provided for informational purposes and should be reviewed by qualified professionals before implementation.</p>
+            <p>Clearmark provides digital verification scanning, JSON-LD schema analysis, and related certification services. Results are provided for informational purposes and should be reviewed by qualified professionals before implementation.</p>
           </div>
 
           <div>
@@ -48,17 +48,17 @@ const Terms = () => (
 
           <div>
             <h2 className="font-heading text-lg font-bold text-foreground mb-2">4. Payments & Refunds</h2>
-            <p>All payments are processed securely through Stripe. One-time scan unlocks and Master Folio purchases are non-refundable once the service has been delivered. Subscription cancellations take effect at the end of the current billing period.</p>
+            <p>All payments are processed securely through Stripe. One-time scan unlocks and Full Verification purchases are non-refundable once the service has been delivered. Subscription cancellations take effect at the end of the current billing period.</p>
           </div>
 
           <div>
             <h2 className="font-heading text-lg font-bold text-foreground mb-2">5. Intellectual Property</h2>
-            <p>All content, branding, and technology comprising Folio Renaissance are the property of Folio Renaissance. Scan results generated for your URLs remain your property.</p>
+            <p>All content, branding, and technology comprising Clearmark are the property of Clearmark. Scan results generated for your URLs remain your property.</p>
           </div>
 
           <div>
             <h2 className="font-heading text-lg font-bold text-foreground mb-2">6. Limitation of Liability</h2>
-            <p>Folio Renaissance is provided "as is" without warranties of any kind. We shall not be liable for any indirect, incidental, or consequential damages arising from your use of our services.</p>
+            <p>Clearmark is provided "as is" without warranties of any kind. We shall not be liable for any indirect, incidental, or consequential damages arising from your use of our services.</p>
           </div>
 
           <div>

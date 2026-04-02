@@ -7,16 +7,16 @@ const BASE_URL = "https://folio-renaissance-canvas.lovable.app";
 const Privacy = () => (
   <>
     <PageSeo
-      title="Privacy Policy | Folio Renaissance"
-      description="Learn how Folio Renaissance collects, uses, and protects your personal information when using our provenance scanning and schema certification services."
+      title="Privacy Policy | Clearmark"
+      description="Learn how Clearmark collects, uses, and protects your personal information when using our verification scanning and schema certification services."
       canonical={`${BASE_URL}/privacy`}
       jsonLd={{
         "@context": "https://schema.org",
         "@type": "WebPage",
         "name": "Privacy Policy",
-        "description": "Folio Renaissance privacy policy covering data collection, usage, storage, and your rights.",
+        "description": "Clearmark privacy policy covering data collection, usage, storage, and your rights.",
         "url": `${BASE_URL}/privacy`,
-        "isPartOf": { "@type": "WebSite", "name": "Folio Renaissance" },
+        "isPartOf": { "@type": "WebSite", "name": "Clearmark" },
       }}
     />
   <div className="min-h-screen bg-background">
@@ -27,7 +27,7 @@ const Privacy = () => (
           Legal
         </span>
         <h1 className="font-heading text-4xl md:text-5xl font-bold text-foreground mb-8">
-          Privacy <span className="text-gold italic">Policy</span>
+          Privacy <span className="text-primary italic">Policy</span>
         </h1>
 
         <div className="space-y-8 font-body text-sm text-muted-foreground leading-relaxed">
@@ -38,7 +38,7 @@ const Privacy = () => (
 
           <div>
             <h2 className="font-heading text-lg font-bold text-foreground mb-2">2. How We Use Your Information</h2>
-            <p>Your information is used to provide and improve our provenance scanning services, process payments, send service-related communications, and maintain the security of your account.</p>
+            <p>Your information is used to provide and improve our verification scanning services, process payments, send service-related communications, and maintain the security of your account.</p>
           </div>
 
           <div>

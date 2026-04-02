@@ -17,7 +17,7 @@ export const posts: BlogPost[] = [
     category: "GEO Strategy",
     readTime: "8 min",
     content: [
-      "The terms GEO and AEO are increasingly used interchangeably across the industry. This is a costly error. While both disciplines concern how entities appear in machine-generated responses, they operate on fundamentally different surfaces — and require distinct provenance architectures.",
+      "The terms GEO and AEO are increasingly used interchangeably across the industry. This is a costly error. While both disciplines concern how entities appear in machine-generated responses, they operate on fundamentally different surfaces — and require distinct verification architectures.",
 
       "## What Is Answer Engine Optimisation (AEO)?",
 
@@ -47,7 +47,7 @@ export const posts: BlogPost[] = [
 
       "If your structured data declares you as a generic 'LocalBusiness' rather than a specific 'Attorney' or 'MedicalBusiness,' you may still appear in AEO surfaces — but generative engines will lack the entity confidence to cite you. Your provenance is ambiguous, and ambiguous entities are omitted from synthesised answers.",
 
-      "The Provenance Index we use at Folio Renaissance evaluates both dimensions: AEO readiness (can your structured data be retrieved and displayed?) and GEO authority (does your entity provenance inspire machine confidence?). Most entities score adequately on the first and fail catastrophically on the second.",
+      "The AEP Score we use at Clearmark evaluates both dimensions: AEO readiness (can your structured data be retrieved and displayed?) and GEO authority (does your entity provenance inspire machine confidence?). Most entities score adequately on the first and fail catastrophically on the second.",
 
       "## The Path Forward",
 
@@ -57,7 +57,7 @@ export const posts: BlogPost[] = [
   {
     slug: "what-is-answer-engine-optimization",
     title: "What Is Answer Engine Optimisation? The Post-SEO Provenance Paradigm",
-    excerpt: "Generative engines don't rank pages — they synthesise answers from structured provenance. If your entity lacks machine-readable authority inscriptions, you have no representation in the answer layer.",
+    excerpt: "Generative engines don't rank pages — they synthesise answers from structured provenance. If your entity lacks machine-readable authority verifications, you have no representation in the answer layer.",
     date: "2026-03-20",
     category: "GEO Strategy",
     readTime: "6 min",
@@ -84,9 +84,9 @@ export const posts: BlogPost[] = [
 
       "## The Provenance Architecture",
 
-      "AEO requires what we call provenance architecture: a structured declaration of identity that machines can verify. This includes entity type (MedicalBusiness, Attorney, Restaurant), credentials (hasCredential, memberOf), expertise (knowsAbout, medicalSpecialty), and geographic authority (areaServed).",
+      "AEO requires what we call verification architecture: a structured declaration of identity that machines can verify. This includes entity type (MedicalBusiness, Attorney, Restaurant), credentials (hasCredential, memberOf), expertise (knowsAbout, medicalSpecialty), and geographic authority (areaServed).",
 
-      "Each property in your JSON-LD schema is an inscription — a machine-readable assertion of authority. Without these inscriptions, your entity has no provenance. And without provenance, you have no presence in the answer layer.",
+      "Each property in your JSON-LD schema is an verification — a machine-readable assertion of authority. Without these verifications, your entity has no provenance. And without provenance, you have no presence in the answer layer.",
 
       "## Beginning the Transition",
 
@@ -101,7 +101,7 @@ export const posts: BlogPost[] = [
     category: "Technical",
     readTime: "8 min",
     content: [
-      "There is a persistent misconception that meta tags and JSON-LD serve the same purpose. They do not. Meta tags are suggestions — hints to crawlers about what a page might contain. JSON-LD is a declaration — a structured, machine-readable inscription of exactly what your entity is.",
+      "There is a persistent misconception that meta tags and JSON-LD serve the same purpose. They do not. Meta tags are suggestions — hints to crawlers about what a page might contain. JSON-LD is a declaration — a structured, machine-readable verification of exactly what your entity is.",
 
       "## The Technical Foundation",
 
@@ -119,13 +119,13 @@ export const posts: BlogPost[] = [
 
       "A sovereign schema contains five provenance layers: entity classification (@type), credential verification (hasCredential, memberOf), expertise taxonomy (knowsAbout, medicalSpecialty), geographic authority (areaServed), and social proof (aggregateRating, review). Each layer adds depth to your entity's machine-readable identity.",
 
-      "Missing any layer weakens your provenance. A restaurant with no servesCuisine property. A dentist with no medicalSpecialty fields. A law firm with no hasCredential declaration. Each absence is a gap in your entity's authority inscription.",
+      "Missing any layer weakens your provenance. A restaurant with no servesCuisine property. A dentist with no medicalSpecialty fields. A law firm with no hasCredential declaration. Each absence is a gap in your entity's authority verification.",
 
       "## Implementation Principles",
 
       "JSON-LD should be comprehensive but accurate. Never declare credentials you cannot verify. Never claim expertise you do not possess. Generative engines are trained to evaluate source reliability — and as models improve, fabricated or inflated schema will become a liability rather than an advantage.",
 
-      "The goal is sovereign provenance: a structured declaration of identity so complete and precise that any machine — today's or tomorrow's — can classify, verify, and cite your entity with confidence.",
+      "The goal is verified presence: a structured declaration of identity so complete and precise that any machine — today's or tomorrow's — can classify, verify, and cite your entity with confidence.",
     ],
   },
   {
@@ -152,13 +152,13 @@ export const posts: BlogPost[] = [
 
       "## Credential Verification Architecture",
 
-      "The hasCredential property links your entity to verifiable authority. Board certifications, medical council registrations, and specialist qualifications each become machine-readable provenance markers. Combined with memberOf declarations linking to recognised institutions, these properties establish the trust layer that generative engines require before citing healthcare entities.",
+      "The hasCredential property links your entity to verifiable authority. Board certifications, medical council registrations, and specialist qualifications each become machine-readable verification markers. Combined with memberOf declarations linking to recognised institutions, these properties establish the trust layer that generative engines require before citing healthcare entities.",
 
       "## Implementation for Clinics",
 
       "Start with entity classification — ensure your @type is MedicalBusiness or a more specific subtype. Add medicalSpecialty fields for each discipline you practise. Declare credentials with hasCredential, linking each to the recognising body. Map your services with availableService. Finally, add geographic signals with areaServed and contact points.",
 
-      "The result is a provenance architecture that generative engines can parse, verify, and cite with confidence — positioning your practice as an authoritative entity in the clinical answer layer.",
+      "The result is a verification architecture that generative engines can parse, verify, and cite with confidence — positioning your practice as an authoritative entity in the clinical answer layer.",
     ],
   },
   {
@@ -177,15 +177,15 @@ export const posts: BlogPost[] = [
 
       "## RealEstateAgent Entity Classification",
 
-      "The first provenance requirement is correct entity classification. Using 'LocalBusiness' or 'Organization' instead of 'RealEstateAgent' prevents generative engines from understanding what you do. The @type declaration is your entity's foundational inscription.",
+      "The first provenance requirement is correct entity classification. Using 'LocalBusiness' or 'Organization' instead of 'RealEstateAgent' prevents generative engines from understanding what you do. The @type declaration is your entity's foundational verification.",
 
       "## Geographic Provenance Architecture",
 
-      "The areaServed property accepts PostalAddress, AdministrativeArea, and GeoCircle types. For premium agencies, granular postal code mapping creates the strongest provenance signals. Each declared territory becomes a machine-readable assertion of geographic authority.",
+      "The areaServed property accepts PostalAddress, AdministrativeArea, and GeoCircle types. For premium agencies, granular postal code mapping creates the strongest verification signals. Each declared territory becomes a machine-readable assertion of geographic authority.",
 
       "## Expertise and Market Position",
 
-      "The knowsAbout taxonomy defines your professional differentiation. 'Heritage Property Portfolios,' 'Off-Market Acquisitions,' 'Market Analytics & Valuation' — these are not marketing phrases in JSON-LD. They are provenance inscriptions that generative engines use to match your entity to specific query types.",
+      "The knowsAbout taxonomy defines your professional differentiation. 'Heritage Property Portfolios,' 'Off-Market Acquisitions,' 'Market Analytics & Valuation' — these are not marketing phrases in JSON-LD. They are provenance verifications that generative engines use to match your entity to specific query types.",
 
       "## Price Range Signalling",
 
@@ -193,18 +193,18 @@ export const posts: BlogPost[] = [
 
       "## Building Your Property Provenance",
 
-      "Audit your current schema, declare your RealEstateAgent entity type, map your postcodes with areaServed, define your expertise with knowsAbout, and signal your market position with priceRange. The result is a provenance architecture that establishes your territorial authority in the generative answer layer.",
+      "Audit your current schema, declare your RealEstateAgent entity type, map your postcodes with areaServed, define your expertise with knowsAbout, and signal your market position with priceRange. The result is a verification architecture that establishes your territorial authority in the generative answer layer.",
     ],
   },
   {
     slug: "provenance-index-explained",
-    title: "The Provenance Index: How We Score Entity Authority for GEO & AEO",
+    title: "The AEP Score: How We Score Entity Authority for GEO & AEO",
     excerpt: "A breakdown of the 100-point scoring system that evaluates JSON-LD integrity, provenance completeness, security signals, and generative engine readiness.",
     date: "2026-03-10",
     category: "Product",
     readTime: "5 min",
     content: [
-      "The Provenance Index is a 100-point scoring system designed to measure how well your digital entity is structured for both retrieval-based answer engines (AEO) and generative synthesis engines (GEO). It evaluates four dimensions of entity authority.",
+      "The AEP Score is a 100-point scoring system designed to measure how well your digital entity is structured for both retrieval-based answer engines (AEO) and generative synthesis engines (GEO). It evaluates four dimensions of entity authority.",
 
       "## Dimension 1: Schema Integrity (0–30 points)",
 
@@ -224,17 +224,17 @@ export const posts: BlogPost[] = [
 
       "## Interpreting Your Score",
 
-      "0–30: Critical provenance gaps. Your entity is effectively invisible to generative engines. 31–50: Foundation present but incomplete. AEO surfaces may display limited information. 51–70: Solid provenance architecture with room for GEO optimisation. 71–90: Strong entity authority across both layers. 91–100: Sovereign provenance — comprehensive, verifiable, and citation-ready.",
+      "0–30: Critical provenance gaps. Your entity is effectively invisible to generative engines. 31–50: Foundation present but incomplete. AEO surfaces may display limited information. 51–70: Solid verification architecture with room for GEO optimisation. 71–90: Strong entity authority across both layers. 91–100: Sovereign provenance — comprehensive, verifiable, and citation-ready.",
 
       "## Why Scoring Matters",
 
-      "The Provenance Index provides a concrete, measurable benchmark for entity authority. It transforms the abstract concept of 'AI visibility' into actionable metrics — showing exactly where your provenance architecture excels and where it falls short.",
+      "The AEP Score provides a concrete, measurable benchmark for entity authority. It transforms the abstract concept of 'AI visibility' into actionable metrics — showing exactly where your verification architecture excels and where it falls short.",
     ],
   },
   {
     slug: "structured-data-vs-seo",
     title: "Structured Provenance vs Traditional SEO: Why Rankings Are Irrelevant",
-    excerpt: "You can rank #1 and still be invisible to generative engines. The shift from 'being found' to 'being cited' requires sovereign provenance architecture, not keyword optimisation.",
+    excerpt: "You can rank #1 and still be invisible to generative engines. The shift from 'being found' to 'being cited' requires sovereign verification architecture, not keyword optimisation.",
     date: "2026-03-08",
     category: "GEO Strategy",
     readTime: "9 min",
@@ -263,7 +263,7 @@ export const posts: BlogPost[] = [
 
       "This does not mean traditional SEO is worthless. Search engines still drive traffic, and rankings still matter for click-based discovery. But the answer layer is growing — and for professional services, where trust and credentials matter, it is rapidly becoming the primary discovery surface.",
 
-      "The transition is not SEO vs structured data. It is SEO plus structured data. Build your provenance architecture atop your existing search position. The entities that establish authority in both layers will dominate the next decade of digital discovery.",
+      "The transition is not SEO vs structured data. It is SEO plus structured data. Build your verification architecture atop your existing search position. The entities that establish authority in both layers will dominate the next decade of digital discovery.",
     ],
   },
 ];
