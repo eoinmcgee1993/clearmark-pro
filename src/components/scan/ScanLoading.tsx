@@ -1,11 +1,11 @@
 import { useState, useEffect } from "react";
 
 const phases = [
-  "Scanning Global Registries…",
-  "Cross-referencing Schema Layers…",
-  "Evaluating Semantic Authority…",
-  "Measuring Provenance Depth…",
-  "Compiling Diagnostic Summary…",
+  "Scanning registries…",
+  "Cross-referencing schema layers…",
+  "Evaluating entity authority…",
+  "Measuring AEP depth…",
+  "Compiling verification summary…",
 ];
 
 const ScanLoading = () => {
@@ -22,7 +22,6 @@ const ScanLoading = () => {
       const raw = step / steps;
       const eased = 1 - Math.pow(1 - raw, 3);
       setProgress(Math.min(eased * 100, 99));
-
       if (step >= steps) clearInterval(timer);
     }, interval);
 
@@ -34,15 +33,15 @@ const ScanLoading = () => {
   return (
     <div className="text-center animate-fade-in py-12">
       <span className="inline-block font-body text-[10px] tracking-[0.4em] uppercase text-muted-foreground mb-8">
-        Establishing Alignment
+        Verifying Presence
       </span>
 
       <div className="relative w-32 h-32 mx-auto mb-8">
         <svg className="w-full h-full -rotate-90" viewBox="0 0 120 120">
-          <circle cx="60" cy="60" r="54" fill="none" className="stroke-parchment-dark" strokeWidth="4" />
+          <circle cx="60" cy="60" r="54" fill="none" className="stroke-secondary" strokeWidth="4" />
           <circle
             cx="60" cy="60" r="54" fill="none"
-            className="stroke-gold"
+            className="stroke-primary"
             strokeWidth="4"
             strokeLinecap="round"
             strokeDasharray={2 * Math.PI * 54}

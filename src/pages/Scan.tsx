@@ -152,7 +152,7 @@ const Scan = () => {
           <div className="relative w-20 h-20 mx-auto mb-6">
             <svg className="w-full h-full -rotate-90 animate-spin" style={{ animationDuration: "2s" }} viewBox="0 0 120 120">
               <circle cx="60" cy="60" r="54" fill="none" className="stroke-border" strokeWidth="4" />
-              <circle cx="60" cy="60" r="54" fill="none" className="stroke-gold" strokeWidth="4" strokeLinecap="round"
+              <circle cx="60" cy="60" r="54" fill="none" className="stroke-primary" strokeWidth="4" strokeLinecap="round"
                 strokeDasharray={2 * Math.PI * 54} strokeDashoffset={2 * Math.PI * 54 * 0.7} />
             </svg>
           </div>
@@ -171,13 +171,13 @@ const Scan = () => {
         <div className="container mx-auto max-w-4xl">
           <div className="text-center mb-12 animate-fade-in">
             <span className="inline-block font-body text-[10px] tracking-[0.4em] uppercase text-muted-foreground mb-4">
-              Provenance Scanner
+              Clearmark Scanner
             </span>
             <h1 className="text-4xl md:text-5xl font-heading font-bold text-foreground mb-4">
-              Audit Your <span className="text-gold italic">Identity</span>
+              Verify Your <span className="text-primary italic">Presence</span>
             </h1>
             <p className="font-body text-sm text-muted-foreground max-w-lg mx-auto">
-              Enter any URL to scan for JSON-LD schema, structured data integrity, and answer engine visibility.
+              Enter any URL to scan for JSON-LD schema, structured data integrity, and Answer Engine Presence.
             </p>
           </div>
 

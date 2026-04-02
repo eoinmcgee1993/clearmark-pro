@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,65 +6,66 @@
 
 @layer base {
   :root {
-    --background: 43 33% 98%;
-    --foreground: 0 0% 4%;
+    --background: 0 0% 100%;
+    --foreground: 240 14% 7%;
 
-    --card: 40 30% 97%;
-    --card-foreground: 0 0% 4%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 14% 7%;
 
-    --popover: 43 33% 98%;
-    --popover-foreground: 0 0% 4%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 14% 7%;
 
-    --primary: 38 75% 38%;
-    --primary-foreground: 43 33% 98%;
+    --primary: 220 100% 50%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 40 20% 93%;
-    --secondary-foreground: 0 0% 4%;
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 240 14% 7%;
 
-    --muted: 40 15% 94%;
-    --muted-foreground: 30 5% 45%;
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 9% 46%;
 
-    --accent: 38 75% 38%;
-    --accent-foreground: 43 33% 98%;
+    --accent: 220 100% 50%;
+    --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 38 40% 85%;
-    --input: 38 30% 88%;
-    --ring: 38 75% 38%;
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
 
-    --radius: 0.375rem;
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 220 100% 50%;
 
-    --gold: 38 75% 38%;
-    --gold-light: 38 60% 70%;
-    --gold-border: 38 50% 78%;
-    --parchment: 43 33% 98%;
-    --parchment-dark: 40 25% 93%;
+    --radius: 0.5rem;
 
-    --font-heading: 'Cormorant Garamond', Georgia, serif;
-    --font-body: 'Inter', system-ui, sans-serif;
+    --trust-blue: 220 100% 50%;
+    --trust-blue-light: 220 80% 65%;
+    --clearmark-green: 142 71% 45%;
 
-    --shadow-soft: 0 2px 20px -4px hsl(38 30% 50% / 0.08);
-    --shadow-card: 0 4px 30px -8px hsl(38 30% 50% / 0.1);
-    --shadow-elevated: 0 8px 40px -12px hsl(38 30% 50% / 0.15);
+    --font-heading: 'Fraunces', Georgia, serif;
+    --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
 
-    --sidebar-background: 40 25% 96%;
-    --sidebar-foreground: 0 0% 4%;
-    --sidebar-primary: 38 75% 38%;
-    --sidebar-primary-foreground: 43 33% 98%;
-    --sidebar-accent: 40 20% 93%;
-    --sidebar-accent-foreground: 0 0% 4%;
-    --sidebar-border: 38 40% 85%;
-    --sidebar-ring: 38 75% 38%;
+    --shadow-soft: 0 2px 20px -4px hsl(220 20% 50% / 0.06);
+    --shadow-card: 0 4px 30px -8px hsl(220 20% 50% / 0.08);
+    --shadow-elevated: 0 8px 40px -12px hsl(220 20% 50% / 0.12);
 
-    --vault: 0 0% 4%;
-    --vault-foreground: 40 20% 93%;
-    --vault-gold: 38 75% 52%;
-    --vault-muted: 30 5% 50%;
-    --vault-border: 0 0% 15%;
-    --vault-surface: 0 0% 7%;
-    --vault-code: 38 40% 72%;
+    --sidebar-background: 220 14% 97%;
+    --sidebar-foreground: 240 14% 7%;
+    --sidebar-primary: 220 100% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 14% 96%;
+    --sidebar-accent-foreground: 240 14% 7%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 220 100% 50%;
+
+    --vault: 240 14% 4%;
+    --vault-foreground: 220 14% 93%;
+    --vault-gold: 220 100% 56%;
+    --vault-muted: 220 9% 50%;
+    --vault-border: 220 10% 15%;
+    --vault-surface: 240 12% 7%;
+    --vault-code: 220 60% 72%;
   }
 }
 
@@ -76,7 +77,7 @@
   body {
     @apply bg-background text-foreground;
     font-family: var(--font-body);
-    font-weight: 300;
+    font-weight: 400;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -89,24 +90,24 @@
 }
 
 @layer utilities {
-  .gold-border {
-    border: 1px solid hsl(var(--gold-border));
+  .cm-border {
+    border: 1px solid hsl(var(--border));
   }
 
-  .gold-border-subtle {
-    border: 1px solid hsl(var(--gold-border) / 0.5);
+  .cm-border-subtle {
+    border: 1px solid hsl(var(--border) / 0.7);
   }
 
-  .text-gold {
-    color: hsl(var(--gold));
+  .text-trust-blue {
+    color: hsl(var(--trust-blue));
   }
 
-  .bg-parchment {
-    background-color: hsl(var(--parchment));
+  .text-clearmark-green {
+    color: hsl(var(--clearmark-green));
   }
 
-  .bg-parchment-dark {
-    background-color: hsl(var(--parchment-dark));
+  .glass-card {
+    @apply backdrop-blur-xl bg-white/70 border border-border;
   }
 
   .shadow-soft {
@@ -119,6 +120,35 @@
 
   .shadow-elevated {
     box-shadow: var(--shadow-elevated);
+  }
+
+  /* Legacy utility aliases for compatibility */
+  .gold-border {
+    border: 1px solid hsl(var(--primary));
+  }
+
+  .gold-border-subtle {
+    border: 1px solid hsl(var(--border));
+  }
+
+  .text-gold {
+    color: hsl(var(--primary));
+  }
+
+  .bg-parchment {
+    background-color: hsl(var(--background));
+  }
+
+  .bg-parchment-dark {
+    background-color: hsl(var(--secondary));
+  }
+
+  .stroke-gold {
+    stroke: hsl(var(--primary));
+  }
+
+  .stroke-parchment-dark {
+    stroke: hsl(var(--secondary));
   }
 
   .hero-vignette {

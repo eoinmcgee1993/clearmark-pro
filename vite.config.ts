@@ -23,9 +23,9 @@ export default defineConfig(({ mode }) => ({
         globPatterns: ["**/*.{js,css,html,ico,png,svg,woff2}"],
       },
       manifest: {
-        name: "Folio Renaissance — Sovereign Vault",
-        short_name: "Sovereign Vault",
-        description: "Your sealed provenance portfolio",
+        name: "Clearmark — Verification Standard",
+        short_name: "Clearmark",
+        description: "Your Answer Engine Verification Standard",
         theme_color: "#0A0A0A",
         background_color: "#0A0A0A",
         display: "standalone",

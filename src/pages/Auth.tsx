@@ -55,14 +55,14 @@ const Auth = () => {
       <div className="w-full max-w-md animate-fade-in">
         <div className="text-center mb-10">
           <span className="font-body text-[10px] tracking-[0.4em] uppercase text-muted-foreground block mb-4">
-            Sovereign Access
+            Verification Access
           </span>
           <h1 className="text-4xl font-heading font-bold text-foreground">
-            Folio <span className="text-gold italic">Renaissance</span>
+            Clear<span className="text-primary italic">mark</span>
           </h1>
         </div>
 
-        <div className="gold-border-subtle p-8 shadow-card">
+        <div className="border border-border rounded-lg p-8 shadow-card">
           <form onSubmit={handleSubmit} className="space-y-5">
             <div>
               <label className="font-body text-[10px] tracking-[0.2em] uppercase text-muted-foreground block mb-2">
@@ -73,7 +73,7 @@ const Auth = () => {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
-                className="w-full bg-background border border-border px-4 py-3 font-body text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-gold"
+                className="w-full bg-background border border-border px-4 py-3 font-body text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary rounded-md"
                 placeholder="you@domain.com"
               />
             </div>
@@ -87,14 +87,14 @@ const Auth = () => {
                 onChange={(e) => setPassword(e.target.value)}
                 required
                 minLength={6}
-                className="w-full bg-background border border-border px-4 py-3 font-body text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-gold"
+                className="w-full bg-background border border-border px-4 py-3 font-body text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary rounded-md"
                 placeholder="••••••••"
               />
             </div>
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-primary text-primary-foreground px-6 py-3.5 font-body text-xs tracking-[0.2em] uppercase transition-all duration-300 hover:shadow-elevated disabled:opacity-60"
+              className="w-full bg-primary text-primary-foreground px-6 py-3.5 font-body text-xs tracking-[0.15em] uppercase transition-all duration-300 hover:shadow-elevated disabled:opacity-60 rounded-md"
             >
               {loading ? "Processing…" : isLogin ? "Sign In" : "Create Account"}
             </button>
@@ -113,7 +113,7 @@ const Auth = () => {
 
           <button
             onClick={handleGoogleLogin}
-            className="w-full gold-border px-6 py-3.5 font-body text-xs tracking-[0.15em] uppercase text-foreground transition-all duration-300 hover:bg-parchment-dark flex items-center justify-center gap-3"
+            className="w-full border border-border px-6 py-3.5 font-body text-xs tracking-[0.15em] uppercase text-foreground transition-all duration-300 hover:bg-secondary flex items-center justify-center gap-3 rounded-md"
           >
             <svg className="w-4 h-4" viewBox="0 0 24 24">
               <path fill="currentColor" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/>
@@ -128,7 +128,7 @@ const Auth = () => {
             {isLogin ? "No account?" : "Already have an account?"}{" "}
             <button
               onClick={() => setIsLogin(!isLogin)}
-              className="text-gold hover:underline"
+              className="text-primary hover:underline"
             >
               {isLogin ? "Create one" : "Sign in"}
             </button>

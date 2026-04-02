@@ -6,33 +6,33 @@ const tiers = [
     price: "$9",
     period: "one-time",
     description:
-      "Run a provenance audit on any URL. Pay only when you want the full diagnostic report.",
+      "Run a verification audit on any URL. Pay only when you want the full diagnostic report.",
     features: [
-      "Provenance Index score (free)",
+      "AEP Score (free)",
       "Full diagnostic findings",
       "JSON-LD schema analysis",
       "Meta & performance breakdown",
-      "Actionable recommendations",
+      "Actionable fix suggestions",
     ],
-    cta: "Begin Audit",
+    cta: "Start Free Scan",
     highlighted: false,
     featured: false,
   },
   {
-    label: "Standard Inscription",
-    tag: "Architect's Choice",
+    label: "Professional Verification",
+    tag: "Recommended",
     price: "$299",
     period: "one-time",
     description:
-      "The definitive architectural record for established professional brands.",
+      "The definitive verification record for established professional brands.",
     features: [
       "Bespoke JSON-LD schema for your niche",
-      "10-entry Answer Registry (Academic-Elite tone)",
+      "10-entry Answer Registry",
       "AI-generated Signature Narrative",
-      "Downloadable PDF Certificate of Inscription",
-      "Sovereign Vault access (dark luxury portal)",
+      "Downloadable Certificate of Verification",
+      "Clearmark Vault access",
     ],
-    cta: "SECURE THE MASTER FOLIO",
+    cta: "GET VERIFIED",
     highlighted: false,
     featured: true,
   },
@@ -41,7 +41,7 @@ const tiers = [
     price: "$49",
     period: "/month",
     description:
-      "Unlimited scans, continuous tracking, and alerts when your provenance changes.",
+      "Unlimited scans, continuous tracking, and alerts when your AEP changes.",
     features: [
       "Everything in Per Scan",
       "Unlimited scan unlocks",
@@ -61,43 +61,41 @@ const PricingSection = () => {
   return (
     <section id="pricing" className="py-24 px-8">
       <div className="container mx-auto max-w-5xl">
-        {/* Header */}
         <div className="text-center mb-16 animate-fade-in">
           <span className="inline-block font-body text-[10px] tracking-[0.4em] uppercase text-muted-foreground mb-4">
             Investment
           </span>
           <h2 className="text-4xl md:text-5xl font-heading font-bold text-foreground mb-4">
-            Choose Your <span className="text-gold italic">Path</span>
+            Choose Your <span className="text-primary italic">Plan</span>
           </h2>
           <p className="font-body text-sm text-muted-foreground max-w-md mx-auto">
-            From a single diagnostic scan to a fully sealed provenance record — select the tier that fits your needs.
+            From a single scan to a fully verified record — select the tier that fits your needs.
           </p>
         </div>
 
-        {/* Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {tiers.map((tier, i) => (
             <div
               key={tier.label}
-              className={`relative flex flex-col p-8 shadow-card animate-fade-in ${
+              className={`relative flex flex-col p-8 shadow-card animate-fade-in rounded-lg ${
                 tier.featured
-                  ? "gold-border-subtle ring-2 ring-gold/40 bg-card"
+                  ? "border-2 border-primary/40 ring-1 ring-primary/20 bg-card"
                   : tier.highlighted
-                  ? "gold-border-subtle ring-1 ring-gold/30 bg-card"
-                  : "gold-border-subtle"
+                  ? "border border-primary/30 bg-card"
+                  : "border border-border"
               }`}
               style={{
                 animationDelay: `${0.1 * (i + 1)}s`,
-                ...(tier.featured ? { boxShadow: "0 0 30px -5px hsl(var(--gold) / 0.25)" } : {}),
+                ...(tier.featured ? { boxShadow: "0 0 30px -5px hsl(var(--primary) / 0.15)" } : {}),
               }}
             >
               {tier.featured && (
-                <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-gold text-primary-foreground font-body text-[9px] tracking-[0.2em] uppercase px-4 py-1 whitespace-nowrap">
-                  Priority Alignment
+                <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-primary text-primary-foreground font-body text-[9px] tracking-[0.15em] uppercase px-4 py-1 rounded-full whitespace-nowrap">
+                  Recommended
                 </span>
               )}
               {tier.highlighted && !tier.featured && (
-                <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-primary text-primary-foreground font-body text-[9px] tracking-[0.2em] uppercase px-4 py-1">
+                <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-foreground text-background font-body text-[9px] tracking-[0.15em] uppercase px-4 py-1 rounded-full">
                   Most Popular
                 </span>
               )}
@@ -106,7 +104,7 @@ const PricingSection = () => {
                 {tier.label}
               </span>
               {tier.tag && (
-                <span className="font-body text-[9px] tracking-[0.2em] uppercase text-gold mb-2">
+                <span className="font-body text-[9px] tracking-[0.15em] uppercase text-primary mb-2">
                   {tier.tag}
                 </span>
               )}
@@ -130,7 +128,7 @@ const PricingSection = () => {
                     key={feature}
                     className="flex items-start gap-2.5 font-body text-sm text-foreground"
                   >
-                    <span className="text-gold mt-0.5 shrink-0">✓</span>
+                    <span className="text-success mt-0.5 shrink-0">✓</span>
                     {feature}
                   </li>
                 ))}
@@ -138,12 +136,12 @@ const PricingSection = () => {
 
               <button
                 onClick={() => navigate("/auth")}
-                className={`w-full py-4 font-body text-xs tracking-[0.2em] uppercase transition-all duration-300 active:scale-[0.98] ${
+                className={`w-full py-4 font-body text-xs tracking-[0.15em] uppercase transition-all duration-300 active:scale-[0.98] rounded-md ${
                   tier.featured
-                    ? "bg-gold text-primary-foreground hover:shadow-elevated"
-                    : tier.highlighted
                     ? "bg-primary text-primary-foreground hover:shadow-elevated"
-                    : "gold-border text-foreground hover:bg-parchment-dark"
+                    : tier.highlighted
+                    ? "bg-foreground text-background hover:shadow-elevated"
+                    : "border border-border text-foreground hover:bg-secondary"
                 }`}
               >
                 {tier.cta}
@@ -151,7 +149,7 @@ const PricingSection = () => {
               {tier.label === "Per Scan" && (
                 <a
                   href="/sample-report"
-                  className="block text-center mt-3 font-body text-[10px] tracking-[0.15em] uppercase text-gold underline underline-offset-4 hover:text-gold/80 transition-colors"
+                  className="block text-center mt-3 font-body text-[10px] tracking-[0.15em] uppercase text-primary underline underline-offset-4 hover:text-primary/80 transition-colors"
                 >
                   Preview Sample Report →
                 </a>
@@ -160,8 +158,7 @@ const PricingSection = () => {
           ))}
         </div>
 
-        {/* Trust line */}
-        <p className="text-center font-body text-[10px] tracking-[0.2em] uppercase text-muted-foreground mt-10">
+        <p className="text-center font-body text-[10px] tracking-[0.15em] uppercase text-muted-foreground mt-10">
           Secure checkout via Stripe · Cancel anytime · No hidden fees
         </p>
       </div>
