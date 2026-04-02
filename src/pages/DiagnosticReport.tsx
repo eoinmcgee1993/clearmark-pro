@@ -171,6 +171,8 @@ const DiagnosticReport = () => {
   const [score, setScore] = useState(42);
   const [findings, setFindings] = useState<DiagnosticFinding[]>([]);
   const [scannedUrl, setScannedUrl] = useState(searchParams.get("url") || "yourdomain.com");
+  const [c2paOpen, setC2paOpen] = useState(false);
+  const [c2paFinding, setC2paFinding] = useState("");
 
   const scanId = searchParams.get("id") || "CM-0042";
 
