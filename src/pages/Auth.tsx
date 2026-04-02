@@ -94,7 +94,7 @@ const Auth = () => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-primary text-primary-foreground px-6 py-3.5 font-body text-xs tracking-[0.2em] uppercase transition-all duration-300 hover:shadow-elevated disabled:opacity-60"
+              className="w-full bg-primary text-primary-foreground px-6 py-3.5 font-body text-xs tracking-[0.15em] uppercase transition-all duration-300 hover:shadow-elevated disabled:opacity-60 rounded-md"
             >
               {loading ? "Processing…" : isLogin ? "Sign In" : "Create Account"}
             </button>
