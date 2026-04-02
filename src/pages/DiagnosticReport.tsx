@@ -411,6 +411,19 @@ const DiagnosticReport = () => {
                         </div>
                       )}
 
+                      {f.suggestedFix && (
+                        <div className="mt-4">
+                          <button
+                            disabled
+                            className="flex items-center gap-2 border border-cc-cyan/30 text-cc-cyan/50 px-4 py-2 font-body text-[10px] tracking-[0.15em] uppercase cursor-not-allowed rounded-md"
+                          >
+                            <Lock className="w-3 h-3" />
+                            Auto-Apply
+                            <span className="bg-cc-cyan/10 text-cc-cyan/60 px-2 py-0.5 text-[8px] tracking-[0.2em] uppercase rounded">Coming Soon</span>
+                          </button>
+                        </div>
+                      )}
+
                       <div className="border-t border-cc-border pt-3 mt-4">
                         <button
                           onClick={() => { setC2paFinding(f.label); setC2paOpen(true); }}
