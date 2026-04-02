@@ -50,7 +50,7 @@ const HeroSection = ({ onSelectIndustry }: HeroSectionProps) => {
           <h1 className="text-5xl md:text-6xl lg:text-7xl font-heading font-bold text-foreground leading-[0.95] mb-8">
             Every Answer
             <br />
-            <span className="text-primary italic">Deserves a Source.</span>
+            <span className="text-cc-cyan italic">Deserves a Source.</span>
           </h1>
 
           <p className="font-body text-base md:text-lg text-muted-foreground leading-relaxed max-w-lg mx-auto mb-12">
@@ -67,15 +67,15 @@ const HeroSection = ({ onSelectIndustry }: HeroSectionProps) => {
                 value={url}
                 onChange={(e) => setUrl(e.target.value)}
                 placeholder="https://yourbrand.com"
-                className="w-full bg-background border border-border px-5 py-3.5 font-body text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all rounded-md"
+                className="w-full bg-secondary border border-border px-5 py-3.5 font-body text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-cc-cyan focus:ring-2 focus:ring-cc-cyan/20 transition-all rounded-md"
               />
               {scanning && (
                 <>
-                  <div className="absolute inset-0 rounded-md border-2 border-primary/40 animate-radar-sweep pointer-events-none" />
-                  <div className="absolute inset-0 rounded-md border-2 border-primary/25 animate-radar-sweep pointer-events-none" style={{ animationDelay: "0.5s" }} />
-                  <div className="absolute inset-0 rounded-md border-2 border-primary/15 animate-radar-sweep pointer-events-none" style={{ animationDelay: "1s" }} />
+                  <div className="absolute inset-0 rounded-md border-2 border-cc-cyan/40 animate-radar-sweep pointer-events-none" />
+                  <div className="absolute inset-0 rounded-md border-2 border-cc-cyan/25 animate-radar-sweep pointer-events-none" style={{ animationDelay: "0.5s" }} />
+                  <div className="absolute inset-0 rounded-md border-2 border-cc-cyan/15 animate-radar-sweep pointer-events-none" style={{ animationDelay: "1s" }} />
                   <div className="absolute inset-0 rounded-md overflow-hidden pointer-events-none">
-                    <div className="absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-primary/10 to-transparent animate-scan-line" />
+                    <div className="absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-cc-cyan/10 to-transparent animate-scan-line" />
                   </div>
                 </>
               )}
@@ -91,7 +91,7 @@ const HeroSection = ({ onSelectIndustry }: HeroSectionProps) => {
 
           <p className="font-body text-xs text-muted-foreground">
             Free instant score · No login required ·{" "}
-            <a href="/sample-report" className="text-primary font-medium underline underline-offset-4 hover:text-primary/80 transition-colors">
+            <a href="/sample-report" className="text-cc-cyan font-medium underline underline-offset-4 hover:text-cc-cyan/80 transition-colors">
               Preview a Sample Report →
             </a>
           </p>
@@ -99,14 +99,14 @@ const HeroSection = ({ onSelectIndustry }: HeroSectionProps) => {
           {/* Scanning State */}
           {scanning && (
             <div className="mt-8">
-              <ScanLoading />
+              <ScanLoading dark />
             </div>
           )}
 
           {/* Score Result */}
           {scoreResult && !scanning && (
-            <div className="mt-8 border border-border rounded-lg p-8 shadow-card animate-fade-in max-w-md mx-auto">
-              <AEPGauge score={scoreResult.score} size={112} />
+            <div className="mt-8 glass-card-dark rounded-lg p-8 animate-fade-in max-w-md mx-auto">
+              <AEPGauge score={scoreResult.score} size={112} dark />
               <h3 className="font-heading text-xl font-bold text-foreground mt-4 mb-2">Verification Gap Detected</h3>
               <p className="font-body text-xs text-muted-foreground mb-4">{scoreResult.url}</p>
               <button
@@ -120,8 +120,8 @@ const HeroSection = ({ onSelectIndustry }: HeroSectionProps) => {
 
           {/* Pre-scan placeholder */}
           {!scoreResult && !scanning && (
-            <div className="mt-8 border border-border rounded-lg p-8 shadow-card animate-fade-in max-w-md mx-auto">
-              <AEPGauge score={0} animate={false} label="AEP Score" />
+            <div className="mt-8 glass-card-dark rounded-lg p-8 animate-fade-in max-w-md mx-auto">
+              <AEPGauge score={0} animate={false} label="AEP Score" dark />
               <h3 className="font-heading text-xl font-bold text-muted-foreground mt-4 mb-2 pulse">
                 Awaiting Verification…
               </h3>
@@ -139,7 +139,7 @@ const HeroSection = ({ onSelectIndustry }: HeroSectionProps) => {
         </div>
 
         {/* Stats Bar */}
-        <div className="mt-16 border border-border rounded-lg p-10 shadow-card animate-fade-in max-w-4xl mx-auto glass-card" style={{ animationDelay: "0.4s" }}>
+        <div className="mt-16 glass-card-dark rounded-lg p-10 animate-fade-in max-w-4xl mx-auto" style={{ animationDelay: "0.4s" }}>
           <div className="grid grid-cols-3 gap-8">
             {[
               { value: "6", label: "Industry Verticals" },
@@ -147,7 +147,7 @@ const HeroSection = ({ onSelectIndustry }: HeroSectionProps) => {
               { value: "10", label: "Canonical Registry Blocks" },
             ].map((stat) => (
               <div key={stat.label} className="text-center">
-                <div className="font-heading text-3xl md:text-4xl font-bold text-primary mb-2">
+                <div className="font-heading text-3xl md:text-4xl font-bold text-cc-cyan mb-2">
                   {stat.value}
                 </div>
                 <div className="font-body text-[11px] tracking-[0.15em] uppercase text-muted-foreground">

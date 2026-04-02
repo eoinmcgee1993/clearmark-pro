@@ -66,7 +66,7 @@ const PricingSection = () => {
             Investment
           </span>
           <h2 className="text-4xl md:text-5xl font-heading font-bold text-foreground mb-4">
-            Choose Your <span className="text-primary italic">Plan</span>
+            Choose Your <span className="text-cc-cyan italic">Plan</span>
           </h2>
           <p className="font-body text-sm text-muted-foreground max-w-md mx-auto">
             From a single scan to a fully verified record — select the tier that fits your needs.
@@ -77,25 +77,25 @@ const PricingSection = () => {
           {tiers.map((tier, i) => (
             <div
               key={tier.label}
-              className={`relative flex flex-col p-8 shadow-card animate-fade-in rounded-lg ${
+              className={`relative flex flex-col p-8 animate-fade-in rounded-lg ${
                 tier.featured
-                  ? "border-2 border-primary/40 ring-1 ring-primary/20 bg-card"
+                  ? "glass-card-dark border-cc-cyan/30 ring-1 ring-cc-cyan/20"
                   : tier.highlighted
-                  ? "border border-primary/30 bg-card"
-                  : "border border-border"
+                  ? "glass-card-dark border-primary/30"
+                  : "glass-card-dark"
               }`}
               style={{
                 animationDelay: `${0.1 * (i + 1)}s`,
-                ...(tier.featured ? { boxShadow: "0 0 30px -5px hsl(var(--primary) / 0.15)" } : {}),
+                ...(tier.featured ? { boxShadow: "0 0 30px -5px hsl(185 100% 55% / 0.15)" } : {}),
               }}
             >
               {tier.featured && (
-                <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-primary text-primary-foreground font-body text-[9px] tracking-[0.15em] uppercase px-4 py-1 rounded-full whitespace-nowrap">
+                <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-cc-cyan text-accent-foreground font-body text-[9px] tracking-[0.15em] uppercase px-4 py-1 rounded-full whitespace-nowrap">
                   Recommended
                 </span>
               )}
               {tier.highlighted && !tier.featured && (
-                <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-foreground text-background font-body text-[9px] tracking-[0.15em] uppercase px-4 py-1 rounded-full">
+                <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-primary text-primary-foreground font-body text-[9px] tracking-[0.15em] uppercase px-4 py-1 rounded-full">
                   Most Popular
                 </span>
               )}
@@ -104,7 +104,7 @@ const PricingSection = () => {
                 {tier.label}
               </span>
               {tier.tag && (
-                <span className="font-body text-[9px] tracking-[0.15em] uppercase text-primary mb-2">
+                <span className="font-body text-[9px] tracking-[0.15em] uppercase text-cc-cyan mb-2">
                   {tier.tag}
                 </span>
               )}
@@ -138,9 +138,9 @@ const PricingSection = () => {
                 onClick={() => navigate("/auth")}
                 className={`w-full py-4 font-body text-xs tracking-[0.15em] uppercase transition-all duration-300 active:scale-[0.98] rounded-md ${
                   tier.featured
-                    ? "bg-primary text-primary-foreground hover:shadow-elevated"
+                    ? "bg-cc-cyan text-accent-foreground hover:shadow-elevated"
                     : tier.highlighted
-                    ? "bg-foreground text-background hover:shadow-elevated"
+                    ? "bg-primary text-primary-foreground hover:shadow-elevated"
                     : "border border-border text-foreground hover:bg-secondary"
                 }`}
               >
@@ -149,7 +149,7 @@ const PricingSection = () => {
               {tier.label === "Per Scan" && (
                 <a
                   href="/sample-report"
-                  className="block text-center mt-3 font-body text-[10px] tracking-[0.15em] uppercase text-primary underline underline-offset-4 hover:text-primary/80 transition-colors"
+                  className="block text-center mt-3 font-body text-[10px] tracking-[0.15em] uppercase text-cc-cyan underline underline-offset-4 hover:text-cc-cyan/80 transition-colors"
                 >
                   Preview Sample Report →
                 </a>

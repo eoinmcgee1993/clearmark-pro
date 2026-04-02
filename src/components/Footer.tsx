@@ -13,7 +13,7 @@ const Footer = () => {
   };
 
   return (
-    <footer className="border-t border-border bg-background py-16 px-8">
+    <footer className="border-t border-border bg-secondary py-16 px-8">
       <div className="container mx-auto max-w-5xl">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
           <div>
@@ -30,16 +30,16 @@ const Footer = () => {
               Navigation
             </span>
             <nav className="flex flex-col gap-2.5">
-              <button onClick={scrollToPricing} className="font-body text-sm text-foreground hover:text-primary transition-colors text-left">
+              <button onClick={scrollToPricing} className="font-body text-sm text-foreground hover:text-cc-cyan transition-colors text-left">
                 Pricing
               </button>
-              <button onClick={() => navigate("/blog")} className="font-body text-sm text-foreground hover:text-primary transition-colors text-left">
+              <button onClick={() => navigate("/blog")} className="font-body text-sm text-foreground hover:text-cc-cyan transition-colors text-left">
                 Blog
               </button>
-              <button onClick={() => navigate("/sample-report")} className="font-body text-sm text-foreground hover:text-primary transition-colors text-left">
+              <button onClick={() => navigate("/sample-report")} className="font-body text-sm text-foreground hover:text-cc-cyan transition-colors text-left">
                 Sample Report
               </button>
-              <button onClick={() => navigate("/auth")} className="font-body text-sm text-foreground hover:text-primary transition-colors text-left">
+              <button onClick={() => navigate("/auth")} className="font-body text-sm text-foreground hover:text-cc-cyan transition-colors text-left">
                 Sign In
               </button>
             </nav>
@@ -50,22 +50,22 @@ const Footer = () => {
               Industries
             </span>
             <nav className="flex flex-col gap-2.5">
-              <button onClick={() => navigate("/json-ld-for-medical-practices")} className="font-body text-sm text-foreground hover:text-primary transition-colors text-left">
+              <button onClick={() => navigate("/json-ld-for-medical-practices")} className="font-body text-sm text-foreground hover:text-cc-cyan transition-colors text-left">
                 Medical Practices
               </button>
-              <button onClick={() => navigate("/json-ld-for-real-estate")} className="font-body text-sm text-foreground hover:text-primary transition-colors text-left">
+              <button onClick={() => navigate("/json-ld-for-real-estate")} className="font-body text-sm text-foreground hover:text-cc-cyan transition-colors text-left">
                 Real Estate
               </button>
-              <button onClick={() => navigate("/json-ld-for-dentists")} className="font-body text-sm text-foreground hover:text-primary transition-colors text-left">
+              <button onClick={() => navigate("/json-ld-for-dentists")} className="font-body text-sm text-foreground hover:text-cc-cyan transition-colors text-left">
                 Dentists
               </button>
-              <button onClick={() => navigate("/json-ld-for-lawyers")} className="font-body text-sm text-foreground hover:text-primary transition-colors text-left">
+              <button onClick={() => navigate("/json-ld-for-lawyers")} className="font-body text-sm text-foreground hover:text-cc-cyan transition-colors text-left">
                 Lawyers
               </button>
-              <button onClick={() => navigate("/json-ld-for-restaurants")} className="font-body text-sm text-foreground hover:text-primary transition-colors text-left">
+              <button onClick={() => navigate("/json-ld-for-restaurants")} className="font-body text-sm text-foreground hover:text-cc-cyan transition-colors text-left">
                 Restaurants
               </button>
-              <button onClick={() => navigate("/json-ld-for-aesthetic-clinics")} className="font-body text-sm text-foreground hover:text-primary transition-colors text-left">
+              <button onClick={() => navigate("/json-ld-for-aesthetic-clinics")} className="font-body text-sm text-foreground hover:text-cc-cyan transition-colors text-left">
                 Aesthetic Clinics
               </button>
             </nav>
@@ -76,10 +76,10 @@ const Footer = () => {
               Legal
             </span>
             <nav className="flex flex-col gap-2.5">
-              <button onClick={() => navigate("/privacy")} className="font-body text-sm text-foreground hover:text-primary transition-colors text-left">
+              <button onClick={() => navigate("/privacy")} className="font-body text-sm text-foreground hover:text-cc-cyan transition-colors text-left">
                 Privacy Policy
               </button>
-              <button onClick={() => navigate("/terms")} className="font-body text-sm text-foreground hover:text-primary transition-colors text-left">
+              <button onClick={() => navigate("/terms")} className="font-body text-sm text-foreground hover:text-cc-cyan transition-colors text-left">
                 Terms of Service
               </button>
             </nav>

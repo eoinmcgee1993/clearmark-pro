@@ -12,11 +12,11 @@ const ClearmarkBadge = () => {
           <span className="font-body text-[10px] tracking-[0.15em] uppercase text-success">Schema Verified</span>
         </div>
       </div>
-      <div className="bg-foreground rounded-md p-3 mt-3">
-        <pre className="font-mono text-[10px] text-muted-foreground/60 leading-relaxed">
+      <div className="bg-secondary rounded-md p-3 mt-3">
+        <pre className="font-mono text-[10px] text-muted-foreground leading-relaxed">
           <span className="text-blue-400">&lt;script</span>{" "}
           <span className="text-green-400">src</span>
-          <span className="text-white">=</span>
+          <span className="text-foreground">=</span>
           <span className="text-orange-300">"clearmark.js"</span>
           <span className="text-blue-400">&gt;&lt;/script&gt;</span>
         </pre>
