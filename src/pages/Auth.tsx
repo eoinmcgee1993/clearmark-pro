@@ -128,7 +128,7 @@ const Auth = () => {
             {isLogin ? "No account?" : "Already have an account?"}{" "}
             <button
               onClick={() => setIsLogin(!isLogin)}
-              className="text-gold hover:underline"
+              className="text-primary hover:underline"
             >
               {isLogin ? "Create one" : "Sign in"}
             </button>
