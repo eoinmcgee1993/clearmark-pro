@@ -120,8 +120,7 @@ const ScanResults = ({ result, subscribed, unlocked, onSubscribe, onUnlock, onMa
                 style={{ transition: "stroke-dashoffset 1.5s ease-out" }}
               />
             </svg>
-            <div className="absolute inset-0 flex flex-col items-center justify-center">
-              <span className={`font-heading text-3xl font-bold ${fg}`}>{displayScore}</span>
+              <span className={`font-heading text-3xl font-bold ${dark ? "text-cc-cyan" : fg}`}>{displayScore}</span>
               <span className={`font-body text-[9px] tracking-[0.15em] uppercase ${muted}`}>of 100</span>
             </div>
           </div>
