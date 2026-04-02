@@ -291,9 +291,32 @@ const DiagnosticReport = () => {
           <div className="container mx-auto max-w-3xl">
             {/* Report Header */}
             <div className="text-center mb-4 animate-fade-in">
-              <span className="inline-block font-body text-[9px] tracking-[0.5em] uppercase text-cc-muted mb-6 border border-cc-border px-4 py-2 rounded">
-                Verification Report #{scanId}
-              </span>
+              <div className="flex items-center justify-center gap-3 mb-6">
+                <span className="inline-block font-body text-[9px] tracking-[0.5em] uppercase text-cc-muted border border-cc-border px-4 py-2 rounded">
+                  Verification Report #{scanId}
+                </span>
+                <button
+                  onClick={() => {
+                    const url = `${window.location.origin}/diagnostic-report?id=${scanId}&url=${encodeURIComponent(scannedUrl)}`;
+                    navigator.clipboard.writeText(url).then(() => {
+                      toast.success("Shareable link copied to clipboard");
+                    }).catch(() => {
+                      const ta = document.createElement("textarea");
+                      ta.value = url;
+                      document.body.appendChild(ta);
+                      ta.select();
+                      document.execCommand("copy");
+                      document.body.removeChild(ta);
+                      toast.success("Shareable link copied to clipboard");
+                    });
+                  }}
+                  className="flex items-center gap-1.5 font-body text-[9px] tracking-[0.2em] uppercase text-cc-muted hover:text-primary border border-cc-border hover:border-primary/40 px-3 py-2 rounded transition-colors"
+                  aria-label="Share report"
+                >
+                  <Share2 className="w-3.5 h-3.5" />
+                  Share
+                </button>
+              </div>
             </div>
 
             <div className="border border-cc-border bg-cc-surface p-4 mb-12 animate-fade-in rounded-lg">
