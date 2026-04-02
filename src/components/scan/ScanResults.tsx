@@ -105,14 +105,14 @@ const ScanResults = ({ result, subscribed, unlocked, onSubscribe, onUnlock, onMa
   return (
     <div className="animate-fade-in">
       {/* Score Gauge */}
-      <div className={`${cardBorder} ${cardBg} p-10 md:p-14 shadow-card mb-10 rounded-lg`}>
+      <div className={`${cardBorder} ${cardClass} p-10 md:p-14 shadow-card mb-10 rounded-lg`}>
         <div className="flex flex-col items-center">
           <div className="relative w-36 h-36 mb-8">
-            <svg className="w-full h-full -rotate-90" viewBox="0 0 120 120">
+            <svg className="w-full h-full -rotate-90" viewBox="0 0 120 120" style={dark ? { filter: "drop-shadow(0 0 12px hsl(185 100% 55% / 0.4))" } : {}}>
               <circle cx="60" cy="60" r="54" fill="none" className={dark ? "stroke-cc-border" : "stroke-muted"} strokeWidth="6" />
               <circle
                 cx="60" cy="60" r="54" fill="none"
-                className="stroke-primary"
+                className={dark ? "stroke-cc-cyan" : "stroke-primary"}
                 strokeWidth="6"
                 strokeLinecap="round"
                 strokeDasharray={circumference}
