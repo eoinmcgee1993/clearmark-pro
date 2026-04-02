@@ -122,6 +122,14 @@ export default {
           "50%": { transform: "scale(1.05)", opacity: "0.7" },
           "100%": { transform: "scale(0.95)", opacity: "1" },
         },
+        "radar-sweep": {
+          "0%": { transform: "scale(1)", opacity: "0.6" },
+          "100%": { transform: "scale(1.8)", opacity: "0" },
+        },
+        "scan-line": {
+          "0%": { transform: "translateX(-100%)" },
+          "100%": { transform: "translateX(200%)" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
