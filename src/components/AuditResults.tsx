@@ -165,7 +165,7 @@ const AuditResults = ({ discipline }: AuditResultsProps) => {
         </div>
 
         {/* Gauge + Status */}
-        <div className="border border-border rounded-lg p-10 md:p-14 shadow-card mb-10 animate-fade-in">
+        <div className="glass-card rounded-lg p-10 md:p-14 shadow-card mb-10 animate-fade-in">
           <div className="flex flex-col items-center">
             <AEPGauge score={score} size={144} />
             <h3 className="font-heading text-2xl md:text-3xl font-bold text-foreground text-center mt-4">
