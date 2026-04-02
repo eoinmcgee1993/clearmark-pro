@@ -292,7 +292,7 @@ const ScanResults = ({ result, subscribed, unlocked, onSubscribe, onUnlock, onMa
             )}
 
             {!subscribed && (
-              <div className={`${cardBorder} ${cardBg} p-8 shadow-card max-w-lg mx-auto rounded-lg`}>
+              <div className={`${cardBorder} ${cardClass} p-8 shadow-card max-w-lg mx-auto rounded-lg`}>
                 <h4 className={`font-heading text-xl font-bold ${fg} mb-2`}>Verification Monitoring</h4>
                 <p className={`font-body text-sm ${muted} mb-4`}>
                   Continuous schema validity tracking and AI search visibility monitoring. Get alerted when your verification status changes.
