@@ -165,7 +165,7 @@ const AuditResults = ({ discipline }: AuditResultsProps) => {
         </div>
 
         {/* Gauge + Status */}
-        <div className="border border-border rounded-lg p-10 md:p-14 shadow-card mb-10 animate-fade-in">
+        <div className="glass-card rounded-lg p-10 md:p-14 shadow-card mb-10 animate-fade-in">
           <div className="flex flex-col items-center">
             <AEPGauge score={score} size={144} />
             <h3 className="font-heading text-2xl md:text-3xl font-bold text-foreground text-center mt-4">
@@ -175,7 +175,7 @@ const AuditResults = ({ discipline }: AuditResultsProps) => {
         </div>
 
         {/* Technical Commentary */}
-        <div className="border border-border rounded-lg p-6 md:p-8 shadow-soft mb-10 animate-fade-in bg-card">
+        <div className="glass-card rounded-lg p-6 md:p-8 shadow-soft mb-10 animate-fade-in">
           <span className="font-body text-[9px] tracking-[0.3em] uppercase text-primary block mb-3">Technical Analysis</span>
           <p className="font-body text-sm text-muted-foreground leading-relaxed">
             While your domain may possess basic metadata, it lacks the verified schema required for Answer Engine authority. Current fragments are being indexed as secondary sources, resulting in reduced visibility across generative discovery layers.
@@ -187,7 +187,9 @@ const AuditResults = ({ discipline }: AuditResultsProps) => {
           {errors.map((error, i) => (
             <div
               key={error.id}
-              className="border border-border rounded-lg p-6 md:p-8 shadow-soft animate-fade-in flex gap-6"
+              className={`glass-card rounded-lg p-6 md:p-8 shadow-soft animate-fade-in flex gap-6 ${
+                i === 0 ? "border-l-2 border-l-destructive" : "border-l-2 border-l-primary/40"
+              }`}
               style={{ animationDelay: `${0.15 * (i + 1)}s` }}
             >
               <span className="font-heading text-2xl font-bold text-primary/40 shrink-0">

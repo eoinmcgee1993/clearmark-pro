@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
-import { Share2, Check, Copy } from "lucide-react";
+import { Share2, Check, Copy, Lock } from "lucide-react";
 import Header from "@/components/Header";
 import C2PACertificateModal from "@/components/C2PACertificateModal";
 
@@ -319,7 +319,7 @@ const DiagnosticReport = () => {
               </div>
             </div>
 
-            <div className="border border-cc-border bg-cc-surface p-4 mb-12 animate-fade-in rounded-lg">
+            <div className="glass-card-dark p-4 mb-12 animate-fade-in rounded-lg">
               <div className="flex items-center justify-between font-body text-[10px] tracking-[0.2em] uppercase">
                 <span className="text-destructive font-semibold">
                   ● Verification Gap Detected
@@ -333,14 +333,14 @@ const DiagnosticReport = () => {
             {/* Score Gauge */}
             <div className="flex flex-col items-center mb-16 animate-fade-in">
               <div className="relative w-44 h-44 mb-6">
-                <svg className="w-full h-full -rotate-90" viewBox="0 0 120 120">
+                <svg className="w-full h-full -rotate-90" viewBox="0 0 120 120" style={{ filter: "drop-shadow(0 0 12px hsl(185 100% 55% / 0.4))" }}>
                   <circle
                     cx="60" cy="60" r="54" fill="none"
                     className="stroke-cc-border" strokeWidth="3"
                   />
                   <circle
                     cx="60" cy="60" r="54" fill="none"
-                    className="stroke-primary" strokeWidth="4"
+                    className="stroke-cc-cyan" strokeWidth="4"
                     strokeLinecap="round"
                     strokeDasharray={circumference}
                     strokeDashoffset={offset}
@@ -348,13 +348,13 @@ const DiagnosticReport = () => {
                   />
                 </svg>
                 <div className="absolute inset-0 flex flex-col items-center justify-center">
-                  <span className="font-heading text-4xl font-bold text-cc-foreground">{score}</span>
+                  <span className="font-heading text-4xl font-bold text-cc-cyan">{score}</span>
                   <span className="font-body text-[9px] tracking-[0.2em] uppercase text-cc-muted">
                     of 100
                   </span>
                 </div>
               </div>
-              <span className="font-body text-[10px] tracking-[0.3em] uppercase text-primary mb-1">
+              <span className="font-body text-[10px] tracking-[0.3em] uppercase text-cc-cyan mb-1">
                 AEP Score
               </span>
               <h1 className="font-heading text-2xl font-bold text-cc-foreground">
@@ -370,7 +370,7 @@ const DiagnosticReport = () => {
               {displayFindings.map((f, i) => (
                 <div
                   key={f.id}
-                  className="border border-cc-border bg-cc-surface p-8 md:p-10 shadow-soft animate-fade-in rounded-lg"
+                  className="glass-card-dark p-8 md:p-10 shadow-soft animate-fade-in rounded-lg border-l-2 border-l-destructive"
                   style={{ animationDelay: `${0.15 * (i + 1)}s` }}
                 >
                   <div className="flex items-start gap-6">
@@ -411,6 +411,19 @@ const DiagnosticReport = () => {
                         </div>
                       )}
 
+                      {f.suggestedFix && (
+                        <div className="mt-4">
+                          <button
+                            disabled
+                            className="flex items-center gap-2 border border-cc-cyan/30 text-cc-cyan/50 px-4 py-2 font-body text-[10px] tracking-[0.15em] uppercase cursor-not-allowed rounded-md"
+                          >
+                            <Lock className="w-3 h-3" />
+                            Auto-Apply
+                            <span className="bg-cc-cyan/10 text-cc-cyan/60 px-2 py-0.5 text-[8px] tracking-[0.2em] uppercase rounded">Coming Soon</span>
+                          </button>
+                        </div>
+                      )}
+
                       <div className="border-t border-cc-border pt-3 mt-4">
                         <button
                           onClick={() => { setC2paFinding(f.label); setC2paOpen(true); }}
@@ -443,7 +456,7 @@ const DiagnosticReport = () => {
                 </p>
               </div>
 
-              <div className="border border-cc-border bg-cc-surface p-10 md:p-14 shadow-card rounded-lg">
+              <div className="glass-card-dark p-10 md:p-14 shadow-card rounded-lg">
                 <div className="text-center mb-8">
                   <span className="font-body text-[9px] tracking-[0.4em] uppercase text-primary block mb-2">
                     The Solution

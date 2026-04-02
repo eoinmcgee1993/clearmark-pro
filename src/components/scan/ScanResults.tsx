@@ -79,8 +79,8 @@ const ScanResults = ({ result, subscribed, unlocked, onSubscribe, onUnlock, onMa
 
   const fg = dark ? "text-cc-foreground" : "text-foreground";
   const muted = dark ? "text-cc-muted" : "text-muted-foreground";
-  const cardBorder = dark ? "border border-cc-border" : "cm-border";
-  const cardBg = dark ? "bg-cc-surface" : "";
+  const cardBorder = dark ? "" : "cm-border";
+  const cardClass = dark ? "glass-card-dark" : "";
   const surfaceBg = dark ? "bg-cc-surface/50" : "";
 
   const handleSealFolio = async () => {
@@ -105,14 +105,14 @@ const ScanResults = ({ result, subscribed, unlocked, onSubscribe, onUnlock, onMa
   return (
     <div className="animate-fade-in">
       {/* Score Gauge */}
-      <div className={`${cardBorder} ${cardBg} p-10 md:p-14 shadow-card mb-10 rounded-lg`}>
+      <div className={`${cardBorder} ${cardClass} p-10 md:p-14 shadow-card mb-10 rounded-lg`}>
         <div className="flex flex-col items-center">
           <div className="relative w-36 h-36 mb-8">
-            <svg className="w-full h-full -rotate-90" viewBox="0 0 120 120">
+            <svg className="w-full h-full -rotate-90" viewBox="0 0 120 120" style={dark ? { filter: "drop-shadow(0 0 12px hsl(185 100% 55% / 0.4))" } : {}}>
               <circle cx="60" cy="60" r="54" fill="none" className={dark ? "stroke-cc-border" : "stroke-muted"} strokeWidth="6" />
               <circle
                 cx="60" cy="60" r="54" fill="none"
-                className="stroke-primary"
+                className={dark ? "stroke-cc-cyan" : "stroke-primary"}
                 strokeWidth="6"
                 strokeLinecap="round"
                 strokeDasharray={circumference}
@@ -121,7 +121,7 @@ const ScanResults = ({ result, subscribed, unlocked, onSubscribe, onUnlock, onMa
               />
             </svg>
             <div className="absolute inset-0 flex flex-col items-center justify-center">
-              <span className={`font-heading text-3xl font-bold ${fg}`}>{displayScore}</span>
+              <span className={`font-heading text-3xl font-bold ${dark ? "text-cc-cyan" : fg}`}>{displayScore}</span>
               <span className={`font-body text-[9px] tracking-[0.15em] uppercase ${muted}`}>of 100</span>
             </div>
           </div>
@@ -148,7 +148,9 @@ const ScanResults = ({ result, subscribed, unlocked, onSubscribe, onUnlock, onMa
           {teaserFindings.map((finding, i) => (
             <div
               key={finding.id}
-              className={`${cardBorder} ${cardBg} p-6 md:p-8 shadow-soft flex gap-6 relative overflow-hidden rounded-lg`}
+              className={`${cardBorder} ${cardClass} p-6 md:p-8 shadow-soft flex gap-6 relative overflow-hidden rounded-lg ${
+                finding.severity === "critical" ? "border-l-2 border-l-destructive" : "border-l-2 border-l-primary/40"
+              }`}
               style={{ animationDelay: `${0.1 * (i + 1)}s` }}
             >
               <span className={`font-heading text-2xl font-bold shrink-0 ${
@@ -170,7 +172,7 @@ const ScanResults = ({ result, subscribed, unlocked, onSubscribe, onUnlock, onMa
 
           {/* Unlock CTA */}
           <div className="text-center py-8">
-            <div className={`${cardBorder} ${cardBg} p-10 md:p-14 shadow-card max-w-lg mx-auto rounded-lg`}>
+            <div className={`${cardBorder} ${cardClass} p-10 md:p-14 shadow-card max-w-lg mx-auto rounded-lg`}>
               <CountdownTimer dark={dark} />
               <span className={`inline-block font-body text-[10px] tracking-[0.4em] uppercase ${muted} mb-4`}>
                 Full Report Locked
@@ -210,7 +212,7 @@ const ScanResults = ({ result, subscribed, unlocked, onSubscribe, onUnlock, onMa
       ) : (
         <>
           {/* Meta Summary */}
-          <div className={`${cardBorder} ${cardBg} p-6 md:p-8 shadow-soft mb-6 rounded-lg`}>
+          <div className={`${cardBorder} ${cardClass} p-6 md:p-8 shadow-soft mb-6 rounded-lg`}>
             <h4 className={`font-heading text-lg font-bold ${fg} mb-4`}>Page Identity</h4>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 font-body text-sm">
               <div>
@@ -238,7 +240,11 @@ const ScanResults = ({ result, subscribed, unlocked, onSubscribe, onUnlock, onMa
             {result.findings.map((finding, i) => (
               <div
                 key={finding.id}
-                className={`${cardBorder} ${cardBg} p-6 md:p-8 shadow-soft animate-fade-in flex gap-6 rounded-lg`}
+                className={`${cardBorder} ${cardClass} p-6 md:p-8 shadow-soft animate-fade-in flex gap-6 rounded-lg ${
+                  finding.severity === "critical" ? "border-l-2 border-l-destructive" :
+                  finding.severity === "warning" ? "border-l-2 border-l-primary/40" :
+                  "border-l-2 border-l-success"
+                }`}
                 style={{ animationDelay: `${0.1 * (i + 1)}s` }}
               >
                 <div className="shrink-0">
@@ -287,7 +293,7 @@ const ScanResults = ({ result, subscribed, unlocked, onSubscribe, onUnlock, onMa
             )}
 
             {!subscribed && (
-              <div className={`${cardBorder} ${cardBg} p-8 shadow-card max-w-lg mx-auto rounded-lg`}>
+              <div className={`${cardBorder} ${cardClass} p-8 shadow-card max-w-lg mx-auto rounded-lg`}>
                 <h4 className={`font-heading text-xl font-bold ${fg} mb-2`}>Verification Monitoring</h4>
                 <p className={`font-body text-sm ${muted} mb-4`}>
                   Continuous schema validity tracking and AI search visibility monitoring. Get alerted when your verification status changes.
@@ -302,7 +308,7 @@ const ScanResults = ({ result, subscribed, unlocked, onSubscribe, onUnlock, onMa
             )}
 
             {subscribed && (
-              <div className={`${cardBorder} ${cardBg} p-8 shadow-card max-w-lg mx-auto rounded-lg`}>
+              <div className={`${cardBorder} ${cardClass} p-8 shadow-card max-w-lg mx-auto rounded-lg`}>
                 <h4 className={`font-heading text-xl font-bold ${fg} mb-2`}>Subscription Active</h4>
                 <p className={`font-body text-sm ${muted} mb-4`}>
                   You have unlimited access to all scan results and verification monitoring.

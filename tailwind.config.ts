@@ -54,6 +54,7 @@ export default {
           border: "hsl(var(--cc-border))",
           foreground: "hsl(var(--cc-foreground))",
           muted: "hsl(var(--cc-muted))",
+          cyan: "hsl(var(--cc-cyan))",
         },
         primary: {
           DEFAULT: "hsl(var(--primary))",
@@ -121,12 +122,22 @@ export default {
           "50%": { transform: "scale(1.05)", opacity: "0.7" },
           "100%": { transform: "scale(0.95)", opacity: "1" },
         },
+        "radar-sweep": {
+          "0%": { transform: "scale(1)", opacity: "0.6" },
+          "100%": { transform: "scale(1.8)", opacity: "0" },
+        },
+        "scan-line": {
+          "0%": { transform: "translateX(-100%)" },
+          "100%": { transform: "translateX(200%)" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
         "fade-in": "fade-in 0.8s ease-out forwards",
         "radar-pulse": "radar-pulse 2s ease-in-out infinite",
+        "radar-sweep": "radar-sweep 1.5s ease-out infinite",
+        "scan-line": "scan-line 2s ease-in-out infinite",
       },
     },
   },

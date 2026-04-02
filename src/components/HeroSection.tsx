@@ -42,7 +42,7 @@ const HeroSection = ({ onSelectIndustry }: HeroSectionProps) => {
     <section id="scanner" className="min-h-screen flex items-center pt-24 pb-16 px-8">
       <div className="container mx-auto">
         {/* Centered Hero */}
-        <div className="max-w-3xl mx-auto text-center animate-fade-in">
+        <div className="max-w-4xl mx-auto text-center animate-fade-in">
           <span className="inline-block font-body text-[10px] tracking-[0.4em] uppercase text-muted-foreground mb-6">
             Generative Engine Verification Standard
           </span>
@@ -56,6 +56,8 @@ const HeroSection = ({ onSelectIndustry }: HeroSectionProps) => {
           <p className="font-body text-base md:text-lg text-muted-foreground leading-relaxed max-w-lg mx-auto mb-12">
             Verify your Answer Engine Presence. See how AI cites your brand — and where it doesn't.
           </p>
+          {/* Editorial separator */}
+          <div className="border-t border-border max-w-xs mx-auto mb-10" />
 
           {/* URL Input — Radar Scan Style */}
           <form onSubmit={handleScan} className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-6">
@@ -68,7 +70,14 @@ const HeroSection = ({ onSelectIndustry }: HeroSectionProps) => {
                 className="w-full bg-background border border-border px-5 py-3.5 font-body text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all rounded-md"
               />
               {scanning && (
-                <div className="absolute inset-0 rounded-md border-2 border-primary/40 animate-radar-pulse pointer-events-none" />
+                <>
+                  <div className="absolute inset-0 rounded-md border-2 border-primary/40 animate-radar-sweep pointer-events-none" />
+                  <div className="absolute inset-0 rounded-md border-2 border-primary/25 animate-radar-sweep pointer-events-none" style={{ animationDelay: "0.5s" }} />
+                  <div className="absolute inset-0 rounded-md border-2 border-primary/15 animate-radar-sweep pointer-events-none" style={{ animationDelay: "1s" }} />
+                  <div className="absolute inset-0 rounded-md overflow-hidden pointer-events-none">
+                    <div className="absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-primary/10 to-transparent animate-scan-line" />
+                  </div>
+                </>
               )}
             </div>
             <button
@@ -124,13 +133,13 @@ const HeroSection = ({ onSelectIndustry }: HeroSectionProps) => {
         </div>
 
         {/* Bottom Row: Code Terminal + Badge */}
-        <div className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-8 max-w-3xl mx-auto animate-fade-in" style={{ animationDelay: "0.3s" }}>
+        <div className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto animate-fade-in" style={{ animationDelay: "0.3s" }}>
           <CodeTerminal />
           <ClearmarkBadge />
         </div>
 
         {/* Stats Bar */}
-        <div className="mt-16 border border-border rounded-lg p-10 shadow-card animate-fade-in max-w-3xl mx-auto" style={{ animationDelay: "0.4s" }}>
+        <div className="mt-16 border border-border rounded-lg p-10 shadow-card animate-fade-in max-w-4xl mx-auto glass-card" style={{ animationDelay: "0.4s" }}>
           <div className="grid grid-cols-3 gap-8">
             {[
               { value: "6", label: "Industry Verticals" },
