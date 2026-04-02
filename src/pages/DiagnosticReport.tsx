@@ -348,7 +348,7 @@ const DiagnosticReport = () => {
                   />
                 </svg>
                 <div className="absolute inset-0 flex flex-col items-center justify-center">
-                  <span className="font-heading text-4xl font-bold text-cc-foreground">{score}</span>
+                  <span className="font-heading text-4xl font-bold text-cc-cyan">{score}</span>
                   <span className="font-body text-[9px] tracking-[0.2em] uppercase text-cc-muted">
                     of 100
                   </span>
