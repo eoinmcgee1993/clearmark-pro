@@ -146,6 +146,7 @@ const VaultPage = () => {
     : niche === "aesthetic"
       ? aestheticQA(brandName.trim() || "this business")
       : estateQA(brandName.trim() || "this agency");
+  const nicheLabel = niche === "clinic" ? "MedicalBusiness" : niche === "aesthetic" ? "HealthAndBeautyBusiness" : "RealEstateAgent";
   const safeSchema = currentSchema.replace(/</g, "\\u003c");
   const scriptTag = '<script type="application/ld+json">\n' + safeSchema + '\n</script>';
 
@@ -164,7 +165,7 @@ const VaultPage = () => {
       }
     } catch (err: any) {
       console.error(err);
-      toast.error("Failed to generate narrative. Please try again.");
+      toast.error("Failed to generate the business summary. Please try again.");
     } finally {
       setNarrativeLoading(false);
     }
