@@ -11,41 +11,41 @@ const sampleFindings = [
     id: "I",
     label: "Semantic Noise Analysis",
     finding:
-      "Global Answer Engines (Perplexity, ChatGPT, Gemini) are currently bypassing this domain in favor of secondary, unverified directories.",
+      "This fictional example does not measure citations or rankings in Perplexity, ChatGPT, Gemini, or other answer engines.",
     risk:
-      'Expertise is being narrated by third-party algorithms rather than an authoritative voice. This leads to hallucinated credentials and diluted authority.',
+      'Incomplete public information may lead systems to rely on secondary sources. This is an illustrative risk, not an observed result.',
   },
   {
     id: "II",
     label: "Structural Fragmentation",
     finding:
-      "The website lacks a Verified Metadata Layer (JSON-LD). MedicalBusiness detected but missing medicalSpecialty and hasCredential properties.",
+      "The example page contains no JSON-LD block. This check does not verify credentials or medical registrations.",
     risk:
-      'Without a structured schema layer, AI crawlers see the site as a collection of links rather than a verified source of truth.',
+      'Without structured data, a page provides fewer explicit machine-readable details about the entity.',
   },
   {
     id: "III",
     label: "Narrative Absence",
     finding:
-      "No meta description found. Answer engines have no textual summary to reference when constructing entity profiles.",
+      "No meta description was detected. Search engines may generate their own snippet from page content.",
     risk:
-      "Without a textual summary, answer engines will fabricate one from secondary sources, diluting the professional narrative.",
+      "Without a meta description, search engines may choose a snippet from the page content.",
   },
   {
     id: "IV",
     label: "Social Graph Void",
     finding:
-      "No Open Graph metadata detected. The entity has no visual or contextual presence when shared across platforms.",
+      "No Open Graph metadata was detected. Shared links may have less control over their preview.",
     risk:
-      "Shared links render as generic text, reducing referral authority and click-through from social discovery layers.",
+      "Shared links may have less control over their preview image and description.",
   },
   {
     id: "V",
     label: "Canonical Drift",
     finding:
-      "No canonical URL declared. Duplicate content signals may fragment authority across multiple URLs.",
+      "No canonical URL was detected. If URL variants exist, crawlers may have difficulty identifying the preferred version.",
     risk:
-      "Search and answer engines split ranking signals across variants, weakening the AEP Score by up to 40%.",
+      "Multiple URL variants without a canonical tag can make it harder for crawlers to identify the preferred version. No ranking impact is measured here.",
   },
 ];
 
@@ -58,19 +58,19 @@ const SampleReport = () => {
   return (
     <>
       <Helmet>
-        <title>Sample Verification Report — Clearmark</title>
+        <title>Sample Technical Report — Clearmark</title>
         <meta
           name="description"
-          content="Preview a full Verification Report. See the exact findings, risk analysis, and resolution protocol included in every $9 audit."
+          content="Preview an illustrative technical report. Scores and findings on this page are fictional demo data, not results from a real website."
         />
         <link rel="canonical" href="https://clearmarkio.lovable.app/sample-report" />
         <script type="application/ld+json">
           {JSON.stringify({
             "@context": "https://schema.org",
             "@type": "WebPage",
-            name: "Sample Verification Report",
+            name: "Sample Technical Report",
             description:
-              "Example AEP Score verification report showing AI visibility findings and risk analysis.",
+              "Illustrative technical-readiness report using fictional scan data. It does not measure AI citations or business verification.",
             isPartOf: { "@type": "WebSite", name: "Clearmark" },
           })}
         </script>
@@ -95,7 +95,7 @@ const SampleReport = () => {
               {/* Sample Banner */}
               <div className="glass-card-dark border-cc-cyan/20 px-6 py-3 mb-10 text-center animate-fade-in rounded-lg">
                 <p className="font-body text-sm text-foreground">
-                  This is a <strong>sample report</strong> using demo data.{" "}
+                  This is a <strong>fictional sample report</strong>. The score, findings and risk statements are illustrative only and are not measurements of a real website.{" "}
                   <button
                     onClick={() => navigate("/")}
                     className="text-cc-cyan underline underline-offset-2 hover:text-cc-cyan/80 transition-colors"
@@ -108,7 +108,7 @@ const SampleReport = () => {
               {/* Report Header */}
               <div className="text-center mb-4 animate-fade-in">
                 <span className="inline-block font-body text-[9px] tracking-[0.5em] uppercase text-muted-foreground mb-6 border border-border px-4 py-2 rounded">
-                  Verification Report #CM-SAMPLE
+                  Technical Report #CM-SAMPLE
                 </span>
               </div>
 
@@ -118,7 +118,7 @@ const SampleReport = () => {
                     ● Verification Gap Detected
                   </span>
                   <span className="text-muted-foreground">
-                    Current AEP Score: {sampleScore}/100
+                    Current Technical Readiness Score: {sampleScore}/100
                   </span>
                 </div>
               </div>
@@ -143,10 +143,10 @@ const SampleReport = () => {
                   </div>
                 </div>
                 <span className="font-body text-[10px] tracking-[0.3em] uppercase text-cc-cyan mb-1">
-                  AEP Score
+                  Technical Readiness Score
                 </span>
                 <h1 className="font-heading text-2xl font-bold text-foreground">
-                  Verification Report
+                  Technical Report
                 </h1>
                 <p className="font-body text-xs text-muted-foreground mt-2">{sampleUrl}</p>
               </div>
@@ -206,7 +206,7 @@ const SampleReport = () => {
                     This sample shows what a real diagnostic reveals about any domain.
                   </p>
                   <p className="font-body text-sm text-muted-foreground max-w-lg mx-auto leading-relaxed">
-                    Ready to see <span className="text-foreground font-medium">your own</span> Verification Report?
+                    Ready to see <span className="text-foreground font-medium">your own</span> Technical Report?
                   </p>
                 </div>
 
@@ -219,14 +219,14 @@ const SampleReport = () => {
                       Scan Your Domain
                     </h3>
                     <p className="font-body text-xs text-muted-foreground mt-2 max-w-sm mx-auto">
-                      Get your free AEP Score instantly. Unlock the full verification report for $9.
+                      Get your free Technical Readiness Score instantly. Unlock the full verification report for $9.
                     </p>
                   </div>
 
                   <div className="space-y-5 mb-10 max-w-md mx-auto">
                     {[
-                      { title: "Free Score", desc: "See your AEP Score in seconds — no login required." },
-                      { title: "$9 Diagnostic", desc: "Unlock the full Verification Report with personalized risk analysis." },
+                      { title: "Free Score", desc: "See your Technical Readiness Score in seconds — no login required." },
+                      { title: "$9 Diagnostic", desc: "Unlock the full Technical Report with personalized risk analysis." },
                       { title: "$299 Full Verification", desc: "Verify your credentials permanently into the AI discovery layer." },
                     ].map((item) => (
                       <div key={item.title} className="flex items-start gap-3">
