@@ -3,36 +3,57 @@ import Stripe from "https://esm.sh/stripe@18.5.0";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers":
-    "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
+
+const ENTITY_SCHEMA_PACK_PRICE_ID = "price_1TE2CzF1FdEsYK5EcN5OoNda";
 
 serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
   }
+  if (req.method !== "POST") {
+    return new Response(JSON.stringify({ verified: false, error: "Method not allowed" }), {
+      status: 405,
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
+  }
 
   try {
     const { sessionId } = await req.json();
-    if (!sessionId) throw new Error("Missing session ID");
+    if (typeof sessionId !== "string" || !sessionId.startsWith("cs_") || sessionId.length > 255) {
+      return new Response(JSON.stringify({ verified: false }), {
+        status: 400,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
 
-    const stripe = new Stripe(Deno.env.get("STRIPE_SECRET_KEY") || "", {
-      apiVersion: "2025-08-27.basil",
+    const stripeKey = Deno.env.get("STRIPE_SECRET_KEY");
+    if (!stripeKey) throw new Error("Payment verification is not configured.");
+
+    const stripe = new Stripe(stripeKey, { apiVersion: "2025-08-27.basil" });
+    const session = await stripe.checkout.sessions.retrieve(sessionId, {
+      expand: ["line_items"],
     });
 
-    const session = await stripe.checkout.sessions.retrieve(sessionId);
+    const lineItems = session.line_items?.data ?? [];
+    const hasExpectedProduct = lineItems.some(
+      (item) => item.price?.id === ENTITY_SCHEMA_PACK_PRICE_ID
+    );
+    const verified =
+      session.mode === "payment" &&
+      session.status === "complete" &&
+      session.payment_status === "paid" &&
+      hasExpectedProduct;
 
-    return new Response(
-      JSON.stringify({
-        verified: session.payment_status === "paid",
-        customerEmail: session.customer_details?.email || null,
-      }),
-      { headers: { ...corsHeaders, "Content-Type": "application/json" } }
-    );
-  } catch (error) {
-    return new Response(
-      JSON.stringify({ verified: false, error: error.message }),
-      { headers: { ...corsHeaders, "Content-Type": "application/json" }, status: 400 }
-    );
+    return new Response(JSON.stringify({ verified }), {
+      headers: { ...corsHeaders, "Content-Type": "application/json", "Cache-Control": "no-store" },
+    });
+  } catch {
+    return new Response(JSON.stringify({ verified: false, error: "Unable to verify this checkout session." }), {
+      status: 400,
+      headers: { ...corsHeaders, "Content-Type": "application/json", "Cache-Control": "no-store" },
+    });
   }
 });
