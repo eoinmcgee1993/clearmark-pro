@@ -28,7 +28,6 @@ jobs:
       - name: Refresh stale npm lockfile on same-repository PR branches
         if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
         env:
-          GH_TOKEN: ${{ github.token }}
           PR_BRANCH: ${{ github.head_ref }}
         run: |
           npm install --package-lock-only --ignore-scripts --no-audit --no-fund
@@ -49,7 +48,7 @@ jobs:
         continue-on-error: true
 
       - name: Unit tests
-        run: npm test -- --passWithNoTests
+        run: npm test -- --run --passWithNoTests
 
       - name: Production build
         run: npm run build
