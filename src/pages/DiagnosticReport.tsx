@@ -169,17 +169,19 @@ const DiagnosticReport = () => {
   const [searchParams] = useSearchParams();
   const [sealLoading, setSealLoading] = useState(false);
   const [loading, setLoading] = useState(true);
-  const [score, setScore] = useState(42);
+  const [score, setScore] = useState(0);
+  const [reportError, setReportError] = useState("");
   const [findings, setFindings] = useState<DiagnosticFinding[]>([]);
-  const [scannedUrl, setScannedUrl] = useState(searchParams.get("url") || "yourdomain.com");
+  const [scannedUrl, setScannedUrl] = useState(searchParams.get("url") || "");
   const [c2paOpen, setC2paOpen] = useState(false);
   const [c2paFinding, setC2paFinding] = useState("");
 
-  const scanId = searchParams.get("id") || "CM-0042";
+  const scanId = searchParams.get("id") || "";
 
   useEffect(() => {
     const fetchScan = async () => {
-      if (!searchParams.get("id")) {
+      if (!scanId) {
+        setReportError("No scan reference was provided. Run a scan to create a report.");
         setLoading(false);
         return;
       }
@@ -195,11 +197,12 @@ const DiagnosticReport = () => {
           setScannedUrl(data.url);
           const rawFindings = (data.findings as unknown as Finding[]) || [];
           const mapped = transformFindings(rawFindings, data.url);
-          setFindings(mapped.length > 0 ? mapped : fallbackFindings);
+          setFindings(mapped);
+        } else {
+          setReportError("This report could not be found. Run a new scan to create another report.");
         }
       } catch {
-        console.error("Failed to load scan data, using defaults");
-        setFindings(fallbackFindings);
+        setReportError("This report could not be loaded. Sign in with the account that created the scan, or run a new scan.");
       } finally {
         setLoading(false);
       }
@@ -228,37 +231,8 @@ const DiagnosticReport = () => {
     navigate("/", { replace: true });
   };
 
-  const fallbackFindings: DiagnosticFinding[] = [
-    {
-      id: "I",
-      label: "Semantic Noise Analysis",
-      finding:
-        "This scan does not measure citations or rankings in answer engines. The statement below is an illustrative risk, not an observed result.",
-      risk:
-        'Incomplete public information may lead systems to rely on secondary sources. This scan does not measure AI-generated answers.',
-      suggestedFix: getSuggestedFix("Identity Void", scannedUrl),
-    },
-    {
-      id: "II",
-      label: "Structural Fragmentation",
-      finding:
-        "The scan did not detect JSON-LD structured data on the page.",
-      risk:
-        'Without structured data, a page provides fewer explicit machine-readable details about the entity.',
-      suggestedFix: getSuggestedFix("Structural Absence", scannedUrl),
-    },
-    {
-      id: "III",
-      label: "Structured Data Context",
-      finding:
-        "10 out of 10 primary discovery queries regarding your specialty return fragmented or incomplete results.",
-      risk:
-        'Clear service descriptions may help visitors understand what the business offers.',
-      suggestedFix: getSuggestedFix("Authority Conflict", scannedUrl),
-    },
-  ];
 
-  const displayFindings = findings.length > 0 ? findings : fallbackFindings;
+  const displayFindings = findings;
 
   if (loading) {
     return (
@@ -267,6 +241,23 @@ const DiagnosticReport = () => {
           <span className="font-body text-[10px] tracking-[0.4em] uppercase text-cc-muted">
             Loading Technical Report…
           </span>
+        </div>
+      </div>
+    );
+  }
+
+  if (reportError) {
+    return (
+      <div className="min-h-screen bg-cc flex items-center justify-center px-6">
+        <div className="glass-card-dark max-w-lg w-full p-8 text-center rounded-lg">
+          <h1 className="font-heading text-2xl font-bold text-cc-foreground mb-4">Report unavailable</h1>
+          <p className="font-body text-sm text-cc-muted leading-relaxed mb-6">{reportError}</p>
+          <button
+            onClick={() => navigate("/scan")}
+            className="bg-primary text-primary-foreground px-6 py-3 font-body text-xs tracking-[0.2em] uppercase rounded-md"
+          >
+            Back to scanner
+          </button>
         </div>
       </div>
     );
@@ -299,7 +290,7 @@ const DiagnosticReport = () => {
                   onClick={() => {
                     const url = `${window.location.origin}/diagnostic-report?id=${scanId}&url=${encodeURIComponent(scannedUrl)}`;
                     navigator.clipboard.writeText(url).then(() => {
-                      toast.success("Shareable link copied to clipboard");
+                      toast.success("Report link copied. Sign-in is required to view it.");
                     }).catch(() => {
                       const ta = document.createElement("textarea");
                       ta.value = url;
@@ -311,11 +302,9 @@ const DiagnosticReport = () => {
                     });
                   }}
                   className="flex items-center gap-1.5 font-body text-[9px] tracking-[0.2em] uppercase text-cc-muted hover:text-primary border border-cc-border hover:border-primary/40 px-3 py-2 rounded transition-colors"
-                  aria-label="Share report"
+                  aria-label="Copy private report link"
                 >
-                  <Share2 className="w-3.5 h-3.5" />
-                  Share
-                </button>
+                  <Share2 className="w-3.5 h-3.5" />Copy link</button>
               </div>
             </div>
 
