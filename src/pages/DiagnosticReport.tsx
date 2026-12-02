@@ -429,7 +429,7 @@ const DiagnosticReport = () => {
                           onClick={() => { setC2paFinding(f.label); setC2paOpen(true); }}
                           className="font-mono text-[10px] text-primary/70 hover:text-primary transition-colors tracking-wider"
                         >
-                          ↳ View C2PA Provenance Certificate
+                          ↳ View Finding Record
                         </button>
                       </div>
                     </div>
@@ -442,17 +442,17 @@ const DiagnosticReport = () => {
             <div className="animate-fade-in" style={{ animationDelay: "0.6s" }}>
               <div className="text-center mb-10">
                 <span className="inline-block font-body text-[10px] tracking-[0.5em] uppercase text-primary mb-4">
-                  Resolution Protocol
+                  Implementation Options
                 </span>
                 <h2 className="font-heading text-3xl md:text-4xl font-bold text-cc-foreground mb-6">
-                  The Path to <span className="text-primary italic">Full Verification</span>
+                  Create a <span className="text-primary italic">Clearer Entity Profile</span>
                 </h2>
                 <p className="font-body text-sm text-cc-muted max-w-lg mx-auto leading-relaxed mb-2">
                   A diagnostic checks a limited set of on-page technical signals. The Schema & Answer Pack provides editable structured-data and FAQ drafts based on the details you supply.
                 </p>
                 <p className="font-body text-sm text-cc-muted max-w-lg mx-auto leading-relaxed">
                   You can use the findings as a checklist, 
-                  or you can <span className="text-cc-foreground font-medium">verify your authority</span> in the discovery layer.
+                  or create editable schema and FAQ drafts using your own accurate business details.
                 </p>
               </div>
 
@@ -462,24 +462,24 @@ const DiagnosticReport = () => {
                     The Solution
                   </span>
                   <h3 className="font-heading text-2xl font-bold text-cc-foreground mb-1">
-                    Full Technical Report
+                    Entity Schema & Answer Pack
                   </h3>
-                  <span className="font-heading text-4xl font-bold text-primary">$299</span>
+                  <span className="font-heading text-4xl font-bold text-primary">$99</span>
                 </div>
 
                 <div className="space-y-5 mb-10 max-w-md mx-auto">
                   {[
                     {
                       title: "Deploy the Blueprint",
-                      desc: "Hardcode your professional credentials into a permanent JSON-LD schema layer.",
+                      desc: "Create an editable JSON-LD draft from the business details you provide. Add credentials only when you can verify them.",
                     },
                     {
                       title: "Build the Registry",
-                      desc: "Author 10 Canonical Answer Blocks to dominate AI discovery.",
+                      desc: "Create five editable FAQ prompts. Replace the instructions with factual answers before publishing.",
                     },
                     {
                       title: "Improve Technical Readiness",
-                      desc: `Raise your Technical Readiness Score from ${score} to 97+.`,
+                      desc: `Review the technical findings identified in this scan. No score outcome is guaranteed.`,
                     },
                   ].map((item) => (
                     <div key={item.title} className="flex items-start gap-3">
