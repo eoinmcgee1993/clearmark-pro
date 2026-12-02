@@ -115,7 +115,7 @@ const SampleReport = () => {
               <div className="glass-card-dark p-4 mb-12 animate-fade-in rounded-lg">
                 <div className="flex items-center justify-between font-body text-[10px] tracking-[0.2em] uppercase">
                   <span className="text-destructive font-semibold">
-                    ● Verification Gap Detected
+                    ● Technical checks to review
                   </span>
                   <span className="text-muted-foreground">
                     Current Technical Readiness Score: {sampleScore}/100
@@ -200,7 +200,7 @@ const SampleReport = () => {
                     Resolution Protocol
                   </span>
                   <h2 className="font-heading text-3xl md:text-4xl font-bold text-foreground mb-6">
-                    The Path to <span className="text-cc-cyan italic">Full Verification</span>
+                    Create a <span className="text-cc-cyan italic">Clearer Entity Profile</span>
                   </h2>
                   <p className="font-body text-sm text-muted-foreground max-w-lg mx-auto leading-relaxed mb-2">
                     This sample shows what a real diagnostic reveals about any domain.
@@ -219,7 +219,7 @@ const SampleReport = () => {
                       Scan Your Domain
                     </h3>
                     <p className="font-body text-xs text-muted-foreground mt-2 max-w-sm mx-auto">
-                      Get your free Technical Readiness Score instantly. Unlock the full verification report for $9.
+                      Get a free technical-readiness scan. Unlock the detailed technical report for $9.
                     </p>
                   </div>
 
@@ -227,7 +227,7 @@ const SampleReport = () => {
                     {[
                       { title: "Free Score", desc: "See your Technical Readiness Score in seconds — no login required." },
                       { title: "$9 Diagnostic", desc: "Unlock the full Technical Report with personalized risk analysis." },
-                      { title: "$299 Full Verification", desc: "Verify your credentials permanently into the AI discovery layer." },
+                      { title: "$99 Schema & Answer Pack", desc: "Create editable JSON-LD and FAQ drafts from details you supply. No third-party verification or ranking guarantee." },
                     ].map((item) => (
                       <div key={item.title} className="flex items-start gap-3">
                         <span className="text-success mt-1 shrink-0 text-lg">✓</span>
