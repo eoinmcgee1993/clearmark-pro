@@ -1,76 +1,67 @@
-import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers":
-    "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+};
+
+const nicheLabels: Record<string, string> = {
+  clinic: "medical practice",
+  aesthetic: "health and beauty business",
+  estate: "real estate agency",
 };
 
 serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
   }
-
-  try {
-    const { brandName, brandUrl, niche } = await req.json();
-
-    const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
-    if (!LOVABLE_API_KEY) throw new Error("LOVABLE_API_KEY is not configured");
-
-    const nicheContext = niche === "clinic"
-      ? "a prestigious medical clinic known for clinical excellence and patient trust"
-      : "an elite estate agency known for discretion, heritage properties, and refined taste";
-
-    const response = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${LOVABLE_API_KEY}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        model: "google/gemini-3-flash-preview",
-        messages: [
-          {
-            role: "system",
-            content: `You are a luxury brand copywriter who writes with the gravitas of a museum curator and the precision of a master calligrapher. Your prose evokes prestige, permanence, and timeless authority. Write in third person. Never use exclamation marks. Keep the tone reverent and institutional.`,
-          },
-          {
-            role: "user",
-            content: `Write a Signature Narrative (3-4 elegant paragraphs, ~150 words total) for "${brandName || "[Client Name]"}", ${nicheContext}. Their website is ${brandUrl || "their digital estate"}. Focus on themes of provenance, permanence, legacy, and institutional trust. The narrative should read like it belongs on a brass plaque in a heritage building.`,
-          },
-        ],
-      }),
-    });
-
-    if (!response.ok) {
-      if (response.status === 429) {
-        return new Response(JSON.stringify({ error: "Rate limit exceeded. Please try again shortly." }), {
-          status: 429,
-          headers: { ...corsHeaders, "Content-Type": "application/json" },
-        });
-      }
-      if (response.status === 402) {
-        return new Response(JSON.stringify({ error: "AI credits exhausted. Please add funds." }), {
-          status: 402,
-          headers: { ...corsHeaders, "Content-Type": "application/json" },
-        });
-      }
-      const t = await response.text();
-      console.error("AI gateway error:", response.status, t);
-      throw new Error("AI gateway error");
-    }
-
-    const data = await response.json();
-    const narrative = data.choices?.[0]?.message?.content || "";
-
-    return new Response(JSON.stringify({ narrative }), {
+  if (req.method !== "POST") {
+    return new Response(JSON.stringify({ error: "Method not allowed" }), {
+      status: 405,
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
-  } catch (e) {
-    console.error("Narrative generation error:", e);
-    return new Response(
-      JSON.stringify({ error: e instanceof Error ? e.message : "Unknown error" }),
-      { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
-    );
+  }
+
+  try {
+    const body = await req.json();
+    const brandName = String(body.brandName ?? "").trim().slice(0, 120);
+    const brandDescription = String(body.brandDescription ?? "").trim().slice(0, 700);
+    const niche = String(body.niche ?? "").trim();
+    const brandUrlInput = String(body.brandUrl ?? "").trim().slice(0, 500);
+
+    if (!brandName) {
+      return new Response(JSON.stringify({ error: "Enter the official business name." }), {
+        status: 400,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    let brandUrl = "";
+    if (brandUrlInput) {
+      const candidate = /^https?:\/\//i.test(brandUrlInput) ? brandUrlInput : "https://" + brandUrlInput;
+      const parsed = new URL(candidate);
+      if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
+        throw new Error("Use a valid HTTP or HTTPS website URL.");
+      }
+      brandUrl = parsed.toString().replace(/\/$/, "");
+    }
+
+    const category = nicheLabels[niche] ?? "business";
+    const narrative = brandDescription
+      ? brandName + " is a " + category + ". " + brandDescription
+      : brandName + " is a " + category + ". Add a current, factual description of its services, location and relevant qualifications before publishing this profile.";
+
+    return new Response(JSON.stringify({
+      narrative,
+      review_note: "This summary uses only information you supplied. Check every statement before publishing.",
+    }), {
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
+  } catch {
+    return new Response(JSON.stringify({ error: "Unable to generate a business summary from those details." }), {
+      status: 400,
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
   }
 });
