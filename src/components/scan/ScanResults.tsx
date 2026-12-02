@@ -142,7 +142,7 @@ const ScanResults = ({ result, subscribed, unlocked, onSubscribe, onUnlock, onMa
               {!subscribed && (
                 <div className={`mt-8 pt-8 border-t ${dark ? "border-cc-border" : "border-border"}`}>
                   <p className={`font-body text-xs ${muted} mb-3`}>
-                    Or choose unlimited on-demand scans
+                    Or choose higher scan limits
                   </p>
                   <button
                     onClick={onSubscribe}
@@ -240,9 +240,9 @@ const ScanResults = ({ result, subscribed, unlocked, onSubscribe, onUnlock, onMa
 
             {!subscribed && (
               <div className={`${cardBorder} ${cardClass} p-8 shadow-card max-w-lg mx-auto rounded-lg`}>
-                <h4 className={`font-heading text-xl font-bold ${fg} mb-2`}>Unlimited On-Demand Scans</h4>
+                <h4 className={`font-heading text-xl font-bold ${fg} mb-2`}>Higher Fair-Use Scan Limits</h4>
                 <p className={`font-body text-sm ${muted} mb-4`}>
-                  Unlimited on-demand technical scans and access to saved reports while your subscription is active. No continuous background monitoring is included.
+                  Higher fair-use limits for on-demand technical scans and access to saved reports while your subscription is active. No continuous background monitoring is included.
                 </p>
                 <button
                   onClick={onSubscribe}
@@ -257,7 +257,7 @@ const ScanResults = ({ result, subscribed, unlocked, onSubscribe, onUnlock, onMa
               <div className={`${cardBorder} ${cardClass} p-8 shadow-card max-w-lg mx-auto rounded-lg`}>
                 <h4 className={`font-heading text-xl font-bold ${fg} mb-2`}>Subscription Active</h4>
                 <p className={`font-body text-sm ${muted} mb-4`}>
-                  You can run on-demand scans and view saved reports while your subscription is active. No background monitoring is included.
+                  Your subscription provides higher fair-use scan limits and access to saved reports. No background monitoring is included.
                 </p>
                 <button
                   onClick={onManageBilling}
