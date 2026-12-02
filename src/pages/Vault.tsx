@@ -146,11 +146,6 @@ const VaultPage = () => {
     : niche === "aesthetic"
       ? aestheticQA(brandName.trim() || "this business")
       : estateQA(brandName.trim() || "this agency");
-  const nicheLabel = niche === "clinic"
-    ? "MedicalBusiness"
-    : niche === "aesthetic"
-      ? "HealthAndBeautyBusiness"
-      : "RealEstateAgent";
   const safeSchema = currentSchema.replace(/</g, "\\u003c");
   const scriptTag = '<script type="application/ld+json">\n' + safeSchema + '\n</script>';
 
@@ -351,8 +346,8 @@ const VaultPage = () => {
                   className="mt-8 border border-vault-border p-8 relative"
                 >
                   <div className="absolute top-4 right-4 w-14 h-14 rounded-full border border-primary/30 flex flex-col items-center justify-center opacity-60">
-                    <span className="font-body text-[6px] tracking-[0.2em] text-primary uppercase">Verified</span>
-                    <span className="font-body text-[5px] tracking-[0.15em] text-primary/60 uppercase">Authentic</span>
+                    <span className="font-body text-[6px] tracking-[0.2em] text-primary uppercase">Draft</span>
+                    <span className="font-body text-[5px] tracking-[0.15em] text-primary/60 uppercase">User-supplied</span>
                   </div>
                   <div className="font-body text-sm text-vault-foreground/90 font-light leading-[1.9] whitespace-pre-line italic pr-16">
                     {narrative}
@@ -486,7 +481,7 @@ const VaultPage = () => {
             </div>
           </div>
           <div className="mb-6">
-            <label className="block font-body text-[10px] tracking-[0.2em] uppercase text-vault-muted mb-2">Verified business description</label>
+            <label className="block font-body text-[10px] tracking-[0.2em] uppercase text-vault-muted mb-2">Business description (use verified facts)</label>
             <textarea value={brandDescription} onChange={(e) => setBrandDescription(e.target.value)} placeholder="Describe what the business actually does. Avoid claims you cannot substantiate." readOnly={isReadOnly} rows={4} maxLength={700} className="w-full bg-vault-card border border-vault-border rounded-lg px-4 py-3 text-vault-foreground font-body text-sm focus:outline-none focus:border-primary resize-y" />
             <p className="font-body text-[10px] text-vault-muted mt-2">Only include current, verifiable information. Leave the field blank if you do not have a confirmed description.</p>
           </div>
