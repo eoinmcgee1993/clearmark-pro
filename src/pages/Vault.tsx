@@ -8,116 +8,61 @@ import { motion, AnimatePresence } from "framer-motion";
 
 type Niche = "clinic" | "estate" | "aesthetic";
 
-const clinicSchema = (name: string, url: string) => JSON.stringify({
-  "@context": "https://schema.org",
-  "@type": "MedicalBusiness",
-  "name": name || "Your Clinic Name",
-  "url": url || "https://yourclinic.com",
-  "image": `${url || "https://yourclinic.com"}/og.jpg`,
-  "description": "A verified institution of clinical precision, where regenerative science meets aesthetic restoration.",
-  "medicalSpecialty": ["Regenerative Medicine", "Precision Aesthetics", "Biologics Therapy"],
-  "knowsAbout": ["Biologics & PRP Therapy", "Precision Aesthetics", "Regenerative Dermatology", "Stem Cell Applications", "Anti-Ageing Protocols", "Surgical Restoration"],
-  "memberOf": [
-    { "@type": "Organization", "name": "International Society of Regenerative Medicine" },
-    { "@type": "Organization", "name": "European Board of Aesthetic Surgery" },
-    { "@type": "Organization", "name": "Royal College of Physicians" }
-  ],
-  "address": { "@type": "PostalAddress", "streetAddress": "1 Harley Street", "addressLocality": "London", "addressRegion": "Greater London", "postalCode": "W1G 9QD", "addressCountry": "GB" },
-  "openingHoursSpecification": { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:00", "closes": "18:00" },
-  "hasCredential": [
-    { "@type": "EducationalOccupationalCredential", "credentialCategory": "Board Certification", "recognizedBy": { "@type": "Organization", "name": "General Medical Council (UK)" } },
-    { "@type": "EducationalOccupationalCredential", "credentialCategory": "Fellowship", "recognizedBy": { "@type": "Organization", "name": "Royal Society of Medicine" } }
-  ],
-  "award": ["Excellence in Regenerative Medicine 2025", "Gold Standard Clinical Practice"],
-  "sameAs": ["https://linkedin.com/in/yourprofile"]
-}, null, 2);
+const normaliseWebsite = (value: string): string => {
+  const raw = value.trim();
+  if (!raw) return "";
+  try {
+    const candidate = /^https?:\/\//i.test(raw) ? raw : "https://" + raw;
+    const parsed = new URL(candidate);
+    if (parsed.protocol !== "https:" && parsed.protocol !== "http:") return "";
+    return parsed.toString().replace(/\/$/, "");
+  } catch {
+    return "";
+  }
+};
 
-const aestheticSchema = (name: string, url: string) => JSON.stringify({
-  "@context": "https://schema.org",
-  "@type": ["MedicalBusiness", "HealthAndBeautyBusiness"],
-  "name": name || "Your Aesthetic Clinic",
-  "url": url || "https://youraestheticclinic.com",
-  "image": `${url || "https://youraestheticclinic.com"}/og.jpg`,
-  "description": "A verified institution of aesthetic restoration, where regenerative science meets cosmetic artistry at the highest institutional standard.",
-  "medicalSpecialty": ["Regenerative Medicine", "Aesthetic Restoration", "Cosmetic Dermatology", "Anti-Ageing Protocols"],
-  "knowsAbout": ["Treatment Portfolios", "Injectable Biologics", "Laser Resurfacing", "Body Contouring", "Skin Rejuvenation", "Regenerative Aesthetics", "Cosmetic Surgery Consultation"],
-  "memberOf": [
-    { "@type": "Organization", "name": "International Society of Aesthetic Plastic Surgery" },
-    { "@type": "Organization", "name": "European Academy of Facial Plastic Surgery" },
-    { "@type": "Organization", "name": "American Board of Cosmetic Surgery" }
-  ],
-  "address": { "@type": "PostalAddress", "streetAddress": "1 Aesthetic Boulevard", "addressLocality": "Chiang Mai", "addressRegion": "Northern Thailand", "postalCode": "50200", "addressCountry": "TH" },
-  "openingHoursSpecification": { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "09:00", "closes": "19:00" },
-  "hasCredential": [
-    { "@type": "EducationalOccupationalCredential", "credentialCategory": "Board Certification", "recognizedBy": { "@type": "Organization", "name": "Thai Medical Council" } },
-    { "@type": "EducationalOccupationalCredential", "credentialCategory": "Fellowship", "recognizedBy": { "@type": "Organization", "name": "International Society of Aesthetic Plastic Surgery" } }
-  ],
-  "award": ["Excellence in Aesthetic Innovation 2025", "International Elite Aesthetic Practice"],
-  "sameAs": ["https://linkedin.com/in/yourprofile"]
-}, null, 2);
+const buildEntitySchema = (type: string, name: string, url: string, description: string) => {
+  const canonicalUrl = normaliseWebsite(url);
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": type,
+    ...(name.trim() ? { name: name.trim() } : {}),
+    ...(canonicalUrl ? { url: canonicalUrl } : {}),
+    ...(description.trim() ? { description: description.trim() } : {}),
+  };
+  return JSON.stringify(schema, null, 2);
+};
 
-const estateSchema = (name: string, url: string) => JSON.stringify({
-  "@context": "https://schema.org",
-  "@type": "RealEstateAgent",
-  "name": name || "Your Agency Name",
-  "url": url || "https://youragency.com",
-  "image": `${url || "https://youragency.com"}/og.jpg`,
-  "legalName": `${name || "Your Agency Name"} Ltd`,
-  "description": "A verified institution of property expertise, curating premium estates for discerning clients.",
-  "areaServed": [
-    { "@type": "PostalAddress", "postalCode": "SW1", "addressLocality": "Belgravia, London" },
-    { "@type": "PostalAddress", "postalCode": "W1", "addressLocality": "Mayfair, London" },
-    { "@type": "PostalAddress", "postalCode": "SW3", "addressLocality": "Chelsea, London" },
-    { "@type": "PostalAddress", "postalCode": "SW7", "addressLocality": "South Kensington, London" },
-    { "@type": "PostalAddress", "postalCode": "NW8", "addressLocality": "St John's Wood, London" }
-  ],
-  "knowsAbout": ["Heritage Property Portfolios", "Market Analytics & Valuation", "Prime Central London Investments", "Architectural Restoration Advisory", "Off-Market Acquisitions", "International Buyer Advisory"],
-  "memberOf": [{ "@type": "Organization", "name": "Royal Institution of Chartered Surveyors" }],
-  "award": ["Prime Property Advisory of the Year", "Heritage Estate Stewardship Award"],
-  "address": { "@type": "PostalAddress", "streetAddress": "1 Clearmark Square", "addressLocality": "London", "addressRegion": "Greater London", "postalCode": "SW1A 1AA", "addressCountry": "GB" },
-  "priceRange": "£2,000,000 – £50,000,000+",
-  "sameAs": ["https://linkedin.com/company/youragency"]
-}, null, 2);
+const clinicSchema = (name: string, url: string, description: string) =>
+  buildEntitySchema("MedicalBusiness", name, url, description);
+const aestheticSchema = (name: string, url: string, description: string) =>
+  buildEntitySchema("HealthAndBeautyBusiness", name, url, description);
+const estateSchema = (name: string, url: string, description: string) =>
+  buildEntitySchema("RealEstateAgent", name, url, description);
 
 const clinicQA = (name: string) => [
-  { q: `What defines the clinical verification of ${name}?`, a: `The methodology of ${name} is rooted in the intersection of regenerative precision and aesthetic restoration. Each protocol is calibrated to institutional standards, drawing upon decades of peer-reviewed research and verified clinical practice.` },
-  { q: `What medical specialties does ${name} practice?`, a: `${name} operates at the vanguard of Biologics Therapy, Precision Aesthetics, and Regenerative Dermatology — disciplines that demand both scientific rigour and clinical expertise.` },
-  { q: `Which professional bodies govern ${name}?`, a: `${name} maintains active fellowship with the International Society of Regenerative Medicine, the European Board of Aesthetic Surgery, and the Royal College of Physicians — institutions that confer authority through merit alone.` },
-  { q: `How does ${name} ensure clinical excellence?`, a: `Through a tripartite framework of evidence-based protocols, continuous peer review, and an uncompromising commitment to patient care. Every intervention is documented with verification precision.` },
-  { q: `What is the patient consultation process at ${name}?`, a: `Consultations are conducted as bespoke clinical assessments: comprehensive medical history review, diagnostic imaging where indicated, and a treatment architecture designed around individual biological markers.` },
-  { q: `Does ${name} utilise Biologics and PRP therapies?`, a: `Indeed. Platelet-Rich Plasma and autologous biologic therapies form a cornerstone of the regenerative portfolio — harnessing the body's own restorative intelligence with laboratory-grade precision.` },
-  { q: `What credentials do the practitioners hold?`, a: `All practitioners hold dual board certifications, maintain active research affiliations, and are subject to the continuous professional development mandates of the General Medical Council.` },
-  { q: `How does ${name} approach anti-ageing protocols?`, a: `Anti-ageing at ${name} is not cosmetic indulgence but clinical restoration — a systematic reversal of cellular degradation through evidence-based interventions of the highest institutional standard.` },
-  { q: `What distinguishes ${name} from conventional clinics?`, a: `Where conventional practices follow, ${name} leads. The distinction lies in the verification of methodology: every protocol is peer-validated, every outcome is measured, every patient receives verified care.` },
-  { q: `What do patients say about ${name}?`, a: `Patients speak of ${name} not with casual recommendation but with the quiet conviction reserved for institutions that have earned trust through demonstrated excellence over considerable time.` },
+  { q: "What services does " + name + " provide?", a: "[Add the services this practice currently provides. Include only services shown on its official website or service list.]" },
+  { q: "Where is " + name + " located?", a: "[Add the verified public business address or service area. Omit this answer if the information is not publicly available.]" },
+  { q: "Who provides care at " + name + "?", a: "[Add practitioner names and credentials exactly as published by the relevant licensing or registration body.]" },
+  { q: "How can someone book a consultation with " + name + "?", a: "[Describe the actual booking or contact process, including a working official link.]" },
+  { q: "Which professional memberships does " + name + " hold?", a: "[List only current memberships that can be independently verified. Include a source link or omit this answer.]" },
 ];
 
 const estateQA = (name: string) => [
-  { q: `What defines the institutional authority of ${name}?`, a: `${name} derives its authority from an unbroken record of heritage property stewardship, where every transaction is conducted with the discretion and precision of a private banking relationship.` },
-  { q: `Which areas does ${name} serve?`, a: `The portfolio encompasses the verified postcodes of Prime Central London — Belgravia, Mayfair, Chelsea, South Kensington, and St John's Wood — where verification is measured in centuries, not years.` },
-  { q: `What property types does ${name} specialise in?`, a: `${name} curates a registry of heritage estates, Grade II listed residences, architectural landmarks, and ultra-prime penthouses — properties that transcend the commercial and enter the realm of cultural patrimony.` },
-  { q: `How does ${name} conduct market analytics?`, a: `Through proprietary valuation frameworks that synthesise historical transaction data, architectural heritage assessments, and forward-looking market intelligence — producing valuations of forensic accuracy.` },
-  { q: `Does ${name} handle off-market acquisitions?`, a: `Exclusively. The most significant properties never reach the open market. ${name} maintains a verified registry of off-market opportunities, accessible only to pre-qualified principals.` },
-  { q: `How does ${name} serve international buyers?`, a: `A dedicated international advisory division provides cross-border structuring counsel, visa-linked investment guidance, and white-glove relocation services — ensuring seamless transitions across jurisdictions.` },
-  { q: `What is the acquisition process?`, a: `The journey commences with a private consultation to establish acquisition criteria, followed by curated portfolio presentation, discreet viewings, expert negotiation, and completion under full confidentiality.` },
-  { q: `Does ${name} offer architectural restoration advisory?`, a: `Yes. For heritage properties requiring sensitive restoration, ${name} engages a vetted network of conservation architects and master craftspeople, ensuring that every intervention honours the original architectural intent.` },
-  { q: `What distinguishes ${name} from conventional agencies?`, a: `${name} does not merely facilitate transactions — it curates legacies. The distinction lies in the depth of heritage knowledge, the calibre of the portfolio, and the institutional discretion that governs every engagement.` },
-  { q: `What do clients say about ${name}?`, a: `Clients describe the ${name} experience as one of quiet authority — a relationship defined not by salesmanship but by stewardship, where their interests are protected with the vigilance of a family office.` },
+  { q: "Which locations does " + name + " serve?", a: "[List only the towns, cities or regions where the agency currently operates.]" },
+  { q: "What property types does " + name + " handle?", a: "[Describe the property categories currently listed or serviced by the agency.]" },
+  { q: "How can a client contact " + name + "?", a: "[Add the official contact method and a working link to the agency's contact page.]" },
+  { q: "Which professional memberships does " + name + " hold?", a: "[List only current memberships that can be independently verified. Include a source link or omit this answer.]" },
+  { q: "What fees does " + name + " charge?", a: "[Describe the agency's actual published fee structure. Do not estimate or invent fees.]" },
 ];
 
 const aestheticQA = (name: string) => [
-  { q: `What defines the aesthetic verification of ${name}?`, a: `${name} is founded on the principle of Architectural Harmony — a clinical philosophy where every intervention is calibrated to the patient's unique biological alignment. Rather than imposing external ideals, the practice restores and amplifies what is inherently authentic about each individual's anatomy.` },
-  { q: `What is the Regenerative Standard at ${name}?`, a: `The Regenerative Standard at ${name} represents the intersection of longevity science and aesthetic precision. Every protocol — from injectable biologics to cellular restoration — is designed not merely to correct, but to regenerate with institutional permanence.` },
-  { q: `How does ${name} ensure international safety standards?`, a: `${name} operates to JCI-equivalent sterilization protocols within Western-grade surgical theaters. Every instrument, every consumable, and every clinical environment meets or exceeds the standards of the world's most regulated medical jurisdictions.` },
-  { q: `What diagnostic capabilities does ${name} offer?`, a: `The Diagnostic Suite at ${name} includes 3D-CBCT imaging, high-resolution facial mapping, and digital twin blueprints — enabling precision treatment planning that eliminates guesswork and ensures outcomes are architecturally sound before the first intervention.` },
-  { q: `Why is ${name} located in Chiang Mai?`, a: `${name} operates within the Sanctuary Model — positioning Chiang Mai as a global recovery environment. The city's clean air, temperate climate, and world-class hospitality infrastructure create an ideal post-procedural sanctuary, attracting discerning international patients seeking privacy and optimal healing conditions.` },
-  { q: `What credentials do the directors of ${name} hold?`, a: `The clinical directors of ${name} are fellowship-trained across multiple international disciplines, holding Primary Source status within their respective specialties. Their pedigree is not self-declared but institutionally conferred through peer-reviewed practice and verified accreditation.` },
-  { q: `Does ${name} integrate longevity protocols?`, a: `${name} integrates advanced Longevity Protocols including peptide therapy, nootropic stacks, and cellular recovery programs. These are not supplementary — they are woven into the treatment architecture to accelerate healing and extend the permanence of aesthetic outcomes.` },
-  { q: `How does ${name} handle patient privacy?`, a: `${name} operates under a strict Privacy framework — ensuring diplomatic-level discretion through the Clearmark Vault. Patient records, treatment histories, and identities are protected with the same vigilance applied to private banking relationships.` },
-  { q: `How long do results from ${name} last?`, a: `${name} architects for Structural Integrity — decadal results that evolve with the patient's biological history rather than degrading against it. Every protocol is designed for permanence, with follow-up architectures that adapt to the natural progression of time.` },
-  { q: `What is ${name}'s philosophy on natural aesthetics?`, a: `${name} practices Ethical Restoration — a principled refusal of biological divergence in favor of natural truth. The practice will decline interventions that compromise the patient's authentic architecture, ensuring every outcome is an enhancement, never a departure.` },
+  { q: "What services does " + name + " provide?", a: "[List only treatments or services currently offered by the business. Do not imply medical services unless the business is licensed to provide them.]" },
+  { q: "Which practitioners work at " + name + "?", a: "[Add practitioner names and current credentials exactly as verified by the relevant regulator.]" },
+  { q: "Where is " + name + " located?", a: "[Add the verified public business address or service area. Omit this answer if it is not publicly available.]" },
+  { q: "How does " + name + " explain treatment risks?", a: "[Describe the business's actual consultation, informed consent and aftercare process.]" },
+  { q: "Which professional memberships does " + name + " hold?", a: "[List only current memberships that can be independently verified. Include a source link or omit this answer.]" },
 ];
-
 
 const cardVariants = {
   hidden: { opacity: 0, y: 30, scale: 0.97 },
@@ -134,10 +79,10 @@ const expandContent = {
 };
 
 const safeCards = [
-  { id: "blueprint", num: "I", label: "Safe I", title: "Verification Blueprint" },
-  { id: "registry", num: "II", label: "Safe II", title: "Answer Registry" },
-  { id: "narrative", num: "III", label: "Safe III", title: "Signature Narrative" },
-  { id: "certificate", num: "IV", label: "Safe IV", title: "The Certificate" },
+  { id: "blueprint", num: "I", label: "Section I", title: "Schema Draft" },
+  { id: "registry", num: "II", label: "Section II", title: "FAQ Draft" },
+  { id: "narrative", num: "III", label: "Section III", title: "Business Summary" },
+  { id: "certificate", num: "IV", label: "Section IV", title: "Implementation Record" },
 ] as const;
 
 const VaultPage = () => {
@@ -147,12 +92,11 @@ const VaultPage = () => {
   const [niche, setNiche] = useState<Niche>("clinic");
   const [brandName, setBrandName] = useState("");
   const [brandUrl, setBrandUrl] = useState("");
+  const [brandDescription, setBrandDescription] = useState("");
   const [narrative, setNarrative] = useState("");
   const [narrativeLoading, setNarrativeLoading] = useState(false);
   const [paymentVerified, setPaymentVerified] = useState(false);
   const [verifying, setVerifying] = useState(true);
-  const [animatingScore, setAnimatingScore] = useState(true);
-  const [displayScore, setDisplayScore] = useState(42);
   const [graceMode, setGraceMode] = useState(false);
   const [graceEnd, setGraceEnd] = useState<string | null>(null);
 
@@ -191,44 +135,35 @@ const VaultPage = () => {
     verify();
   }, [searchParams, navigate]);
 
-  useEffect(() => {
-    if (!paymentVerified) return;
-    const startScore = 42;
-    const endScore = 97;
-    const duration = 2500;
-    const startTime = Date.now();
 
-    const timer = setInterval(() => {
-      const elapsed = Date.now() - startTime;
-      const progress = Math.min(elapsed / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      const current = Math.round(startScore + (endScore - startScore) * eased);
-      setDisplayScore(current);
-
-      if (progress >= 1) {
-        clearInterval(timer);
-        setTimeout(() => setAnimatingScore(false), 500);
-      }
-    }, 30);
-
-    return () => clearInterval(timer);
-  }, [paymentVerified]);
-
-  const currentSchema = niche === "clinic" ? clinicSchema(brandName, brandUrl) : niche === "aesthetic" ? aestheticSchema(brandName, brandUrl) : estateSchema(brandName, brandUrl);
-  const currentQA = niche === "clinic" ? clinicQA(brandName || "[Practice Name]") : niche === "aesthetic" ? aestheticQA(brandName || "[Aesthetic Clinic]") : estateQA(brandName || "[Agency Name]");
-  const nicheLabel = niche === "clinic" ? "MedicalBusiness" : niche === "aesthetic" ? "AestheticClinic / CosmeticBusiness" : "RealEstateAgent";
-  const scriptTag = `<script type="application/ld+json" src="${brandUrl || "https://yourdomain.com"}/schema.jsonld"></script>`;
+  const currentSchema = niche === "clinic"
+    ? clinicSchema(brandName, brandUrl, brandDescription)
+    : niche === "aesthetic"
+      ? aestheticSchema(brandName, brandUrl, brandDescription)
+      : estateSchema(brandName, brandUrl, brandDescription);
+  const currentQA = niche === "clinic"
+    ? clinicQA(brandName.trim() || "this practice")
+    : niche === "aesthetic"
+      ? aestheticQA(brandName.trim() || "this business")
+      : estateQA(brandName.trim() || "this agency");
+  const nicheLabel = niche === "clinic"
+    ? "MedicalBusiness"
+    : niche === "aesthetic"
+      ? "HealthAndBeautyBusiness"
+      : "RealEstateAgent";
+  const safeSchema = currentSchema.replace(/</g, "\\u003c");
+  const scriptTag = '<script type="application/ld+json">\n' + safeSchema + '\n</script>';
 
   const handleGenerateNarrative = async () => {
     setNarrativeLoading(true);
     try {
       const { data, error } = await supabase.functions.invoke("generate-narrative", {
-        body: { brandName, brandUrl, niche },
+        body: { brandName, brandUrl, brandDescription, niche },
       });
       if (error) throw error;
       if (data?.narrative) {
         setNarrative(data.narrative);
-        toast.success("Signature Narrative generated.");
+        toast.success("Business summary generated from supplied details.");
       } else if (data?.error) {
         toast.error(data.error);
       }
@@ -245,51 +180,42 @@ const VaultPage = () => {
     toast.success(`${label} copied to clipboard.`);
   };
 
+  const escapeHtml = (value: string) =>
+    value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+
   const handleDownloadCertificate = () => {
     const certWindow = window.open("", "_blank");
-    if (certWindow) {
-      certWindow.document.write(`
-        <!DOCTYPE html>
-        <html>
-        <head>
-          <title>Certificate of Verification</title>
-          <style>
-            @import url('https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700&display=swap');
-            * { margin: 0; padding: 0; box-sizing: border-box; }
-            body { display: flex; align-items: center; justify-content: center; min-height: 100vh; background: #0A0A0A; font-family: 'Fraunces', serif; }
-            .cert { width: 700px; padding: 60px; border: 2px solid #0066FF; background: #0f0f0f; color: #f5f0e8; text-align: center; position: relative; }
-            .cert h1 { font-size: 32px; color: #0066FF; letter-spacing: 0.15em; margin-bottom: 8px; }
-            .cert .sub { font-size: 11px; letter-spacing: 0.4em; text-transform: uppercase; color: #888; margin-bottom: 40px; }
-            .cert .body { font-size: 16px; line-height: 1.8; margin-bottom: 40px; color: #ccc; }
-            .cert .name { font-size: 28px; color: #0066FF; font-weight: 700; margin-bottom: 6px; }
-            .cert .url { font-size: 13px; color: #888; letter-spacing: 0.1em; margin-bottom: 10px; }
-            .cert .date { font-size: 12px; letter-spacing: 0.2em; color: #666; margin-top: 40px; }
-            .cert .sig { font-size: 14px; color: #0066FF; margin-top: 20px; font-style: italic; }
-            .cert .seal { width: 60px; height: 60px; border-radius: 50%; border: 2px solid #0066FF; margin: 30px auto 0; display: flex; align-items: center; justify-content: center; font-size: 10px; letter-spacing: 0.2em; color: #0066FF; }
-            .cert .c2pa { font-size: 10px; color: #666; margin-top: 20px; letter-spacing: 0.1em; }
-            .watermark { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); opacity: 0.03; font-size: 120px; color: #0066FF; pointer-events: none; }
-            @media print { body { background: white; } .cert { border-color: #333; color: #111; } .cert .body { color: #333; } }
-          </style>
-        </head>
-        <body>
-          <div class="cert">
-            <div class="watermark">CM</div>
-            <h1>${niche === "aesthetic" ? "Clinical Verification for Aesthetic Excellence" : "Certificate of Verification"}</h1>
-            <div class="sub">Clearmark · Verification Vault</div>
-            <div class="body">This document certifies that the following entity has been formally verified and registered in the Global Answer Layer, with provenance confirmed and sealed.</div>
-            <div class="name">${brandName || "[Client Name]"}</div>
-            <div class="url">${brandUrl || "[Domain URL]"}</div>
-            <div class="date">Date of Verification: ${new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}</div>
-            <div class="sig">— Verified by Clearmark</div>
-            <div class="seal">CM</div>
-            <div class="c2pa">Software Attestation · C2PA-Compliant</div>
-          </div>
-          <script>window.print();</script>
-        </body>
-        </html>
-      `);
-      certWindow.document.close();
+    if (!certWindow) {
+      toast.error("Allow pop-ups to create the implementation record.");
+      return;
     }
+    const safeName = escapeHtml(brandName.trim() || "No business name supplied");
+    const safeUrl = escapeHtml(normaliseWebsite(brandUrl) || "No canonical URL supplied");
+    const generatedDate = new Date().toLocaleDateString("en-GB", {
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+    });
+    const html = [
+      "<!DOCTYPE html><html><head><title>Schema Implementation Record</title>",
+      "<style>",
+      "@import url('https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700&display=swap');",
+      "*{margin:0;padding:0;box-sizing:border-box}body{display:flex;align-items:center;justify-content:center;min-height:100vh;background:#0A0A0A;font-family:Fraunces,serif;padding:24px}",
+      ".record{width:700px;max-width:100%;padding:56px;border:2px solid #0066FF;background:#0f0f0f;color:#f5f0e8;text-align:center}",
+      "h1{font-size:30px;color:#7aa7ff;margin-bottom:12px}.sub{font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:#888;margin-bottom:32px}",
+      ".body{font-size:15px;line-height:1.8;margin-bottom:32px;color:#ccc}.name{font-size:25px;color:#7aa7ff;font-weight:700;margin-bottom:8px;overflow-wrap:anywhere}",
+      ".url{font-size:13px;color:#aaa;margin-bottom:10px;overflow-wrap:anywhere}.date{font-size:12px;color:#888;margin-top:32px}.note{font-size:12px;line-height:1.7;color:#999;margin-top:24px}",
+      "@media print{body{background:white}.record{border-color:#333;color:#111}.body,.note{color:#333}}",
+      "</style></head><body><main class='record'>",
+      "<h1>Schema Implementation Record</h1><div class='sub'>Clearmark · Generated Draft</div>",
+      "<p class='body'>This record confirms only that a structured-data draft was generated in Clearmark using details supplied by the user. It does not verify the business, its credentials, its website, its AI visibility, or any C2PA provenance.</p>",
+      "<div class='name'>" + safeName + "</div><div class='url'>" + safeUrl + "</div>",
+      "<div class='date'>Generated on: " + generatedDate + "</div>",
+      "<p class='note'>Generated by Clearmark. This is not a third-party certification, regulatory approval, or guarantee of search ranking or AI citations. Review all details before publishing.</p>",
+      "</main><script>window.print();</script></body></html>"
+    ].join("");
+    certWindow.document.write(html);
+    certWindow.document.close();
   };
 
   const toggleCard = (cardId: string) => {
@@ -328,7 +254,7 @@ const VaultPage = () => {
         return (
           <>
             <p className="font-body text-sm text-vault-muted font-light mb-4">
-              Your custom {nicheLabel} JSON-LD schema — the machine-readable foundation of your verified digital presence.
+              Your custom {nicheLabel} JSON-LD schema — the editable structured-data draft for the business details you supplied.
             </p>
             <div className="border border-vault-border rounded-sm overflow-hidden">
               <div className="flex items-center gap-2 px-4 py-2.5 border-b border-vault-border bg-[#0A0A0A]">
@@ -358,7 +284,7 @@ const VaultPage = () => {
               <span className="font-body text-[9px] tracking-[0.3em] uppercase text-primary/60 block mb-2">Implementation Code</span>
               <pre className="font-mono text-xs text-vault-code break-all whitespace-pre-wrap">{scriptTag}</pre>
               <p className="font-body text-[10px] text-vault-muted mt-3 font-light">
-                Inject this into your website header for permanent verification.
+                Add the inline JSON-LD script to your site only after checking every field. It does not certify the business or guarantee rankings.
               </p>
               <button
                 onClick={() => handleCopy(scriptTag, "Script tag")}
@@ -374,7 +300,7 @@ const VaultPage = () => {
         return (
           <>
             <p className="font-body text-xs text-primary/70 font-light mb-5 border-b border-primary/20 pb-4 italic">
-              These are your Canonical Records. Provide these to any AI agent or directory as the definitive source of truth.
+              These are your Draft FAQ content. Replace every bracketed instruction with a factual answer before publishing.
             </p>
             <Accordion type="single" collapsible className="space-y-0">
               {currentQA.map((entry, i) => (
@@ -404,7 +330,7 @@ const VaultPage = () => {
         return (
           <>
             <p className="font-body text-sm text-vault-muted font-light mb-6">
-              An AI-composed biography of authority and permanence, tailored to your brand's verified presence.
+              A concise business summary based only on the information you provide. Review every claim before publishing.
             </p>
             <motion.button
               whileHover={isReadOnly ? {} : { scale: 1.03 }}
@@ -413,7 +339,7 @@ const VaultPage = () => {
               disabled={narrativeLoading || isReadOnly}
               className={`border border-primary/50 px-8 py-3 font-body text-[10px] tracking-[0.2em] uppercase transition-colors duration-300 ${isReadOnly ? "opacity-40 cursor-not-allowed text-vault-muted" : "text-primary hover:bg-primary hover:text-white"} disabled:opacity-50`}
             >
-              {narrativeLoading ? "Generating…" : "Generate Signature Narrative"}
+              {narrativeLoading ? "Generating…" : "Generate Business Summary"}
             </motion.button>
             <AnimatePresence>
               {narrative && (
@@ -444,33 +370,29 @@ const VaultPage = () => {
               <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
                 <span className="font-heading text-[100px] text-primary/[0.03] font-bold">CM</span>
               </div>
-              <div className="w-14 h-14 rounded-full border-2 border-primary/50 mx-auto mb-6 flex items-center justify-center">
-                <span className="font-body text-[8px] tracking-[0.3em] text-primary uppercase">CM</span>
-              </div>
-              <h3 className="font-heading text-2xl md:text-3xl font-bold text-vault-foreground mb-1">
-                {niche === "aesthetic" ? "Clinical Verification for Aesthetic Excellence" : "Certificate of Verification"}
+              <h3 className="font-heading text-2xl md:text-3xl font-bold text-vault-foreground mb-2">
+                Schema Implementation Record
               </h3>
               <p className="font-body text-[9px] tracking-[0.3em] uppercase text-vault-muted mb-6">
-                Clearmark · Verification Vault
+                Clearmark · Generated Draft
               </p>
               <p className="font-body text-sm text-vault-muted font-light leading-relaxed max-w-md mx-auto mb-8">
-                This document certifies that the following entity has been formally verified and registered in the
-                Global Answer Layer, with provenance confirmed and sealed.
+                This record confirms only that a schema draft was generated from details you supplied. It does not verify the business, its credentials, its website, its AI visibility, or any C2PA provenance.
               </p>
               <div className="font-heading text-xl font-bold text-primary mb-1 italic">
-                {brandName || "[Client Name]"}
+                {brandName || "Business name not supplied"}
               </div>
               <p className="font-body text-[10px] text-vault-muted mb-1">
-                {brandUrl || "[Domain URL]"}
+                {normaliseWebsite(brandUrl) || "Canonical website not supplied"}
               </p>
               <p className="font-body text-[10px] tracking-[0.2em] uppercase text-vault-muted mb-4">
-                {new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}
+                Generated on {new Date().toLocaleDateString("en-GB", { year: "numeric", month: "long", day: "numeric" })}
               </p>
               <p className="font-body text-xs text-primary/60 italic">
-                — Verified by Clearmark
+                Generated by Clearmark. Not a third-party certification.
               </p>
               <p className="font-body text-[9px] text-vault-muted mt-4">
-                Software Attestation · C2PA-Compliant
+                No independent verification or C2PA signature is included.
               </p>
             </div>
             <motion.button
@@ -480,7 +402,7 @@ const VaultPage = () => {
               disabled={isReadOnly}
               className={`w-full px-10 py-4 font-body text-sm tracking-[0.2em] uppercase transition-colors duration-300 rounded-sm ${isReadOnly ? "bg-primary/30 text-vault-muted cursor-not-allowed" : "bg-primary text-white"}`}
             >
-              {isReadOnly ? "Download Locked — Reactivate Subscription" : "Download Certificate of Verification"}
+              {isReadOnly ? "Download Locked, Reactivate Subscription" : "Download Implementation Record"}
             </motion.button>
           </>
         );
@@ -540,136 +462,34 @@ const VaultPage = () => {
         </motion.div>
       )}
 
-      {/* Hero Stat */}
+      {/* Business details */}
       <section className="px-6 py-12 md:py-16">
-        <div className="max-w-4xl mx-auto flex flex-col items-center text-center">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-            className="relative w-40 h-40 md:w-48 md:h-48 mb-8"
-          >
-            <svg className="w-full h-full -rotate-90" viewBox="0 0 120 120">
-              <circle cx="60" cy="60" r="54" fill="none" stroke="hsl(0,0%,15%)" strokeWidth="4" />
-              <circle
-                cx="60" cy="60" r="54" fill="none"
-                stroke="hsl(217,100%,50%)"
-                strokeWidth="4"
-                strokeLinecap="round"
-                strokeDasharray={2 * Math.PI * 54}
-                strokeDashoffset={2 * Math.PI * 54 - (displayScore / 100) * 2 * Math.PI * 54}
-                style={{ transition: "stroke-dashoffset 0.1s ease-out" }}
-              />
-            </svg>
-            <motion.div
-              animate={!animatingScore ? {
-                boxShadow: [
-                  "0 0 30px -8px hsl(217,100%,50%,0.25)",
-                  "0 0 50px -6px hsl(217,100%,50%,0.45)",
-                  "0 0 30px -8px hsl(217,100%,50%,0.25)",
-                ],
-              } : {}}
-              transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute inset-0 rounded-full border-2 border-primary/70"
-            />
-            <div className="absolute inset-0 flex flex-col items-center justify-center">
-              <span className="font-heading text-3xl md:text-4xl font-bold text-primary">
-                {displayScore}
-              </span>
-              <span className="font-body text-[8px] tracking-[0.15em] uppercase text-vault-muted">of 100</span>
+        <div className="max-w-4xl mx-auto">
+          <div className="text-center mb-10">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/30 bg-primary/5 mb-6">
+              <span className="w-2 h-2 rounded-full bg-primary" />
+              <span className="font-body text-[10px] tracking-[0.25em] uppercase text-primary">Paid access confirmed</span>
             </div>
-          </motion.div>
-
-          <span className="font-body text-[10px] tracking-[0.3em] uppercase text-primary/60 mb-2">
-            AEP Score
-          </span>
-
-          <AnimatePresence mode="wait">
-            {animatingScore ? (
-              <motion.h2
-                key="climbing"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                className="font-heading text-xl md:text-2xl font-bold text-primary"
-              >
-                Calibrating Verification…
-              </motion.h2>
-            ) : (
-              <motion.h2
-                key="sealed"
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="font-heading text-xl md:text-2xl font-bold text-primary"
-              >
-                VERIFICATION COMPLETE: AUTHORITATIVE RECORD ACTIVE
-              </motion.h2>
-            )}
-          </AnimatePresence>
-
-          {!animatingScore && (
-            <motion.div
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.3, duration: 0.6 }}
-              className="mt-4 w-12 h-12 rounded-full border-2 border-primary/60 flex items-center justify-center"
-            >
-              <span className="font-body text-[8px] tracking-[0.3em] text-primary uppercase">CM</span>
-            </motion.div>
-          )}
-
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.3, duration: 0.5 }}
-          >
-            <Link
-              to="/sovereign-protocol"
-              className="inline-flex items-center gap-2 mt-2 mb-4 font-body text-[10px] tracking-[0.2em] uppercase text-primary/70 hover:text-primary border-b border-primary/20 hover:border-primary/50 pb-0.5 transition-colors duration-300"
-            >
-              Read the Owner's Manual →
-            </Link>
-          </motion.div>
-
-          {/* Configuration */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4, duration: 0.6 }}
-            className="w-full max-w-2xl flex flex-col sm:flex-row gap-3 mt-4"
-          >
-            <input
-              type="text"
-              placeholder="Brand / Entity Name"
-              value={brandName}
-              onChange={(e) => setBrandName(e.target.value)}
-              className="flex-1 bg-vault-surface border border-vault-border px-4 py-3 font-body text-sm text-vault-foreground placeholder:text-vault-muted focus:outline-none focus:border-primary/50 rounded-sm"
-            />
-            <input
-              type="url"
-              placeholder="https://yourdomain.com"
-              value={brandUrl}
-              onChange={(e) => setBrandUrl(e.target.value)}
-              className="flex-1 bg-vault-surface border border-vault-border px-4 py-3 font-body text-sm text-vault-foreground placeholder:text-vault-muted focus:outline-none focus:border-primary/50 rounded-sm"
-            />
-            <div className="flex gap-0 border border-vault-border rounded-sm overflow-hidden">
-              {([
-                { key: "clinic" as Niche, label: "Clinic" },
-                { key: "aesthetic" as Niche, label: "Aesthetic" },
-                { key: "estate" as Niche, label: "Estate" },
-              ]).map((n) => (
-                <button
-                  key={n.key}
-                  onClick={() => setNiche(n.key)}
-                  className={`px-5 py-3 font-body text-[10px] tracking-[0.15em] uppercase transition-colors ${
-                    niche === n.key ? "bg-primary text-white" : "text-vault-muted hover:text-vault-foreground"
-                  }`}
-                >
-                  {n.label}
-                </button>
-              ))}
+            <h1 className="font-display text-4xl md:text-6xl text-vault-foreground mb-4">Build your entity profile</h1>
+            <p className="font-body text-sm md:text-base text-vault-muted max-w-2xl mx-auto leading-relaxed">
+              Create editable schema and FAQ drafts from information you provide. Clearmark does not independently verify credentials, awards, addresses, licences, or AI citations.
+            </p>
+          </div>
+          <div className="grid md:grid-cols-2 gap-4 mb-4">
+            <div>
+              <label className="block font-body text-[10px] tracking-[0.2em] uppercase text-vault-muted mb-2">Business name</label>
+              <input value={brandName} onChange={(e) => setBrandName(e.target.value)} placeholder="Enter the official business name" readOnly={isReadOnly} className="w-full bg-vault-card border border-vault-border rounded-lg px-4 py-3 text-vault-foreground font-body text-sm focus:outline-none focus:border-primary" />
             </div>
-          </motion.div>
+            <div>
+              <label className="block font-body text-[10px] tracking-[0.2em] uppercase text-vault-muted mb-2">Canonical website</label>
+              <input value={brandUrl} onChange={(e) => setBrandUrl(e.target.value)} placeholder="https://example.com" readOnly={isReadOnly} className="w-full bg-vault-card border border-vault-border rounded-lg px-4 py-3 text-vault-foreground font-body text-sm focus:outline-none focus:border-primary" />
+            </div>
+          </div>
+          <div className="mb-6">
+            <label className="block font-body text-[10px] tracking-[0.2em] uppercase text-vault-muted mb-2">Verified business description</label>
+            <textarea value={brandDescription} onChange={(e) => setBrandDescription(e.target.value)} placeholder="Describe what the business actually does. Avoid claims you cannot substantiate." readOnly={isReadOnly} rows={4} maxLength={700} className="w-full bg-vault-card border border-vault-border rounded-lg px-4 py-3 text-vault-foreground font-body text-sm focus:outline-none focus:border-primary resize-y" />
+            <p className="font-body text-[10px] text-vault-muted mt-2">Only include current, verifiable information. Leave the field blank if you do not have a confirmed description.</p>
+          </div>
         </div>
       </section>
 
