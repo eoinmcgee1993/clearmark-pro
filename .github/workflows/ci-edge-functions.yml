@@ -5,11 +5,9 @@ on:
     branches: ["main", "fix/**"]
   pull_request:
     branches: ["main"]
-  workflow_dispatch:
 
 permissions:
   contents: write
-  actions: write
 
 jobs:
   verify:
@@ -40,12 +38,7 @@ jobs:
             git add package-lock.json
             git commit -m "chore: sync npm lockfile [skip ci]"
             git push origin "HEAD:${PR_BRANCH}"
-            curl --fail-with-body --silent --show-error \
-              -X POST \
-              -H "Accept: application/vnd.github+json" \
-              -H "Authorization: Bearer ${GH_TOKEN}" \
-              https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/workflows/ci-edge-functions.yml/dispatches \
-              -d "{\"ref\":\"${PR_BRANCH}\"}"
+
           fi
 
       - name: Install dependencies
