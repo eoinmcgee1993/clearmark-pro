@@ -37,7 +37,7 @@ function getSuggestedFix(title: string, url: string): string | undefined {
 }
 </script>
 
-Place this in the <head> of every page. Replace placeholder values with your verified credentials.`,
+Place this in the <head> of relevant pages. Replace placeholders with accurate, current details. Leave out credentials you cannot verify.`,
 
     "Type Ambiguity": `<script type="application/ld+json">
 {
@@ -56,7 +56,7 @@ Specify the correct @type for your entity (e.g., Dentist, LegalService, RealEsta
 "description": "Your authoritative 1-2 sentence professional summary.",
 "founder": { "@type": "Person", "name": "Dr. Your Name" }
 
-This ensures AI engines cite your narrative rather than fabricating one.`,
+This gives readers and systems a consistent summary to reference. It does not control how AI systems answer.`,
 
     "Narrative Absence": `Add a meta description and og:description to every page:
 
@@ -96,7 +96,7 @@ This is required for mobile-first indexing by all modern discovery engines.`,
 "openingHours": "Mo-Fr 09:00-17:00",
 "areaServed": { "@type": "City", "name": "Your City" }
 
-More complete schemas receive higher entity authority scores.`,
+More complete, accurate schemas can provide additional context. This score is a limited technical checklist, not an authority metric.`,
 
     "Treatment Portfolio Divergence": `<script type="application/ld+json">
 {
@@ -118,7 +118,7 @@ Create one MedicalProcedure block per treatment to separate your protocols from 
   "https://www.linkedin.com/in/your-profile"
 ]
 
-This resolves conflicting authority signals across registries.`,
+Consistent public profiles can make business details easier to interpret. This does not verify credentials.`,
   };
   return fixMap[title];
 }
@@ -126,31 +126,31 @@ This resolves conflicting authority signals across registries.`,
 function mapFindingToRisk(f: Finding): string {
   const riskMap: Record<string, string> = {
     "Structural Absence":
-      'Without a structured schema layer, AI crawlers see your site as a collection of links rather than a verified source of truth. You are invisible to the next generation of discovery.',
+      'Without structured data, a page provides fewer explicit machine-readable details about the entity.',
     "Type Ambiguity":
-      "Answer engines cannot classify your entity, leading to misattribution and loss of authority in AI-driven discovery.",
+      "The scan did not detect a clear entity type in JSON-LD. This does not tell us how an answer engine currently classifies the business.",
     "Identity Void":
-      'Your expertise is being narrated by third-party algorithms rather than your own authoritative voice. This leads to hallucinated credentials and diluted authority.',
+      'Incomplete public information may lead systems to rely on secondary sources. This scan does not measure AI-generated answers.',
     "Narrative Absence":
-      "Without a textual summary, answer engines will fabricate one from secondary sources, diluting your professional narrative.",
+      "Without a meta description, search engines may generate their own snippet from page content.",
     "Social Graph Void":
-      "Your entity has no visual or contextual presence when shared across platforms, reducing referral authority.",
+      "Without Open Graph metadata, shared links may have less control over their preview.",
     "Canonical Drift":
-      "Duplicate content signals fragment your authority across multiple URLs, weakening your AEP Score.",
+      "Multiple URL variants without a canonical tag can make it harder for crawlers to identify the preferred version.",
     "Security Breach":
-      "Insecure origins are deprioritised by modern answer engines, making your domain effectively invisible.",
+      "HTTPS is expected for secure delivery. This scan detected an HTTP page.",
     "Viewport Absence":
       "Mobile-first indexing requires responsive configuration. Without it, your entity is penalised in mobile discovery layers.",
     "Schema Deficiency":
-      "Incomplete schema properties reduce the depth of your entity profile in answer engine knowledge graphs.",
+      "The JSON-LD may benefit from additional accurate properties where relevant.",
     "Latency Detected":
-      "Slow server response times cause answer engine crawlers to abandon indexing, resulting in incomplete entity records.",
+      "Slow responses can affect user experience and may make crawling less reliable.",
     "Treatment Portfolio Divergence":
-      "AI engines are conflating your specialist aesthetic protocols with generic beauty services. Without structured treatment portfolios, your clinical precision is invisible to the discovery layer.",
+      "The detected schema does not describe the services in detail. Add only services that are currently offered and accurately described.",
     "Authority Conflict":
-      "Answer engines are unable to verify the primary clinical specialty. Secondary directories are currently being indexed as the authoritative source.",
+      "This scan does not assess directory rankings or clinical specialty verification. Add a clear, accurate description of the practice's services and credentials.",
   };
-  return riskMap[f.title] || `This issue degrades your AEP Score and reduces authority across AI discovery layers.`;
+  return riskMap[f.title] || `This is a technical issue identified by the scan. Review it in context before making changes.`;
 }
 
 function transformFindings(raw: Finding[], url: string): DiagnosticFinding[] {
@@ -233,27 +233,27 @@ const DiagnosticReport = () => {
       id: "I",
       label: "Semantic Noise Analysis",
       finding:
-        "Global Answer Engines (Perplexity, ChatGPT, Gemini) are currently bypassing your primary domain in favor of secondary, unverified directories.",
+        "This scan does not measure citations or rankings in answer engines. The statement below is an illustrative risk, not an observed result.",
       risk:
-        'Your expertise is being narrated by third-party algorithms rather than your own authoritative voice. This leads to hallucinated credentials and diluted authority.',
+        'Incomplete public information may lead systems to rely on secondary sources. This scan does not measure AI-generated answers.',
       suggestedFix: getSuggestedFix("Identity Void", scannedUrl),
     },
     {
       id: "II",
       label: "Structural Fragmentation",
       finding:
-        "Your current website lacks a Verified Metadata Layer (JSON-LD).",
+        "The scan did not detect JSON-LD structured data on the page.",
       risk:
-        'Without a structured schema layer, AI crawlers see your site as a collection of links rather than a verified source of truth. You are invisible to the next generation of discovery.',
+        'Without structured data, a page provides fewer explicit machine-readable details about the entity.',
       suggestedFix: getSuggestedFix("Structural Absence", scannedUrl),
     },
     {
       id: "III",
-      label: "Authority Conflict",
+      label: "Structured Data Context",
       finding:
         "10 out of 10 primary discovery queries regarding your specialty return fragmented or incomplete results.",
       risk:
-        'Potential high-value clients are receiving generic answers instead of your specific, verified protocols.',
+        'Clear service descriptions may help visitors understand what the business offers.',
       suggestedFix: getSuggestedFix("Authority Conflict", scannedUrl),
     },
   ];
@@ -265,7 +265,7 @@ const DiagnosticReport = () => {
       <div className="min-h-screen bg-cc flex items-center justify-center">
         <div className="text-center animate-fade-in">
           <span className="font-body text-[10px] tracking-[0.4em] uppercase text-cc-muted">
-            Loading Verification Report…
+            Loading Technical Report…
           </span>
         </div>
       </div>
@@ -293,7 +293,7 @@ const DiagnosticReport = () => {
             <div className="text-center mb-4 animate-fade-in">
               <div className="flex items-center justify-center gap-3 mb-6">
                 <span className="inline-block font-body text-[9px] tracking-[0.5em] uppercase text-cc-muted border border-cc-border px-4 py-2 rounded">
-                  Verification Report #{scanId}
+                  Technical Report #{scanId}
                 </span>
                 <button
                   onClick={() => {
@@ -322,10 +322,10 @@ const DiagnosticReport = () => {
             <div className="glass-card-dark p-4 mb-12 animate-fade-in rounded-lg">
               <div className="flex items-center justify-between font-body text-[10px] tracking-[0.2em] uppercase">
                 <span className="text-destructive font-semibold">
-                  ● Verification Gap Detected
+                  ● Technical checks to review
                 </span>
                 <span className="text-cc-muted">
-                  Current AEP Score: {score}/100
+                  Technical Readiness Score: {score}/100
                 </span>
               </div>
             </div>
@@ -355,10 +355,10 @@ const DiagnosticReport = () => {
                 </div>
               </div>
               <span className="font-body text-[10px] tracking-[0.3em] uppercase text-cc-cyan mb-1">
-                AEP Score
+                Technical Readiness Score
               </span>
               <h1 className="font-heading text-2xl font-bold text-cc-foreground">
-                Verification Report
+                Technical Report
               </h1>
               <p className="font-body text-xs text-cc-muted mt-2">
                 {scannedUrl}
@@ -438,7 +438,7 @@ const DiagnosticReport = () => {
               ))}
             </div>
 
-            {/* Verification Protocol — Upsell */}
+            {/* Implementation Options — Upsell */}
             <div className="animate-fade-in" style={{ animationDelay: "0.6s" }}>
               <div className="text-center mb-10">
                 <span className="inline-block font-body text-[10px] tracking-[0.5em] uppercase text-primary mb-4">
@@ -448,10 +448,10 @@ const DiagnosticReport = () => {
                   The Path to <span className="text-primary italic">Full Verification</span>
                 </h2>
                 <p className="font-body text-sm text-cc-muted max-w-lg mx-auto leading-relaxed mb-2">
-                  A diagnostic is the first step toward full verification.
+                  A diagnostic checks a limited set of on-page technical signals. The Schema & Answer Pack provides editable structured-data and FAQ drafts based on the details you supply.
                 </p>
                 <p className="font-body text-sm text-cc-muted max-w-lg mx-auto leading-relaxed">
-                  You can continue with unverified presence,
+                  You can use the findings as a checklist, 
                   or you can <span className="text-cc-foreground font-medium">verify your authority</span> in the discovery layer.
                 </p>
               </div>
@@ -462,7 +462,7 @@ const DiagnosticReport = () => {
                     The Solution
                   </span>
                   <h3 className="font-heading text-2xl font-bold text-cc-foreground mb-1">
-                    Full Verification Report
+                    Full Technical Report
                   </h3>
                   <span className="font-heading text-4xl font-bold text-primary">$299</span>
                 </div>
@@ -478,8 +478,8 @@ const DiagnosticReport = () => {
                       desc: "Author 10 Canonical Answer Blocks to dominate AI discovery.",
                     },
                     {
-                      title: "Restore the Score",
-                      desc: `Raise your AEP Score from ${score} to 97+.`,
+                      title: "Improve Technical Readiness",
+                      desc: `Raise your Technical Readiness Score from ${score} to 97+.`,
                     },
                   ].map((item) => (
                     <div key={item.title} className="flex items-start gap-3">
@@ -502,7 +502,7 @@ const DiagnosticReport = () => {
                     disabled={sealLoading}
                     className="bg-primary text-primary-foreground px-16 py-6 font-body text-sm tracking-[0.25em] uppercase transition-all duration-300 hover:shadow-elevated active:scale-[0.98] disabled:opacity-60 rounded-md"
                   >
-                    {sealLoading ? "Processing…" : "GET FULL VERIFICATION — $299"}
+                    {sealLoading ? "Processing…" : "GET ENTITY SCHEMA & ANSWER PACK, $99"}
                   </button>
                   <p className="mt-4 font-body text-[10px] text-cc-muted tracking-wider">
                     One-time investment · No recurring retainers · Secure checkout via Stripe
