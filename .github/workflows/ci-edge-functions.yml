@@ -45,7 +45,7 @@ jobs:
               -H "Accept: application/vnd.github+json" \
               -H "Authorization: Bearer ${GH_TOKEN}" \
               https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/workflows/ci-edge-functions.yml/dispatches \
-              -d "{\"ref\":\" ${PR_BRANCH} \"}"
+              -d "{\"ref\":\"${PR_BRANCH}\"}"
           fi
 
       - name: Install dependencies
