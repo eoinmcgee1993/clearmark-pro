@@ -1,5 +1,181 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
+import Stripe from "https://esm.sh/stripe@18.5.0";
+
+
+const MAX_HTML_BYTES = 2 * 1024 * 1024;
+const MAX_REDIRECTS = 3;
+const SUBSCRIPTION_PRICE_ID = "price_1TDzgxF1FdEsYK5EHdJYAeN4";
+const subscriptionCache = new Map<string, { active: boolean; expiresAt: number }>();
+
+function isPrivateIPv4(value: string): boolean {
+  const parts = value.split(".").map(Number);
+  if (parts.length !== 4 || parts.some((part) => !Number.isInteger(part) || part < 0 || part > 255)) return true;
+  const [a, b, c] = parts;
+  return (
+    a === 0 || a === 10 || a === 127 || a >= 224 ||
+    (a === 169 && b === 254) ||
+    (a === 172 && b >= 16 && b <= 31) ||
+    (a === 192 && b === 168) ||
+    (a === 100 && b >= 64 && b <= 127) ||
+    (a === 192 && b === 0 && (c === 0 || c === 2)) ||
+    (a === 198 && (b === 18 || b === 19 || (b === 51 && c === 100))) ||
+    (a === 203 && b === 0 && c === 113)
+  );
+}
+
+function isPrivateIPv6(value: string): boolean {
+  const ip = value.toLowerCase().replace(/^\[|\]$/g, "").split("%")[0];
+  if (ip === "::" || ip === "::1" || ip.startsWith("::ffff:")) return true;
+  return ip.startsWith("fc") || ip.startsWith("fd") || ip.startsWith("fe80") ||
+    ip.startsWith("ff") || ip.startsWith("2001:db8");
+}
+
+function isIpLiteral(host: string): boolean {
+  return /^\d{1,3}(?:\.\d{1,3}){3}$/.test(host) || host.includes(":");
+}
+
+async function resolvePublicHost(host: string): Promise<void> {
+  const normalized = host.toLowerCase().replace(/^\[|\]$/g, "").replace(/\.$/, "");
+  if (
+    !normalized ||
+    normalized === "localhost" ||
+    normalized.endsWith(".localhost") ||
+    normalized.endsWith(".local") ||
+    normalized.endsWith(".internal") ||
+    normalized.endsWith(".test") ||
+    normalized === "metadata" ||
+    normalized === "metadata.google.internal" ||
+    normalized === "host.docker.internal"
+  ) {
+    throw new Error("Private or local hostnames are not allowed.");
+  }
+
+  if (isIpLiteral(normalized)) {
+    if (normalized.includes(":") ? isPrivateIPv6(normalized) : isPrivateIPv4(normalized)) {
+      throw new Error("Private or reserved IP addresses are not allowed.");
+    }
+    return;
+  }
+
+  const [aResponse, aaaaResponse] = await Promise.all([
+    fetch("https://cloudflare-dns.com/dns-query?name=" + encodeURIComponent(normalized) + "&type=A", {
+      headers: { accept: "application/dns-json" },
+      signal: AbortSignal.timeout(5000),
+    }),
+    fetch("https://cloudflare-dns.com/dns-query?name=" + encodeURIComponent(normalized) + "&type=AAAA", {
+      headers: { accept: "application/dns-json" },
+      signal: AbortSignal.timeout(5000),
+    }),
+  ]);
+
+  if (!aResponse.ok || !aaaaResponse.ok) throw new Error("Could not validate target host.");
+  const [aData, aaaaData] = await Promise.all([aResponse.json(), aaaaResponse.json()]);
+  const addresses = [
+    ...(aData.Answer ?? []).filter((entry: { type: number }) => entry.type === 1).map((entry: { data: string }) => entry.data),
+    ...(aaaaData.Answer ?? []).filter((entry: { type: number }) => entry.type === 28).map((entry: { data: string }) => entry.data),
+  ];
+  if (!addresses.length) throw new Error("Target host did not resolve to a public address.");
+  if (addresses.some((ip: string) => ip.includes(":") ? isPrivateIPv6(ip) : isPrivateIPv4(ip))) {
+    throw new Error("Target host resolves to a private or reserved address.");
+  }
+}
+
+async function validatePublicUrl(value: string): Promise<URL> {
+  const url = new URL(value);
+  if (url.protocol !== "http:" && url.protocol !== "https:") {
+    throw new Error("Only HTTP and HTTPS websites can be scanned.");
+  }
+  if (url.username || url.password) throw new Error("URLs containing credentials are not allowed.");
+  if (url.port && url.port !== "80" && url.port !== "443") {
+    throw new Error("Only standard web ports are allowed.");
+  }
+  await resolvePublicHost(url.hostname);
+  return url;
+}
+
+async function readHtmlLimited(response: Response): Promise<string> {
+  const contentLength = Number(response.headers.get("content-length") ?? "0");
+  if (contentLength > MAX_HTML_BYTES) throw new Error("The target page is too large to scan.");
+  if (!response.body) throw new Error("The target page returned an empty response.");
+
+  const reader = response.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    total += value.length;
+    if (total > MAX_HTML_BYTES) {
+      await reader.cancel();
+      throw new Error("The target page is too large to scan.");
+    }
+    chunks.push(value);
+  }
+
+  const bytes = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.length;
+  }
+  return new TextDecoder().decode(bytes);
+}
+
+async function fetchPublicHtml(startUrl: string): Promise<{ html: string; finalUrl: string; status: number }> {
+  let currentUrl = startUrl;
+  for (let redirects = 0; redirects <= MAX_REDIRECTS; redirects++) {
+    const parsed = await validatePublicUrl(currentUrl);
+    const response = await fetch(parsed.toString(), {
+      method: "GET",
+      redirect: "manual",
+      headers: {
+        "User-Agent": "ClearmarkTechnicalScanner/1.0",
+        "Accept": "text/html,application/xhtml+xml;q=0.9",
+      },
+      signal: AbortSignal.timeout(10000),
+    });
+
+    if ([301, 302, 303, 307, 308].includes(response.status)) {
+      const location = response.headers.get("location");
+      await response.body?.cancel();
+      if (!location || redirects === MAX_REDIRECTS) throw new Error("The target page redirected too many times.");
+      currentUrl = new URL(location, parsed).toString();
+      continue;
+    }
+
+    const contentType = response.headers.get("content-type") ?? "";
+    if (!/text\/html|application\/xhtml\+xml/i.test(contentType)) {
+      await response.body?.cancel();
+      throw new Error("The target URL did not return an HTML page.");
+    }
+    return { html: await readHtmlLimited(response), finalUrl: parsed.toString(), status: response.status };
+  }
+  throw new Error("The target page redirected too many times.");
+}
+
+async function hasActiveSubscription(email: string): Promise<boolean> {
+  if (!email) return false;
+  const cached = subscriptionCache.get(email);
+  if (cached && cached.expiresAt > Date.now()) return cached.active;
+
+  const stripeKey = Deno.env.get("STRIPE_SECRET_KEY");
+  if (!stripeKey) return false;
+  const stripe = new Stripe(stripeKey, { apiVersion: "2025-08-27.basil" });
+  const customers = await stripe.customers.list({ email, limit: 1 });
+  const customerId = customers.data[0]?.id;
+  if (!customerId) {
+    subscriptionCache.set(email, { active: false, expiresAt: Date.now() + 5 * 60 * 1000 });
+    return false;
+  }
+
+  const subscriptions = await stripe.subscriptions.list({ customer: customerId, status: "active", limit: 10 });
+  const active = subscriptions.data.some((subscription) =>
+    subscription.items.data.some((item) => item.price.id === SUBSCRIPTION_PRICE_ID)
+  );
+  subscriptionCache.set(email, { active, expiresAt: Date.now() + 5 * 60 * 1000 });
+  return active;
+}
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -268,141 +444,166 @@ serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
   }
+  if (req.method !== "POST") {
+    return new Response(JSON.stringify({ error: "Method not allowed" }), {
+      status: 405,
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
+  }
 
   try {
-    const { url } = await req.json();
-    
-    if (!url) {
-      return new Response(
-        JSON.stringify({ error: "URL is required" }),
-        { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
-      );
+    const authHeader = req.headers.get("Authorization") ?? "";
+    const token = authHeader.startsWith("Bearer ") ? authHeader.slice(7).trim() : "";
+    if (!token) {
+      return new Response(JSON.stringify({ error: "Sign in to run a scan." }), {
+        status: 401,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
     }
-    
-    // Normalize URL
-    let targetUrl = url.trim();
-    if (!targetUrl.startsWith("http://") && !targetUrl.startsWith("https://")) {
-      targetUrl = `https://${targetUrl}`;
-    }
-    
-    console.log("[SCAN-URL] Scanning:", targetUrl);
 
-    // Check for cached paid result
-    const authHeader = req.headers.get("Authorization");
-    if (authHeader) {
-      try {
-        const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
-        const supabaseKey = Deno.env.get("SUPABASE_ANON_KEY")!;
-        const sbClient = createClient(supabaseUrl, supabaseKey, {
-          global: { headers: { Authorization: authHeader } },
-        });
-        const { data: { user } } = await sbClient.auth.getUser();
-        if (user) {
-          const { data: cached } = await sbClient
-            .from("scan_history")
-            .select("*")
-            .eq("user_id", user.id)
-            .eq("url", targetUrl)
-            .eq("paid", true)
-            .order("created_at", { ascending: false })
-            .limit(1)
-            .single();
-          
-          if (cached) {
-            console.log("[SCAN-URL] Returning cached paid result for:", targetUrl);
-            return new Response(JSON.stringify({
-              score: cached.score,
-              url: cached.url,
-              scanId: cached.id,
-              findings: cached.findings,
-              jsonLd: cached.json_ld,
-              meta: cached.meta,
-              performance: cached.performance,
-              cached: true,
-            }), {
-              headers: { ...corsHeaders, "Content-Type": "application/json" },
-            });
-          }
-        }
-      } catch (cacheErr) {
-        console.error("[SCAN-URL] Cache lookup failed:", cacheErr);
-      }
+    const supabaseUrl = Deno.env.get("SUPABASE_URL") ?? "";
+    const anonKey = Deno.env.get("SUPABASE_ANON_KEY") ?? "";
+    const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
+    if (!supabaseUrl || !anonKey || !serviceKey) {
+      return new Response(JSON.stringify({ error: "Scanner is not configured." }), {
+        status: 503,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
     }
-    
-    const startTime = Date.now();
-    const response = await fetch(targetUrl, {
-      headers: {
-        "User-Agent": "FolioRenaissance/1.0 (Schema Auditor)",
-        "Accept": "text/html,application/xhtml+xml",
-      },
-      redirect: "follow",
+
+    const userClient = createClient(supabaseUrl, anonKey, {
+      global: { headers: { Authorization: "Bearer " + token } },
     });
-    const responseTime = Date.now() - startTime;
-    
-    const html = await response.text();
-    
-    console.log("[SCAN-URL] Fetched in", responseTime, "ms, status:", response.status);
-    
-    const jsonLd = extractJsonLd(html);
-    const meta = extractMeta(html);
-    const perf: PerformanceResult = {
-      responseTime,
-      statusCode: response.status,
-      hasHttps: targetUrl.startsWith("https://"),
-      hasMobileViewport: checkMobileViewport(html),
-    };
-    
-    const score = calculateScore(jsonLd, meta, perf);
-    const findings = generateFindings(jsonLd, meta, perf);
-    
-    console.log("[SCAN-URL] Score:", score, "Findings:", findings.length);
-    
-    const result: ScanResult = {
-      score,
-      url: targetUrl,
-      findings,
-      jsonLd: { ...jsonLd, raw: jsonLd.raw.map(r => r.substring(0, 500)) },
-      meta,
-      performance: perf,
-    };
-    
-    // Save to scan_history if user is authenticated
-    let scanId: string | null = null;
-    const saveAuthHeader = req.headers.get("Authorization");
-    if (saveAuthHeader) {
-      try {
-        const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
-        const supabaseKey = Deno.env.get("SUPABASE_ANON_KEY")!;
-        const supabase = createClient(supabaseUrl, supabaseKey, {
-          global: { headers: { Authorization: saveAuthHeader } },
-        });
-        const { data: { user } } = await supabase.auth.getUser();
-        if (user) {
-          const { data: insertData } = await supabase.from("scan_history").insert({
-            user_id: user.id,
-            url: targetUrl,
-            score,
-            findings,
-            json_ld: result.jsonLd,
-            meta,
-            performance: perf,
-          }).select("id").single();
-          if (insertData) scanId = insertData.id;
-        }
-      } catch (saveErr) {
-        console.error("[SCAN-URL] Failed to save history:", saveErr);
-      }
+    const { data: { user }, error: authError } = await userClient.auth.getUser(token);
+    if (authError || !user) {
+      return new Response(JSON.stringify({ error: "Sign in to run a scan." }), {
+        status: 401,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
     }
 
-    return new Response(JSON.stringify({ ...result, scanId }), {
+    const rawBody = await req.text();
+    if (rawBody.length > 2048) {
+      return new Response(JSON.stringify({ error: "Request is too large." }), {
+        status: 413,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+    const body = JSON.parse(rawBody);
+    const inputUrl = String(body.url ?? "").trim();
+    if (!inputUrl || inputUrl.length > 500) {
+      return new Response(JSON.stringify({ error: "Enter a valid website URL." }), {
+        status: 400,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    const normalizedUrl = /^https?:\/\//i.test(inputUrl) ? inputUrl : "https://" + inputUrl;
+    const parsedInput = await validatePublicUrl(normalizedUrl);
+    const targetUrl = parsedInput.toString();
+    const supabaseAdmin = createClient(supabaseUrl, serviceKey);
+
+    const { data: cachedScan } = await supabaseAdmin
+      .from("scan_history")
+      .select("id, url, score, findings, meta, json_ld, response_time, status_code, created_at")
+      .eq("user_id", user.id)
+      .eq("url", targetUrl)
+      .eq("paid", true)
+      .order("created_at", { ascending: false })
+      .limit(1)
+      .maybeSingle();
+
+    if (cachedScan) {
+      return new Response(JSON.stringify({
+        url: cachedScan.url,
+        score: cachedScan.score,
+        findings: cachedScan.findings,
+        meta: cachedScan.meta,
+        jsonLd: cachedScan.json_ld,
+        responseTime: cachedScan.response_time,
+        statusCode: cachedScan.status_code,
+        scanId: cachedScan.id,
+        cached: true,
+      }), {
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    const isSubscribed = await hasActiveSubscription(user.email ?? "").catch(() => false);
+    const hourlyLimit = isSubscribed ? 100 : 10;
+    const dailyLimit = isSubscribed ? 500 : 30;
+    const hourAgo = new Date(Date.now() - 60 * 60 * 1000).toISOString();
+    const dayAgo = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
+    const [{ count: hourlyCount, error: hourlyError }, { count: dailyCount, error: dailyError }] = await Promise.all([
+      supabaseAdmin.from("scan_history").select("id", { count: "exact", head: true }).eq("user_id", user.id).gte("created_at", hourAgo),
+      supabaseAdmin.from("scan_history").select("id", { count: "exact", head: true }).eq("user_id", user.id).gte("created_at", dayAgo),
+    ]);
+    if (hourlyError || dailyError) {
+      return new Response(JSON.stringify({ error: "Could not check scan limits. Please try again." }), {
+        status: 503,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+    if ((hourlyCount ?? 0) >= hourlyLimit || (dailyCount ?? 0) >= dailyLimit) {
+      return new Response(JSON.stringify({ error: "Scan limit reached for this account. Try again later." }), {
+        status: 429,
+        headers: { ...corsHeaders, "Content-Type": "application/json", "Retry-After": "3600" },
+      });
+    }
+
+    const startTime = Date.now();
+    const fetched = await fetchPublicHtml(targetUrl);
+    const responseTime = Date.now() - startTime;
+    const meta = extractMeta(fetched.html);
+    const jsonLd = extractJsonLd(fetched.html);
+    const findings = generateFindings(meta, jsonLd, fetched.status, responseTime, fetched.finalUrl.startsWith("https:"));
+    const score = calculateScore(findings);
+
+    const result = {
+      url: targetUrl,
+      resolvedUrl: fetched.finalUrl,
+      score,
+      findings,
+      meta,
+      jsonLd,
+      responseTime,
+      statusCode: fetched.status,
+      scannedAt: new Date().toISOString(),
+    };
+
+    const { data: savedScan, error: saveError } = await supabaseAdmin
+      .from("scan_history")
+      .insert({
+        user_id: user.id,
+        url: targetUrl,
+        score,
+        findings,
+        meta,
+        json_ld: jsonLd,
+        response_time: responseTime,
+        status_code: fetched.status,
+        paid: false,
+      })
+      .select("id")
+      .single();
+
+    if (saveError || !savedScan) {
+      console.error("Failed to save scan history:", saveError?.message ?? "No row returned");
+      return new Response(JSON.stringify({ error: "The scan completed but could not be saved. Please try again." }), {
+        status: 503,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    return new Response(JSON.stringify({ ...result, scanId: savedScan.id, cached: false }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   } catch (error) {
-    console.error("[SCAN-URL] Error:", error);
-    const message = error instanceof Error ? error.message : "Scan failed";
-    return new Response(
-      JSON.stringify({ error: message }),
-      { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
-    );
+    const message = error instanceof Error ? error.message : "Scan failed.";
+    const status = /private|local host|reserved|redirected|standard web ports|credentials|HTTP and HTTPS/i.test(message) ? 400 : 502;
+    return new Response(JSON.stringify({ error: message }), {
+      status,
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
   }
 });

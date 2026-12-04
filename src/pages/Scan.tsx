@@ -47,7 +47,7 @@ const Scan = () => {
   const [result, setResult] = useState<ScanResult | null>(null);
   const [subscribed, setSubscribed] = useState(false);
   const [unlocked, setUnlocked] = useState(false);
-  const [verifying, setVerifying] = useState(!!searchParams.get("unlocked"));
+  const [verifying, setVerifying] = useState(!!searchParams.get("unlocked") && !!searchParams.get("session_id"));
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data: { session } }) => {
@@ -61,25 +61,33 @@ const Scan = () => {
     });
   }, [navigate]);
 
-  // Handle returning from Stripe checkout with unlocked scan
+  // Verify the exact Stripe Checkout Session before unlocking a saved scan.
   useEffect(() => {
     const unlockedId = searchParams.get("unlocked");
+    const sessionId = searchParams.get("session_id");
     const returnedUrl = searchParams.get("url");
-    if (unlockedId) {
-      setVerifying(true);
-      supabase.functions.invoke("verify-scan-payment", { body: { scanId: unlockedId } }).then(({ data }) => {
-        if (data?.paid) {
-          toast.success("Scan results unlocked!");
-          navigate(`/diagnostic-report?id=${unlockedId}&url=${encodeURIComponent(returnedUrl || "")}`, { replace: true });
-        } else {
-          setVerifying(false);
-          toast.error("Payment could not be verified. Please try again.");
-        }
-      }).catch(() => {
-        setVerifying(false);
-        toast.error("Verification failed. Please try again.");
-      });
+    if (!unlockedId) return;
+    if (!sessionId) {
+      setVerifying(false);
+      toast.error("Missing checkout reference. Contact support if payment was taken.");
+      return;
     }
+
+    setVerifying(true);
+    supabase.functions.invoke("verify-scan-payment", {
+      body: { scanId: unlockedId, sessionId },
+    }).then(({ data, error }) => {
+      if (!error && data?.paid) {
+        toast.success("Scan report unlocked.");
+        navigate(`/diagnostic-report?id=${unlockedId}&url=${encodeURIComponent(returnedUrl || "")}`, { replace: true });
+      } else {
+        setVerifying(false);
+        toast.error("Payment could not be verified. Please try again.");
+      }
+    }).catch(() => {
+      setVerifying(false);
+      toast.error("Verification failed. Please try again.");
+    });
   }, [searchParams, navigate]);
 
   const handleScan = async (url: string) => {

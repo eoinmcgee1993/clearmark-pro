@@ -1,7 +1,7 @@
 import type { ScanResult } from "@/pages/Scan";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 
 interface ScanResultsProps {
   result: ScanResult;
@@ -13,69 +13,19 @@ interface ScanResultsProps {
   dark?: boolean;
 }
 
-const COUNTDOWN_DURATION = 15 * 60;
-
-const CountdownTimer = ({ dark }: { dark?: boolean }) => {
-  const [timeLeft, setTimeLeft] = useState(() => {
-    const stored = sessionStorage.getItem("cm_unlock_deadline");
-    if (stored) {
-      const remaining = Math.floor((parseInt(stored) - Date.now()) / 1000);
-      return remaining > 0 ? remaining : COUNTDOWN_DURATION;
-    }
-    const deadline = Date.now() + COUNTDOWN_DURATION * 1000;
-    sessionStorage.setItem("cm_unlock_deadline", String(deadline));
-    return COUNTDOWN_DURATION;
-  });
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setTimeLeft((prev) => {
-        if (prev <= 1) {
-          const deadline = Date.now() + COUNTDOWN_DURATION * 1000;
-          sessionStorage.setItem("cm_unlock_deadline", String(deadline));
-          return COUNTDOWN_DURATION;
-        }
-        return prev - 1;
-      });
-    }, 1000);
-    return () => clearInterval(interval);
-  }, []);
-
-  const minutes = Math.floor(timeLeft / 60);
-  const seconds = timeLeft % 60;
-
-  const fg = dark ? "text-cc-foreground" : "text-foreground";
-  const muted = dark ? "text-cc-muted" : "text-muted-foreground";
-
-  return (
-    <div className="mb-6">
-      <span className="font-body text-[9px] tracking-[0.3em] uppercase text-destructive block mb-2">
-        Diagnostic pricing expires in
-      </span>
-      <div className="flex items-center justify-center gap-2">
-        <span className={`font-heading text-2xl font-bold ${fg} tabular-nums`}>
-          {String(minutes).padStart(2, "0")}
-        </span>
-        <span className={`font-heading text-2xl font-bold ${muted} animate-pulse`}>:</span>
-        <span className={`font-heading text-2xl font-bold ${fg} tabular-nums`}>
-          {String(seconds).padStart(2, "0")}
-        </span>
-      </div>
-    </div>
-  );
-};
-
 const ScanResults = ({ result, subscribed, unlocked, onSubscribe, onUnlock, onManageBilling, dark }: ScanResultsProps) => {
   const [sealLoading, setSealLoading] = useState(false);
   const circumference = 2 * Math.PI * 54;
 
-  const displayScore = unlocked || subscribed ? result.score : 42;
+  const displayScore = result.score;
   const offset = circumference - (displayScore / 100) * circumference;
   const isPaid = unlocked || subscribed;
 
-  const scoreLabel = isPaid
-    ? (result.score >= 80 ? "Verification Confirmed" : result.score >= 50 ? "Partial Verification" : "Verification Gap Detected")
-    : "Verification Gap Detected";
+  const scoreLabel = result.score >= 80
+    ? "Strong technical signals"
+    : result.score >= 50
+      ? "Developing technical signals"
+      : "Technical improvements needed";
 
   const fg = dark ? "text-cc-foreground" : "text-foreground";
   const muted = dark ? "text-cc-muted" : "text-muted-foreground";
@@ -96,11 +46,7 @@ const ScanResults = ({ result, subscribed, unlocked, onSubscribe, onUnlock, onMa
     }
   };
 
-  const teaserFindings = [
-    { id: "01", title: "Authority Conflict", severity: "critical" },
-    { id: "02", title: "Semantic Noise Detected", severity: "critical" },
-    { id: "03", title: "Structural Absence", severity: "warning" },
-  ];
+  const teaserFindings = result.findings.slice(0, 3);
 
   return (
     <div className="animate-fade-in">
@@ -127,7 +73,7 @@ const ScanResults = ({ result, subscribed, unlocked, onSubscribe, onUnlock, onMa
           </div>
 
           <span className="font-body text-[10px] tracking-[0.3em] uppercase text-primary mb-3">
-            AEP Score
+            Technical Readiness Score
           </span>
           <h3 className={`font-heading text-2xl md:text-3xl font-bold ${fg} text-center`}>
             {scoreLabel}
@@ -141,7 +87,7 @@ const ScanResults = ({ result, subscribed, unlocked, onSubscribe, onUnlock, onMa
         <div className="space-y-4 mb-10">
           <div className="text-center mb-6">
             <span className="font-body text-[10px] tracking-[0.3em] uppercase text-primary">
-              Critical Verification Gaps Detected
+              Technical Checks to Review
             </span>
           </div>
 
@@ -162,7 +108,7 @@ const ScanResults = ({ result, subscribed, unlocked, onSubscribe, onUnlock, onMa
                 <h4 className={`font-heading text-lg font-bold ${fg} mb-1`}>{finding.title}</h4>
                 <div className="select-none" style={{ filter: "blur(6px)", pointerEvents: "none" }}>
                   <p className={`font-body text-sm ${muted} font-light leading-relaxed`}>
-                    Answer engines are unable to verify the primary specialty. Secondary directories are being indexed as the authoritative source for this entity.
+                    {finding.description}
                   </p>
                 </div>
               </div>
@@ -173,21 +119,21 @@ const ScanResults = ({ result, subscribed, unlocked, onSubscribe, onUnlock, onMa
           {/* Unlock CTA */}
           <div className="text-center py-8">
             <div className={`${cardBorder} ${cardClass} p-10 md:p-14 shadow-card max-w-lg mx-auto rounded-lg`}>
-              <CountdownTimer dark={dark} />
+              
               <span className={`inline-block font-body text-[10px] tracking-[0.4em] uppercase ${muted} mb-4`}>
                 Full Report Locked
               </span>
               <h3 className={`font-heading text-2xl font-bold ${fg} mb-3`}>
-                Unlock Your Full Verification Report
+                Unlock the Detailed Technical Report
               </h3>
               <p className={`font-body text-sm ${muted} mb-8 max-w-sm mx-auto`}>
-                Your AEP Score reveals critical verification gaps. Unlock the full technical breakdown, schema errors, and specific authority conflicts.
+                This score reflects a limited set of on-page technical checks. The report shows the scan's actual findings, schema details and metadata. It does not measure AI citations or verify business identity.
               </p>
               <button
                 onClick={onUnlock}
                 className="bg-primary text-primary-foreground px-12 py-5 font-body text-sm tracking-[0.2em] uppercase transition-all duration-300 hover:shadow-elevated active:scale-[0.98] rounded-md"
               >
-                Unlock Full Report — $9
+                Unlock Detailed Report, $9
               </button>
               <p className={`mt-3 font-body text-[10px] ${muted} tracking-wider`}>
                 One-time payment · Secure checkout via Stripe
@@ -196,7 +142,7 @@ const ScanResults = ({ result, subscribed, unlocked, onSubscribe, onUnlock, onMa
               {!subscribed && (
                 <div className={`mt-8 pt-8 border-t ${dark ? "border-cc-border" : "border-border"}`}>
                   <p className={`font-body text-xs ${muted} mb-3`}>
-                    Or get unlimited scans with Verification Monitoring
+                    Or choose higher scan limits
                   </p>
                   <button
                     onClick={onSubscribe}
@@ -236,7 +182,7 @@ const ScanResults = ({ result, subscribed, unlocked, onSubscribe, onUnlock, onMa
 
           {/* Findings */}
           <div className="space-y-4 mb-14">
-            <h4 className={`font-heading text-lg font-bold ${fg} mb-2`}>AEP Analysis</h4>
+            <h4 className={`font-heading text-lg font-bold ${fg} mb-2`}>Technical Findings</h4>
             {result.findings.map((finding, i) => (
               <div
                 key={finding.id}
@@ -284,19 +230,19 @@ const ScanResults = ({ result, subscribed, unlocked, onSubscribe, onUnlock, onMa
                   disabled={sealLoading}
                   className="bg-primary text-primary-foreground px-12 py-5 font-body text-sm tracking-[0.2em] uppercase transition-all duration-300 hover:shadow-elevated active:scale-[0.98] disabled:opacity-60 rounded-md"
                 >
-                  {sealLoading ? "Processing…" : "GET FULL VERIFICATION ($299)"}
+                  {sealLoading ? "Processing…" : "GET ENTITY SCHEMA & ANSWER PACK ($99)"}
                 </button>
                 <p className={`mt-3 font-body text-xs ${muted}`}>
-                  One-time · Includes JSON-LD Schema + Answer Registry + Certificate
+                  One-time · Includes editable JSON-LD and FAQ drafts plus an implementation record. No third-party certification.
                 </p>
               </div>
             )}
 
             {!subscribed && (
               <div className={`${cardBorder} ${cardClass} p-8 shadow-card max-w-lg mx-auto rounded-lg`}>
-                <h4 className={`font-heading text-xl font-bold ${fg} mb-2`}>Verification Monitoring</h4>
+                <h4 className={`font-heading text-xl font-bold ${fg} mb-2`}>Higher Fair-Use Scan Limits</h4>
                 <p className={`font-body text-sm ${muted} mb-4`}>
-                  Continuous schema validity tracking and AI search visibility monitoring. Get alerted when your verification status changes.
+                  Higher fair-use limits for on-demand technical scans and access to saved reports while your subscription is active. No continuous background monitoring is included.
                 </p>
                 <button
                   onClick={onSubscribe}
@@ -311,7 +257,7 @@ const ScanResults = ({ result, subscribed, unlocked, onSubscribe, onUnlock, onMa
               <div className={`${cardBorder} ${cardClass} p-8 shadow-card max-w-lg mx-auto rounded-lg`}>
                 <h4 className={`font-heading text-xl font-bold ${fg} mb-2`}>Subscription Active</h4>
                 <p className={`font-body text-sm ${muted} mb-4`}>
-                  You have unlimited access to all scan results and verification monitoring.
+                  Your subscription provides higher fair-use scan limits and access to saved reports. No background monitoring is included.
                 </p>
                 <button
                   onClick={onManageBilling}
